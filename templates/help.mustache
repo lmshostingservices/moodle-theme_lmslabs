@@ -100,7 +100,7 @@
     </footer>
 
     <div class="ll-help-scrim" data-ll-help-scrim hidden></div>
-    <aside class="ll-help-panel" data-ll-help-panel role="dialog" aria-modal="true" aria-labelledby="ll-help-ptitle" hidden>
+    <div class="ll-help-panel" data-ll-help-panel role="dialog" aria-modal="true" aria-label="{{#str}}help{{/str}}" hidden>
         <button type="button" class="ll-iconbtn ll-help-close" data-ll-help-close aria-label="{{#str}}closebuttontitle{{/str}}">{{{i.x}}}</button>
         {{#articles}}
         <article class="ll-help-article" data-article="{{key}}" hidden>
@@ -121,5 +121,5 @@
             </div>
         </article>
         {{/articles}}
-    </aside>
+    </div>
 </div>

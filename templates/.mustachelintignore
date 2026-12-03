@@ -1,0 +1,3 @@
+# Partials whose markup is only valid inside their parent template.
+courses_row.mustache
+filterbar_sort.mustache

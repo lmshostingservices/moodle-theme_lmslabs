@@ -92,6 +92,7 @@
             return;
         }
         last = document.activeElement;
+        panel.setAttribute('aria-labelledby', 'll-help-ptitle-' + key);
         panel.hidden = false;
         scrim.hidden = false;
         panel.scrollTop = 0;

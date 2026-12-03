@@ -37,13 +37,13 @@
                 <option value="2"{{#req2}} selected{{/req2}}>{{#str}}req_completed, theme_lmslabs{{/str}}</option>
             </select>
         </label>
-        <label class="ll-field ll-field-delay">
-            <span>{{#str}}delay, theme_lmslabs{{/str}}</span>
+        <div class="ll-field ll-field-delay" role="group" aria-labelledby="ll-delay-{{id}}">
+            <span id="ll-delay-{{id}}">{{#str}}delay, theme_lmslabs{{/str}}</span>
             <span class="ll-delay">
                 <input type="number" min="0" max="3650" data-f="days" value="{{days}}" class="form-control" aria-label="{{#str}}days{{/str}}"><em>{{#str}}days_short, theme_lmslabs{{/str}}</em>
                 <input type="number" min="0" max="23" data-f="hours" value="{{hours}}" class="form-control" aria-label="{{#str}}hours{{/str}}"><em>{{#str}}hours_short, theme_lmslabs{{/str}}</em>
             </span>
-        </label>
+        </div>
     </div>
     <div class="ll-prow-actions">
         <button type="button" class="ll-iconbtn" data-act="toggle" aria-pressed="{{#hiddenoncourses}}true{{/hiddenoncourses}}{{^hiddenoncourses}}false{{/hiddenoncourses}}"
