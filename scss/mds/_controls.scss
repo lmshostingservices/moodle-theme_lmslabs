@@ -1,0 +1,211 @@
+// =====================================================================
+// Control geometry (Premium SaaS v1.7.0): one set of heights for every control
+//
+// Measured on 29 screens before this layer: 21 different control heights,
+// 167 clickable controls under 32px, 41 button icons drawn at 6px, and
+// buttons (40px) sitting beside 42px fields in the same rows. MDS ships no
+// control-height token, so each component's height came from its own
+// padding. These three values are now the only heights a control can take:
+//
+//   --ll-control-h-sm  32px  small buttons, pills, icon buttons, segments
+//   --ll-control-h     42px  default buttons, fields, selects (= MDS input)
+//   --ll-control-h-lg  48px  large buttons and large fields
+//
+// MDS-defined sizes stay as MDS draws them: switch 32x18, checkbox and
+// radio 16px, pagination 34px. Loaded after the bridge so it has the last word.
+// =====================================================================
+
+:root {
+    --ll-control-h-sm: 2rem;
+    --ll-control-h: 2.625rem;
+    --ll-control-h-lg: 3rem;
+    // MDS has no type size below 14px. Captions, eyebrows and table meta use this one value.
+    --ll-font-size-caption: .75rem;
+    // Inline SVG icons draw the glyph in a padded square: glyph = box / 1.28.
+    --ll-ico-box-xs: calc(var(--mds-icons-xs) * 1.28);
+    --ll-ico-box-sm: calc(var(--mds-icons-sm) * 1.28);
+}
+
+html body.mds-premium {
+    // Buttons ------------------------------------------------------------
+    .btn:not(.btn-link):not(.btn-icon):not(.btn-close) {
+        height: auto;
+        min-height: var(--ll-control-h);
+        &.btn-sm,
+        &.mds-btn--size-sm {
+            min-height: var(--ll-control-h-sm);
+        }
+        &.btn-lg,
+        &.mds-btn--size-lg {
+            min-height: var(--ll-control-h-lg);
+        }
+    }
+
+    // Theme pills (topbar, page bars) = MDS small secondary button ------------
+    .ll-pill {
+        height: var(--ll-control-h-sm);
+        min-height: var(--ll-control-h-sm);
+        line-height: var(--mds-line-height-paragraph-small);
+        .ll-ico {
+            width: var(--ll-ico-box-xs);
+            height: var(--ll-ico-box-xs);
+            flex: none;
+        }
+    }
+
+    // Icon-only buttons: one 32px square everywhere (MDS icon-only, sm) -------
+    .ll-iconbtn {
+        width: var(--ll-control-h-sm);
+        height: var(--ll-control-h-sm);
+        min-width: var(--ll-control-h-sm);
+        > .ll-ico {
+            width: var(--ll-ico-box-sm);
+            height: var(--ll-ico-box-sm);
+        }
+    }
+    .ll-um-btn {
+        width: var(--ll-control-h-sm);
+        height: var(--ll-control-h-sm);
+    }
+
+    // Segmented controls: 32px segments inside a padded track -----------------
+    .ll-cm-seg button,
+    .ll-mc-views button,
+    .ll-seg > button,
+    .ll-help-seg button,
+    .ll-help-chips button {
+        height: var(--ll-control-h-sm);
+        min-height: var(--ll-control-h-sm);
+        line-height: var(--mds-line-height-paragraph-small);
+        padding-block: 0;
+    }
+
+    // Text buttons that live in rows of controls -------------------------------
+    .ll-fb-link,
+    .ll-linkchip {
+        min-height: var(--ll-control-h-sm);
+        line-height: var(--mds-line-height-paragraph-small);
+    }
+    // Sort: the whole 32px box is the control, not just the words inside it.
+    .ll-fb-sort {
+        height: var(--ll-control-h-sm);
+        select {
+            height: 100%;
+            min-height: 0;
+            cursor: pointer;
+        }
+    }
+
+    // Field-shaped controls take the field height --------------------------------
+    .ll-search-trigger,
+    .ll-ib-search,
+    .ll-pick-search,
+    .ll-chnew-name,
+    .ll-chnew-id {
+        min-height: var(--ll-control-h);
+    }
+    .ll-ib-search input {
+        min-height: calc(var(--ll-control-h) - 2px);
+    }
+    .ll-input-lg,
+    .form-control.ll-input-lg,
+    .form-control-lg,
+    .ll-help-search {
+        min-height: var(--ll-control-h-lg);
+    }
+
+    // A button that ends a row of fields takes the field's height (MDS Premium 1b, rule 5).
+    .ll-qb-bar,
+    .ll-pagebar-actions,
+    .ll-toolbar-actions,
+    .ll-pt-bar,
+    .ll-savebar,
+    .ll-pr-actions {
+        align-items: center;
+        > .btn:not(.btn-link),
+        > a.btn:not(.btn-link) {
+            min-height: var(--ll-control-h);
+            border-radius: var(--mds-border-radius-md);
+            font-size: var(--mds-font-size-paragraph-default);
+            line-height: var(--mds-line-height-paragraph-default);
+        }
+    }
+
+    // In a page or tool bar, small pills beside a default button grow to its height.
+    .ll-pagebar-actions,
+    .ll-toolbar-actions,
+    .ll-pt-bar,
+    .ll-qb-bar {
+        > .ll-pill {
+            height: var(--ll-control-h);
+            min-height: var(--ll-control-h);
+            padding-inline: var(--mds-spacing-sm);
+            border-radius: var(--mds-border-radius-md);
+            font-size: var(--mds-font-size-paragraph-default);
+            line-height: var(--mds-line-height-paragraph-default);
+        }
+    }
+    // Filter and search bars: search, sort and the buttons beside them are all field height (MDS search 42px).
+    .ll-fb-search,
+    .ll-fb-sort {
+        height: var(--ll-control-h);
+        min-height: var(--ll-control-h);
+    }
+    .ll-fb-search input {
+        height: var(--ll-control-h);
+        min-height: var(--ll-control-h);
+    }
+    .ll-cm-toolbar,
+    .ll-mc-bar,
+    .ll-pt-bar,
+    .ll-qb-bar,
+    .ll-fb-bar {
+        align-items: center;
+        > .ll-fb-link {
+            min-height: var(--ll-control-h);
+        }
+        > .ll-iconbtn {
+            width: var(--ll-control-h);
+            height: var(--ll-control-h);
+        }
+        > .ll-ib-search {
+            margin: 0;
+        }
+    }
+    // Compact rows inside popovers (save a filter view): field and button both 32px.
+    .ll-fb-save {
+        align-items: center;
+        .btn {
+            flex: none;
+            white-space: nowrap;
+        }
+        .form-control {
+            min-height: var(--ll-control-h-sm);
+            height: var(--ll-control-h-sm);
+        }
+    }
+    // Small icon-only buttons in swatch rows still get a 32px target.
+    .ll-gb-colours button {
+        min-width: var(--ll-control-h-sm);
+        min-height: var(--ll-control-h-sm);
+    }
+
+    // Badges: MDS Badge line height (12px) is shorter than its 14px text, so the
+    // text overflowed its own line. Body-small line height keeps it inside.
+    .mds-badge,
+    .badge {
+        line-height: var(--mds-line-height-paragraph-small);
+    }
+
+    // Controls in one row share one centre line (badges and pills never sit high).
+    .ll-actions,
+    .ll-em-foot,
+    .ll-cat-actions,
+    .ll-col-actions {
+        align-items: center;
+        > .mds-badge,
+        > .badge {
+            align-self: center;
+        }
+    }
+}

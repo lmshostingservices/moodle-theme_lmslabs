@@ -308,8 +308,8 @@ body.ll-landing-page {
     display: inline-flex;
     align-items: center;
     gap: var(--mds-spacing-sm);
-    min-height: var(--ll-control-h, 42px);
-    padding: var(--mds-spacing-xs) var(--mds-spacing-md) var(--mds-spacing-xs) var(--mds-spacing-xs);
+    height: var(--ll-control-h-lg, 48px);
+    padding: 0 var(--mds-spacing-md) 0 var(--mds-spacing-xs);
     border: 1px solid rgba(255, 255, 255, .7);
     border-radius: var(--mds-border-radius-pill);
     background: rgba(255, 255, 255, .92);

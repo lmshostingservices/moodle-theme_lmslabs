@@ -271,7 +271,7 @@
     transition: background-color var(--lx-fast) var(--lx-ease), border-color var(--lx-fast) var(--lx-ease), box-shadow var(--lx-fast) var(--lx-ease);
 }
 .mds-premium .mds-checkbox .mds-checkbox-input {
-    border-radius: 5px;
+    border-radius: var(--mds-border-radius-sm);
 }
 .mds-premium :is(.mds-checkbox .mds-checkbox-input, .mds-radio .mds-radio-input):hover:not(:disabled) {
     border-color: var(--mds-bg-interactive-primary-default);
@@ -495,7 +495,7 @@
     border-color: var(--mds-border-interactive-secondary-default);
 }
 .mds-premium .lx-eyebrow {
-    font-size: 0.75rem;
+    font-size: var(--ll-font-size-caption);
     font-weight: var(--mds-font-weight-semibold);
     letter-spacing: 0.06em;
     text-transform: uppercase;

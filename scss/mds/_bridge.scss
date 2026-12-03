@@ -8,7 +8,7 @@
 // the LMS Labs premium finish from scss/mds/_premium.scss. Loaded last.
 //
 // Rules: MDS token names only (new values live in --lx-* / --ll-*), MDS
-// sizes kept (input 42px, switch 32x18, pagination 34px, button 40px md /
+// sizes kept (input 42px, switch 32x18, pagination 34px, button 42px md /
 // 32px sm), focus = MDS 2px outline + premium 3px halo, WCAG 2.2 AA.
 // =====================================================================
 
@@ -58,7 +58,7 @@
         align-items: center;
         justify-content: center;
         gap: var(--mds-spacing-xs);
-        min-height: 2.5rem;
+        min-height: var(--ll-control-h, 2.625rem);
         padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
         border-radius: var(--mds-border-radius-md);
         font-family: inherit;
@@ -92,7 +92,7 @@
         }
         &.btn-sm,
         &.mds-btn--size-sm {
-            min-height: 2rem;
+            min-height: var(--ll-control-h-sm, 2rem);
             padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
             border-radius: var(--mds-border-radius-sm);
             font-size: var(--mds-font-size-paragraph-small);
@@ -113,7 +113,7 @@
         }
         &.btn-lg,
         &.mds-btn--size-lg {
-            min-height: 3rem;
+            min-height: var(--ll-control-h-lg, 3rem);
             padding: var(--mds-spacing-sm) var(--mds-spacing-md);
         }
         &:focus-visible {
@@ -492,7 +492,7 @@ body.mds-premium .ll-pill {
         border: var(--mds-stroke-weight-sm) solid var(--mds-border-feedback-secondary);
         background: var(--mds-bg-feedback-secondary-subtle);
         color: var(--mds-text-feedback-secondary);
-        font-size: .75rem;
+        font-size: var(--ll-font-size-caption);
         font-style: normal;
     }
     .badge.bg-primary,
@@ -605,7 +605,7 @@ body.mds-premium .ll-pill {
         }
     }
     .dropdown-header {
-        font-size: .75rem;
+        font-size: var(--ll-font-size-caption);
         font-weight: var(--mds-font-weight-semibold);
         letter-spacing: .06em;
         text-transform: uppercase;
@@ -772,7 +772,7 @@ body.mds-premium .ll-pill {
         thead th,
         th.header {
             color: var(--mds-text-muted);
-            font-size: .8125rem;
+            font-size: var(--mds-font-size-paragraph-small);
             font-weight: var(--mds-font-weight-semibold);
             background: var(--mds-bg-surface-subtle);
             border-bottom: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
@@ -841,7 +841,7 @@ body.mds-premium .ll-ai-badge,
     border-radius: var(--mds-border-radius-sm);
     background: var(--mds-bg-feedback-info-light, #e6f3f5);
     color: var(--mds-text-feedback-info, #004d5a);
-    font-size: .6875rem;
+    font-size: var(--ll-font-size-caption);
     font-weight: var(--mds-font-weight-semibold);
     font-style: normal;
     line-height: 1.4;
@@ -966,7 +966,7 @@ body.mds-premium .ll-rai {
         padding-top: var(--mds-spacing-sm);
         border-top: var(--mds-stroke-weight-sm) solid var(--mds-border-subtle);
         color: var(--mds-text-muted);
-        font-size: .8125rem;
+        font-size: var(--mds-font-size-paragraph-small);
         .ll-ico {
             width: 16px;
             height: 16px;
