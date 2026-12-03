@@ -19,6 +19,10 @@ A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. From [LMS
 - **One simple settings page**: site name and description, logo, login image, colour, font (Noto Sans built in, or any Google Font), text size, course format, contact details, and outgoing SMTP.
 - Full width everywhere, mobile friendly, light theme.
 
+## New in 1.7.0
+- **Course landing pages.** Switch one on per course (course menu > Landing page) and visitors who aren't enrolled get a modern sales page built from the course itself, with a sticky enrol card, course content, trainers, FAQ and related courses. The editor has a live preview.
+- **Design system pass.** One set of control heights (32 / 42 / 48px), readable icons in every button, aligned rows, and type and corners on the Moodle Design System scale.
+
 ## New in 1.6.0
 - **Moodle Design System**: built on MDS 5.6.0 tokens and components (Noto Sans, Font Awesome 6.7.2, Moodle blue, 42px fields, MDS buttons, badges, alerts, switches, menus, pagination), finished in the LMS Labs premium style. Applies to Moodle core pages and plugin pages too.
 - **Responsible AI (EU AI Act)**: "AI" badges on every entry that opens an AI-powered LMS Labs plugin, and a "Using AI on this site" panel in the Help centre. The theme itself uses no AI and holds no AI keys. See `docs/eu-ai-act.md`.

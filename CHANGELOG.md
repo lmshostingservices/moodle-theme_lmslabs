@@ -2,6 +2,27 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.7.0] - 2026-12-03
+
+### Added
+- Course landing pages. Every course can switch on a landing page: the page people see before they enrol. With it on, Moodle's Course information page, and the enrolment page for anyone not yet enrolled, open the landing page instead (links into the course from the catalogue land there too).
+  - Built from the course itself: title, picture, category, teachers (with their profile bio), sections and activities (with MDS activity icons by type), learner count, dates, badges, certificate and completion tracking, and the price of a paid enrolment method.
+  - A sticky enrol card offers the right next step for each visitor: Log in to enrol, Enrol now (or the price), Look inside as a guest, Continue learning (with progress) for enrolled learners, Open course for teachers, or Ask about this course when enrolment is by invitation.
+  - Hero with tagline, level and delivery badges, "What you will learn", at-a-glance stat tiles, collapsible course content with Expand all, Who this course is for, Before you start, your trainers, FAQ, related courses, Copy link and Email sharing, an in-page nav that follows the scroll, a trailer that only loads when played, and a buy bar on phones.
+  - Landing page editor (course menu > Landing page, for anyone who can edit course settings): an MDS Switch turns the page on at once; tagline, outcomes, level and delivery (choice cards), duration, price, trailer, audience, requirements, FAQ and which parts to show, with a live preview of the real page at desktop size that updates as you type.
+  - Teachers looking at their own landing page see a bar saying whether visitors see it, with Edit landing page and Open course.
+  - New table `theme_lmslabs_landing` (upgrade step 2026120301); a course's landing page is deleted with the course.
+
+### Changed
+- Moodle Design System audit and fixes (measured on 29 screens before and after; see `docs/mds-audit-1.7.0.md`):
+  - One set of control heights: 32px small, 42px default, 48px large (new `scss/mds/_controls.scss`). Default buttons are now 42px, the same as fields, so buttons and fields in one row line up. Before: 29 different heights; after: every button, field, select, pill, icon button and segment is one of the three (MDS switch, checkbox and pagination keep their MDS sizes).
+  - No clickable control under 32px (was 164: icon buttons in table rows, shortcut add, filter Clear, sort, segment buttons).
+  - Icons inside buttons and pills are drawn at the MDS 12px glyph (were 6px in pills and 9px in buttons, so many read as dots).
+  - Rows of controls share one centre line: page-header actions, filter bars, toolbars and the top bar (35 misaligned rows down to 1, an input with buttons inside it).
+  - Badge text no longer overflows its line (MDS badge line height 12px under 14px text).
+  - Type and corners on the MDS scale: 560 raw font sizes (13px, 12.5px, 13.5px, 15px...) now use MDS size tokens plus one caption size (12px); 405 raw corner radii (7px, 9px, 10px, 14px, 18px...) now use the MDS radius tokens.
+  - Course card status ("Visible") is an outlined MDS badge instead of a solid green block.
+
 ## [v1.6.0] - 2026-12-03
 
 ### Changed
