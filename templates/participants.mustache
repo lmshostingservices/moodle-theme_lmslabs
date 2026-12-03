@@ -37,7 +37,7 @@
         {{#hasgroups}}<label class="ll-fb-sort"><select data-pt-group aria-label="{{#str}}group{{/str}}"><option value="">{{#str}}pt_allgroups, theme_lmslabs{{/str}}</option>{{#groups}}<option value="{{id}}">{{{name}}}</option>{{/groups}}</select></label>{{/hasgroups}}
         <span class="ll-fb-spacer"></span>
         <a class="ll-pill" href="{{enrolurl}}" data-ll-tip-self data-ll-tip="{{#str}}ph_enrol, theme_lmslabs{{/str}}">{{{i.door}}}<span>{{#str}}enrolmentinstances, enrol{{/str}}</span></a>
-        {{#canenrol}}<button type="button" class="btn btn-primary ll-btn-icon" data-pt="openenrol">{{{i.userplus}}}<span>{{#str}}pt_enrol, theme_lmslabs{{/str}}</span></button>{{/canenrol}}
+        {{#canenrol}}<button type="button" class="mds-btn btn btn-primary ll-btn-icon" data-pt="openenrol">{{{i.userplus}}}<span>{{#str}}pt_enrol, theme_lmslabs{{/str}}</span></button>{{/canenrol}}
     </div>
 
     <div class="ll-table-card">
@@ -101,7 +101,7 @@
             <details class="ll-pt-paste"><summary>{{{i.paste}}}{{#str}}ch_paste, theme_lmslabs{{/str}}</summary><textarea class="form-control" rows="3" data-pt-paste placeholder="{{#str}}ch_paste_ph, theme_lmslabs{{/str}}"></textarea></details>
             <div class="ll-ib-modalfoot ll-pt-enrolfoot">
                 <label class="ll-f"><span data-ll-tip="{{#str}}pt_role_tip, theme_lmslabs{{/str}}">{{#str}}pt_enrolas, theme_lmslabs{{/str}}</span><select class="form-select custom-select" data-pt-roleid>{{#assignable}}<option value="{{id}}"{{#selected}} selected{{/selected}}>{{name}}</option>{{/assignable}}</select></label>
-                <button type="button" class="btn btn-primary" data-pt="enrol">{{#str}}pt_enrolbtn, theme_lmslabs{{/str}}</button>
+                <button type="button" class="mds-btn btn btn-primary" data-pt="enrol">{{#str}}pt_enrolbtn, theme_lmslabs{{/str}}</button>
             </div>
         </div>
     </div>
@@ -112,7 +112,7 @@
             <header><h3>{{#str}}bk_message, theme_lmslabs{{/str}}</h3><button type="button" class="ll-iconbtn" data-pt="close" aria-label="{{#str}}closebuttontitle{{/str}}">{{{i.x}}}</button></header>
             <p class="ll-ib-modalhelp">{{#str}}msg_broadcast_desc, theme_lmslabs{{/str}}</p>
             <textarea class="form-control" rows="5" data-pt-msg placeholder="{{#str}}msg_write, theme_lmslabs{{/str}}"></textarea>
-            <div class="ll-ib-modalfoot"><button type="button" class="btn btn-primary ll-btn-icon" data-pt="send">{{{i.send}}}<span>{{#str}}send, message{{/str}}</span></button></div>
+            <div class="ll-ib-modalfoot"><button type="button" class="mds-btn btn btn-primary ll-btn-icon" data-pt="send">{{{i.send}}}<span>{{#str}}send, message{{/str}}</span></button></div>
         </div>
     </div>
     {{/canmessage}}

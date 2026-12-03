@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace theme_lmslabs\local;
 
 use badge;
@@ -86,7 +85,7 @@ class badges {
         imagealphablending($im, false);
         imagefill($im, 0, 0, imagecolorallocatealpha($im, 0, 0, 0, 127));
         imagealphablending($im, true);
-        $hex = ltrim((string)get_config('theme_lmslabs', 'brandcolor') ?: '#2563eb', '#');
+        $hex = ltrim((string)get_config('theme_lmslabs', 'brandcolor') ?: '#0f6cbf', '#');
         $rgb = array_map('hexdec', str_split(strlen($hex) === 3 ? preg_replace('/./', '$0$0', $hex) : $hex, 2));
         imagefilledellipse($im, 256, 256, 480, 480, imagecolorallocate($im, ...$rgb));
         imagefilledellipse($im, 256, 256, 400, 400, imagecolorallocate($im, 255, 255, 255));

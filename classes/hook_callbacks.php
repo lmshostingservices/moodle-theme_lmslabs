@@ -17,7 +17,6 @@
 namespace theme_lmslabs;
 
 use theme_lmslabs\local\request;
-
 use moodle_url;
 
 /**
@@ -39,9 +38,11 @@ class hook_callbacks {
         $script = request::script();
         // One-hop view switch: the link goes straight to the destination page with ?lmsw=boost|lmslabs, so there is
         // no separate switch request and redirect before the page loads.
-        if (!during_initial_install() && !CLI_SCRIPT && !AJAX_SCRIPT && ($CFG->theme ?? '') === 'lmslabs' &&
+        if (
+            !during_initial_install() && !CLI_SCRIPT && !AJAX_SCRIPT && ($CFG->theme ?? '') === 'lmslabs' &&
                 isset($SESSION) && request::get('lmsw') !== null && isloggedin() && !isguestuser() &&
-                request::get('sesskey') !== null && confirm_sesskey()) {
+                request::get('sesskey') !== null && confirm_sesskey()
+        ) {
             if (request::get('lmsw') === 'boost' && is_siteadmin()) {
                 $SESSION->theme = 'boost';
                 $SESSION->theme_lmslabs_boostview = 1;
@@ -59,14 +60,18 @@ class hook_callbacks {
             if (!empty($SESSION->theme_lmslabs_boostview) && empty($SESSION->theme)) {
                 $SESSION->theme = 'boost';
             }
-            if (!empty($SESSION->theme) && strpos($script, '/theme/lmslabs/') !== false &&
-                    strpos($script, '/theme/lmslabs/switch.php') === false && strpos($script, '/theme/lmslabs/ajax/') === false) {
+            if (
+                !empty($SESSION->theme) && strpos($script, '/theme/lmslabs/') !== false &&
+                    strpos($script, '/theme/lmslabs/switch.php') === false && strpos($script, '/theme/lmslabs/ajax/') === false
+            ) {
                 unset($SESSION->theme);
                 return;
             }
         }
-        if (during_initial_install() || CLI_SCRIPT || AJAX_SCRIPT || ($CFG->theme ?? '') !== 'lmslabs' ||
-                !empty($SESSION->theme)) {
+        if (
+            during_initial_install() || CLI_SCRIPT || AJAX_SCRIPT || ($CFG->theme ?? '') !== 'lmslabs' ||
+                !empty($SESSION->theme)
+        ) {
             return;
         }
         if (substr($script, -strlen('/my/courses.php')) === '/my/courses.php') {
@@ -102,14 +107,18 @@ class hook_callbacks {
         if (!$course || $course->id == SITEID) {
             return;
         }
-        if (strpos($path, '/course/view.php') !== 0 && strpos($path, '/course/section.php') !== 0 &&
-                strpos($path, '/mod/') !== 0) {
+        if (
+            strpos($path, '/course/view.php') !== 0 && strpos($path, '/course/section.php') !== 0 &&
+                strpos($path, '/mod/') !== 0
+        ) {
             return;
         }
         $lock = \theme_lmslabs\local\programs::lock($course, (int)$USER->id);
         if ($lock) {
             redirect(
-                new moodle_url('/theme/lmslabs/courses.php'), $lock['reason'], null,
+                new moodle_url('/theme/lmslabs/courses.php'),
+                $lock['reason'],
+                null,
                 \core\output\notification::NOTIFY_INFO
             );
         }
@@ -138,7 +147,9 @@ class hook_callbacks {
         $url = new moodle_url($back, ['lmsw' => 'lmslabs', 'sesskey' => sesskey()]);
         $label = get_string('returntolmslabs', 'theme_lmslabs');
         $hook->add_html(
-            '<a href="' . s($url->out(false)) . '" class="theme-lmslabs-return" onclick="this.style.opacity=.7;this.lastChild.nodeValue=\'…\'" style="position:fixed;z-index:1100;left:20px;' .
+            '<a href="' . s($url->out(false)) . '" class="theme-lmslabs-return" ' .
+                'onclick="this.style.opacity=.7;this.lastChild.nodeValue=\'…\'" ' .
+                'style="position:fixed;z-index:1100;left:20px;' .
             'bottom:20px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;' .
             'border-radius:999px;background:#111827;color:#fff;font:500 13px/1 system-ui,sans-serif;text-decoration:none;' .
             'box-shadow:0 10px 30px rgba(17,24,39,.25)">' .

@@ -64,10 +64,12 @@ if ($action && confirm_sesskey()) {
                 'descriptionformat' => FORMAT_PLAIN,
                 'visible' => 1,
                 'component' => '',
-            ]
+                ]
             );
             redirect(
-                new moodle_url($url, ['open' => $newid]), get_string('ch_created', 'theme_lmslabs', s($name)), null,
+                new moodle_url($url, ['open' => $newid]),
+                get_string('ch_created', 'theme_lmslabs', s($name)),
+                null,
                 \core\output\notification::NOTIFY_SUCCESS
             );
             break;
@@ -87,7 +89,9 @@ if ($action && confirm_sesskey()) {
                 cohort_delete_cohort($cohort);
             }
             redirect(
-                $url, get_string('ch_deleted', 'theme_lmslabs', format_string($cohort->name)), null,
+                $url,
+                get_string('ch_deleted', 'theme_lmslabs', format_string($cohort->name)),
+                null,
                 \core\output\notification::NOTIFY_SUCCESS
             );
             break;
@@ -100,8 +104,11 @@ if ($action && confirm_sesskey()) {
             $missing = [];
             foreach ($tokens as $t) {
                 $user = $DB->get_record_select(
-                    'user', 'deleted = 0 AND mnethostid = :h AND (LOWER(username) = :u OR LOWER(email) = :e)',
-                    ['h' => $CFG->mnet_localhost_id, 'u' => $t, 'e' => $t], 'id', IGNORE_MULTIPLE
+                    'user',
+                    'deleted = 0 AND mnethostid = :h AND (LOWER(username) = :u OR LOWER(email) = :e)',
+                    ['h' => $CFG->mnet_localhost_id, 'u' => $t, 'e' => $t],
+                    'id',
+                    IGNORE_MULTIPLE
                 );
                 if (!$user) {
                     $missing[] = $t;
@@ -113,19 +120,25 @@ if ($action && confirm_sesskey()) {
                 }
             }
             $msg = get_string(
-                'ch_pasted', 'theme_lmslabs', ['added' => $added, 'already' => $already,
+                'ch_pasted',
+                'theme_lmslabs',
+                ['added' => $added, 'already' => $already,
                 'cohort' => format_string($cohort->name)]
             );
             if ($missing) {
                 $msg .= ' ' . get_string(
-                    'ch_missing', 'theme_lmslabs', s(
-                    implode(', ', array_slice($missing, 0, 10)) .
-                    (count($missing) > 10 ? '…' : '')
-                )
+                    'ch_missing',
+                    'theme_lmslabs',
+                    s(
+                        implode(', ', array_slice($missing, 0, 10)) .
+                        (count($missing) > 10 ? '…' : '')
+                    )
                 );
             }
             redirect(
-                new moodle_url($url, ['open' => $cohort->id]), $msg, null,
+                new moodle_url($url, ['open' => $cohort->id]),
+                $msg,
+                null,
                 $missing ? \core\output\notification::NOTIFY_WARNING : \core\output\notification::NOTIFY_SUCCESS
             );
             break;
@@ -146,10 +159,14 @@ foreach ($cohorts as $c) {
     $totalmembers += $n;
     $faces = [];
     $namefields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
-    foreach ($DB->get_records_sql("SELECT u.id, $namefields FROM {cohort_members} cm
+    foreach (
+        $DB->get_records_sql("SELECT u.id, $namefields FROM {cohort_members} cm
                                      JOIN {user} u ON u.id = cm.userid
-                                    WHERE cm.cohortid = :c AND u.deleted = 0 ORDER BY cm.timeadded DESC", ['c' => $c->id], 0, 5) as $u) {
-        $faces[] = ['initials' => core_text::strtoupper(core_text::substr($u->firstname, 0, 1) . core_text::substr($u->lastname, 0, 1)),
+                                    WHERE cm.cohortid = :c AND u.deleted = 0 ORDER BY cm
+                                        .timeadded DESC", ['c' => $c->id], 0, 5) as $u
+    ) {
+        $faces[] = ['initials' => core_text::strtoupper(core_text::substr($u->firstname, 0, 1)
+            . core_text::substr($u->lastname, 0, 1)),
             'name' => fullname($u), 'tint' => $u->id % 6];
     }
     $rows[] = [

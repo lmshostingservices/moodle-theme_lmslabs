@@ -48,7 +48,10 @@ class participants {
                                          JOIN {user_enrolments} ue ON ue.userid = u.id
                                          JOIN {enrol} e ON e.id = ue.enrolid
                                         WHERE e.courseid = :c AND u.deleted = 0
-                                     ORDER BY u.lastname, u.firstname", ['c' => $course->id], 0, self::LIMIT
+                                     ORDER BY u.lastname, u.firstname",
+            ['c' => $course->id],
+            0,
+            self::LIMIT
         );
         if (!$users) {
             return [];
@@ -59,21 +62,27 @@ class participants {
             $p + ['c' => $course->id]
         );
         $enrol = [];
-        foreach ($DB->get_recordset_sql("SELECT ue.id, ue.userid, ue.status, ue.timestart, ue.timeend, e.enrol, e.status AS estatus
+        foreach (
+            $DB->get_recordset_sql("SELECT ue.id, ue.userid, ue.status, ue.timestart, ue.timeend, e.enrol, e.status AS estatus
                                            FROM {user_enrolments} ue JOIN {enrol} e ON e.id = ue.enrolid
-                                          WHERE e.courseid = :c AND ue.userid $in", $p + ['c' => $course->id]) as $r) {
+                                          WHERE e.courseid = :c AND ue.userid $in", $p + ['c' => $course->id]) as $r
+        ) {
             $enrol[$r->userid][] = $r;
         }
         $roles = [];
         $rolenames = role_fix_names(get_all_roles($ctx), $ctx, ROLENAME_ALIAS, true);
-        foreach ($DB->get_recordset_sql("SELECT ra.id, ra.userid, ra.roleid FROM {role_assignments} ra
-                                          WHERE ra.contextid = :ctx AND ra.userid $in", $p + ['ctx' => $ctx->id]) as $r) {
+        foreach (
+            $DB->get_recordset_sql("SELECT ra.id, ra.userid, ra.roleid FROM {role_assignments} ra
+                                          WHERE ra.contextid = :ctx AND ra.userid $in", $p + ['ctx' => $ctx->id]) as $r
+        ) {
             $roles[$r->userid][$r->roleid] = $rolenames[$r->roleid] ?? '';
         }
         $groups = [];
-        foreach ($DB->get_recordset_sql("SELECT gm.id, gm.userid, g.id AS gid, g.name FROM {groups_members} gm
+        foreach (
+            $DB->get_recordset_sql("SELECT gm.id, gm.userid, g.id AS gid, g.name FROM {groups_members} gm
                                            JOIN {groups} g ON g.id = gm.groupid
-                                          WHERE g.courseid = :c AND gm.userid $in", $p + ['c' => $course->id]) as $r) {
+                                          WHERE g.courseid = :c AND gm.userid $in", $p + ['c' => $course->id]) as $r
+        ) {
             $groups[$r->userid][$r->gid] = format_string($r->name);
         }
         $completion = new \completion_info($course);
@@ -83,8 +92,10 @@ class participants {
         foreach ($users as $u) {
             $active = false;
             foreach ($enrol[$u->id] ?? [] as $e) {
-                if ($e->status == ENROL_USER_ACTIVE && $e->estatus == ENROL_INSTANCE_ENABLED &&
-                        (!$e->timestart || $e->timestart <= $now) && (!$e->timeend || $e->timeend > $now)) {
+                if (
+                    $e->status == ENROL_USER_ACTIVE && $e->estatus == ENROL_INSTANCE_ENABLED &&
+                        (!$e->timestart || $e->timestart <= $now) && (!$e->timeend || $e->timeend > $now)
+                ) {
                     $active = true;
                 }
             }
@@ -98,7 +109,8 @@ class participants {
                 'id' => (int)$u->id,
                 'name' => fullname($u),
                 'email' => $u->email,
-                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)),
+                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1)
+                    . \core_text::substr($u->lastname, 0, 1)),
                 'tint' => $u->id % 6,
                 'roles' => array_map(function ($n) {
                     return ['name' => $n];
@@ -115,14 +127,16 @@ class participants {
                 'status' => $status,
                 'statuslabel' => get_string('pt_status_' . $status, 'theme_lmslabs'),
                 'methods' => implode(
-                    ', ', array_unique(
-                    array_map(function ($e) {
-                    return get_string('pluginname', 'enrol_' . $e->enrol);
-                }, $enrol[$u->id] ?? [])
-                )
+                    ', ',
+                    array_unique(
+                        array_map(function ($e) {
+                            return get_string('pluginname', 'enrol_' . $e->enrol);
+                        }, $enrol[$u->id] ?? [])
+                    )
                 ),
                 'profileurl' => (new moodle_url('/theme/lmslabs/profile.php', ['id' => $u->id]))->out(false),
-                'gradesurl' => (new moodle_url('/grade/report/user/index.php', ['id' => $course->id, 'userid' => $u->id]))->out(false),
+                'gradesurl' => (new moodle_url('/grade/report/user/index.php', ['id' => $course->id,
+                    'userid' => $u->id]))->out(false),
                 'messageurl' => (new moodle_url('/theme/lmslabs/messages.php', ['id' => $u->id]))->out(false),
             ];
         }
@@ -165,14 +179,17 @@ class participants {
                                            AND NOT EXISTS (SELECT 1 FROM {user_enrolments} ue JOIN {enrol} e ON e.id = ue.enrolid
                                                             WHERE e.courseid = :c AND ue.userid = u.id)
                                   ORDER BY u.lastname, u.firstname",
-            ['t1' => $t, 't2' => $t, 't3' => $t, 'c' => $course->id, 'guest' => $CFG->siteguest], 0, 20
+            ['t1' => $t, 't2' => $t, 't3' => $t, 'c' => $course->id, 'guest' => $CFG->siteguest],
+            0,
+            20
         );
         return array_values(
             array_map(function ($u) {
-            return ['id' => (int)$u->id, 'name' => fullname($u), 'email' => $u->email,
-                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)),
+                return ['id' => (int)$u->id, 'name' => fullname($u), 'email' => $u->email,
+                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1)
+                    . \core_text::substr($u->lastname, 0, 1)),
                 'tint' => $u->id % 6];
-        }, $rs)
+            }, $rs)
         );
     }
 

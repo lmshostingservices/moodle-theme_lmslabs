@@ -50,17 +50,23 @@ $data['classicurl'] = (new moodle_url('/course/management.php', ['classic' => 1]
 $data['cancreatecategory'] = has_capability('moodle/category:manage', $context);
 $data['strjson'] = json_encode(
     array_combine(
-    ['nowvisible', 'nowhidden', 'ordersaved', 'error', 'collapseall', 'expandall'],
-    array_map(function ($k) {
-        return get_string('cm_' . $k, 'theme_lmslabs', '{name}');
-    }, ['nowvisible', 'nowhidden', 'ordersaved', 'error', 'collapseall', 'expandall'])
-), JSON_HEX_TAG | JSON_HEX_AMP
+        ['nowvisible', 'nowhidden', 'ordersaved', 'error', 'collapseall', 'expandall'],
+        array_map(function ($k) {
+            return get_string('cm_' . $k, 'theme_lmslabs', '{name}');
+        }, ['nowvisible', 'nowhidden', 'ordersaved', 'error', 'collapseall', 'expandall'])
+    ),
+    JSON_HEX_TAG | JSON_HEX_AMP
 );
 $data['i'] = [
     'plus' => icons::svg('plus'), 'folder' => icons::svg('folder-plus'), 'search' => icons::svg('search'),
     'chevron' => icons::svg('chevron-down', 'll-ico ll-cat-caret'), 'grip' => icons::svg('grip-vertical'),
     'pencil' => icons::svg('pencil'), 'arrow' => icons::svg('arrow-up-right'), 'users' => icons::svg('users'),
-    'more' => icons::svg('ellipsis'), 'layers' => icons::svg('layers'), 'image' => icons::svg('image'), 'lock' => icons::svg('lock'), 'eye' => icons::svg('eye'), 'eyeoff' => icons::svg('eye-off'),
+    'more' => icons::svg('ellipsis'),
+    'layers' => icons::svg('layers'),
+    'image' => icons::svg('image'),
+    'lock' => icons::svg('lock'),
+    'eye' => icons::svg('eye'),
+    'eyeoff' => icons::svg('eye-off'),
 ];
 
 $PAGE->requires->js(new moodle_url('/theme/lmslabs/javascript/manage.js'));

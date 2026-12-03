@@ -117,15 +117,17 @@ class grading {
                 'primarylabel' => get_string($tool ? 'gr_open_' . $tool : 'gr_open_' . $cm->modname, 'theme_lmslabs'),
                 'isfastgrade' => $tool === 'fastgrade',
                 'isaigrader' => $tool === 'aigrader',
+                'aibadge' => $tool === 'aigrader' ? responsibleai::badge() : '',
                 'secondaryurl' => $secondary ? $secondary->out(false) : null,
                 'reporturl' => $tool === 'fastgrade' && has_capability('local/fastgrade:viewreport', $ctx) ?
                     (new moodle_url('/local/fastgrade/report.php', ['id' => $cm->id]))->out(false) : null,
             ];
         }
         usort(
-            $rows, function ($a, $b) {
-            return $b['todo'] <=> $a['todo'];
-        }
+            $rows,
+            function ($a, $b) {
+                return $b['todo'] <=> $a['todo'];
+            }
         );
         return [
             'rows' => $rows,
@@ -147,7 +149,8 @@ class grading {
         global $DB;
         $submitted = $DB->count_records_select(
             'assign_submission',
-            "assignment = ? AND latest = 1 AND status = 'submitted' AND userid > 0", [$assignid]
+            "assignment = ? AND latest = 1 AND status = 'submitted' AND userid > 0",
+            [$assignid]
         );
         $todo = (int)$DB->count_records_sql(
             "SELECT COUNT(s.id)
@@ -155,7 +158,9 @@ class grading {
           LEFT JOIN {assign_grades} g ON g.assignment = s.assignment AND g.userid = s.userid
                                      AND g.attemptnumber = s.attemptnumber
               WHERE s.assignment = ? AND s.latest = 1 AND s.status = 'submitted' AND s.userid > 0
-                AND (g.id IS NULL OR g.grade IS NULL OR g.grade < 0 OR s.timemodified >= g.timemodified)", [$assignid]);
+                AND (g.id IS NULL OR g.grade IS NULL OR g.grade < 0 OR s.timemodified >= g.timemodified)",
+            [$assignid]
+        );
         return [$submitted, $todo];
     }
 
@@ -186,7 +191,8 @@ class grading {
                   JOIN {question_references} qr ON qr.itemid = qs.id AND qr.component = 'mod_quiz' AND qr.questionarea = 'slot'
                   JOIN {question_versions} qv ON qv.questionbankentryid = qr.questionbankentryid
                   JOIN {question} q ON q.id = qv.questionid AND q.qtype = 'essay'
-                 WHERE qs.quizid = ?", [$quizid]
+                 WHERE qs.quizid = ?",
+                [$quizid]
             );
         }
         return [$submitted, (int)($r->todo ?? 0), $essays];

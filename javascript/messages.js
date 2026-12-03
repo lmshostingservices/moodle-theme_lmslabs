@@ -316,7 +316,7 @@
                 box.innerHTML = '<div class="ll-ib-personhead">' + avatar(u, 'll-ib-bigav') + '<strong>' + esc(p.name) + '</strong>' +
                     (p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : '') +
                     '<span>' + esc(u.isonline ? S.online : S.lastseen.replace('{t}', p.lastaccess)) + '</span>' +
-                    '<a class="btn btn-secondary btn-sm" href="' + esc(p.profileurl) + '">' + esc(S.profile) + '</a></div>' +
+                    '<a class="mds-btn btn btn-secondary btn-sm mds-btn--size-sm" href="' + esc(p.profileurl) + '">' + esc(S.profile) + '</a></div>' +
                     '<h4>' + esc(S.together) + '</h4><ul class="ll-ib-courses">' + courses + '</ul>';
             }).catch(function() {
                 box.querySelector('.ll-ib-loading').remove();

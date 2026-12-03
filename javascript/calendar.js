@@ -303,9 +303,9 @@
                 (e.done ? '<p class="ll-cal-tag is-done">' + esc(S.done) + '</p>' : '') +
                 (e.description ? '<p class="ll-cal-ddesc">' + esc(e.description) + '</p>' : '') +
                 '<div class="ll-cal-dactions">' +
-                (e.url ? '<a class="btn btn-primary" href="' + esc(e.url) + '">' + esc(S.open) + '</a>' : '') +
-                '<a class="btn btn-secondary" target="_blank" rel="noopener" href="' + esc(gcal(e)) + '">' + esc(S.google) + '</a>' +
-                '<a class="btn btn-secondary" download="' + esc(e.name.replace(/[^\w ]+/g, '').slice(0, 40) || 'event') + '.ics" href="' +
+                (e.url ? '<a class="mds-btn btn btn-primary" href="' + esc(e.url) + '">' + esc(S.open) + '</a>' : '') +
+                '<a class="mds-btn btn btn-secondary" target="_blank" rel="noopener" href="' + esc(gcal(e)) + '">' + esc(S.google) + '</a>' +
+                '<a class="mds-btn btn btn-secondary" download="' + esc(e.name.replace(/[^\w ]+/g, '').slice(0, 40) || 'event') + '.ics" href="' +
                 ics(e) + '">' + esc(S.ics) + '</a>' +
                 (e.mine ? '<button type="button" class="ll-linkbtn ll-danger" data-cal="ddelete" data-id="' + e.id + '">' +
                     esc(S.delete) + '</button>' : '') + '</div></div>';

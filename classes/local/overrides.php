@@ -14,14 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace theme_lmslabs\local;
 
 use cm_info;
 use context_module;
 use moodle_url;
-
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Overrides for assignments and quizzes: who gets different dates, time or attempts, set in one step.
@@ -61,9 +58,10 @@ class overrides {
             }
         }
         usort(
-            $out, function ($a, $b) {
-            return $b['count'] <=> $a['count'] ?: strcmp($a['name'], $b['name']);
-        }
+            $out,
+            function ($a, $b) {
+                return $b['count'] <=> $a['count'] ?: strcmp($a['name'], $b['name']);
+            }
         );
         return $out;
     }
@@ -166,16 +164,18 @@ class overrides {
                 } else {
                     $text = $v ? self::show((int)$v) : get_string('ov_nodate', 'theme_lmslabs');
                 }
-                $changes[] = ['label' => get_string('ov_f_' . $f, 'theme_lmslabs'), 'value' => $text, 'was' => self::was($inst, $f)];
+                $changes[] = ['label' => get_string('ov_f_' . $f, 'theme_lmslabs'), 'value' => $text,
+                    'was' => self::was($inst, $f)];
             }
             $out[] = ['id' => (int)$o->id, 'who' => $who, 'initials' => $initials, 'isgroup' => $isgroup,
                 'tint' => ((int)($o->userid ?: $o->groupid)) % 6, 'changes' => $changes,
                 'userid' => (int)$o->userid, 'groupid' => (int)$o->groupid];
         }
         usort(
-            $out, function ($a, $b) {
-            return strcmp($a['who'], $b['who']);
-        }
+            $out,
+            function ($a, $b) {
+                return strcmp($a['who'], $b['who']);
+            }
         );
         return $out;
     }
@@ -227,7 +227,8 @@ class overrides {
             $table = $type === 'quiz' ? 'quiz_overrides' : 'assign_overrides';
             $key = $type === 'quiz' ? 'quiz' : 'assignid';
             $existing = $DB->get_record(
-                $table, [$key => $inst->id, 'userid' => $t['userid'] ?? null,
+                $table,
+                [$key => $inst->id, 'userid' => $t['userid'] ?? null,
                 'groupid' => $t['groupid'] ?? null]
             );
             $data = $values + $t;

@@ -44,13 +44,13 @@
                     <div class="ll-ap-file">
                         <span class="ll-ap-thumb ll-ap-logo">{{#logo}}<img src="{{logo}}" alt="" data-ap-logoimg>{{/logo}}{{^logo}}<b>{{initial}}</b>{{/logo}}</span>
                         <div class="ll-ap-filemain"><strong data-ll-tip="{{#str}}tip_ap_logo, theme_lmslabs{{/str}}">{{#str}}logo, theme_lmslabs{{/str}}</strong><span>{{#str}}ap_logo_desc, theme_lmslabs{{/str}}</span>
-                            <div class="ll-ap-filebtns"><label class="btn btn-outline-secondary btn-sm ll-btn-icon">{{{i.upload}}}<span>{{#str}}ap_choose, theme_lmslabs{{/str}}</span><input type="file" name="logo" accept=".png,.jpg,.jpeg,.svg,.webp" data-ap-logo hidden></label>
+                            <div class="ll-ap-filebtns"><label class="mds-btn btn btn-outline-secondary btn-sm mds-btn--size-sm ll-btn-icon">{{{i.upload}}}<span>{{#str}}ap_choose, theme_lmslabs{{/str}}</span><input type="file" name="logo" accept=".png,.jpg,.jpeg,.svg,.webp" data-ap-logo hidden></label>
                             {{#haslogo}}<label class="ll-chipcheck"><input type="checkbox" name="removelogo" value="1"><span>{{{i.check}}}{{#str}}ap_remove, theme_lmslabs{{/str}}</span></label>{{/haslogo}}</div></div>
                     </div>
                     <div class="ll-ap-file">
                         <span class="ll-ap-thumb">{{#loginimage}}<img src="{{loginimage}}" alt="">{{/loginimage}}{{^loginimage}}{{{i.image}}}{{/loginimage}}</span>
                         <div class="ll-ap-filemain"><strong data-ll-tip="{{#str}}tip_ap_login, theme_lmslabs{{/str}}">{{#str}}loginimage, theme_lmslabs{{/str}}</strong><span>{{#str}}ap_login_desc, theme_lmslabs{{/str}}</span>
-                            <div class="ll-ap-filebtns"><label class="btn btn-outline-secondary btn-sm ll-btn-icon">{{{i.upload}}}<span>{{#str}}ap_choose, theme_lmslabs{{/str}}</span><input type="file" name="loginimage" accept=".png,.jpg,.jpeg,.webp" hidden></label>
+                            <div class="ll-ap-filebtns"><label class="mds-btn btn btn-outline-secondary btn-sm mds-btn--size-sm ll-btn-icon">{{{i.upload}}}<span>{{#str}}ap_choose, theme_lmslabs{{/str}}</span><input type="file" name="loginimage" accept=".png,.jpg,.jpeg,.webp" hidden></label>
                             {{#hasloginimage}}<label class="ll-chipcheck"><input type="checkbox" name="removelogin" value="1"><span>{{{i.check}}}{{#str}}ap_remove, theme_lmslabs{{/str}}</span></label>{{/hasloginimage}}</div></div>
                     </div>
                 </div>
@@ -93,7 +93,7 @@
                 <p class="ll-fhint"><a href="{{testurl}}" data-ll-tip="{{#str}}tip_ap_smtptest, theme_lmslabs{{/str}}">{{#str}}ap_smtp_test, theme_lmslabs{{/str}}</a></p>
             </div>
         </section>
-        <div class="ll-rt-bar"><button type="submit" class="btn btn-primary ll-btn-icon">{{{i.check}}}<span>{{#str}}savechanges{{/str}}</span></button></div>
+        <div class="ll-rt-bar"><button type="submit" class="mds-btn btn btn-primary ll-btn-icon">{{{i.check}}}<span>{{#str}}savechanges{{/str}}</span></button></div>
     </div>
 
     <aside class="ll-ap-aside" aria-label="{{#str}}ap_preview, theme_lmslabs{{/str}}">

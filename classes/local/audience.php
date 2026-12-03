@@ -53,20 +53,21 @@ class audience {
             'courses' => array_values(array_filter(array_map('intval', $a['courses'] ?? []))),
             'groups' => array_values(
                 array_filter(
-                array_map(function ($g) {
-                return trim(clean_param((string)$g, PARAM_TEXT));
-            }, $a['groups'] ?? []), 'strlen'
-            )
+                    array_map(function ($g) {
+                        return trim(clean_param((string)$g, PARAM_TEXT));
+                    }, $a['groups'] ?? []),
+                    'strlen'
+                )
             ),
             'fields' => array_values(
                 array_filter(
-                array_map(function ($f) {
-                $field = clean_param($f['field'] ?? '', PARAM_ALPHANUMEXT);
-                $op = in_array($f['op'] ?? 'is', ['is', 'contains', 'starts', 'isnot']) ? $f['op'] : 'is';
-                $value = trim(clean_param((string)($f['value'] ?? ''), PARAM_TEXT));
-                return ($field !== '') ? ['field' => $field, 'op' => $op, 'value' => $value] : null;
-            }, $a['fields'] ?? [])
-            )
+                    array_map(function ($f) {
+                        $field = clean_param($f['field'] ?? '', PARAM_ALPHANUMEXT);
+                        $op = in_array($f['op'] ?? 'is', ['is', 'contains', 'starts', 'isnot']) ? $f['op'] : 'is';
+                        $value = trim(clean_param((string)($f['value'] ?? ''), PARAM_TEXT));
+                        return ($field !== '') ? ['field' => $field, 'op' => $op, 'value' => $value] : null;
+                    }, $a['fields'] ?? [])
+                )
             ),
         ];
     }
@@ -122,7 +123,9 @@ class audience {
                 global $DB;
                 $names = $DB->get_fieldset_sql(
                     'SELECT DISTINCT LOWER(g.name) FROM {groups} g JOIN {groups_members} gm ON gm.groupid = g.id
-                      WHERE gm.userid = ?', [$userid]);
+                      WHERE gm.userid = ?',
+                    [$userid]
+                );
                 foreach ($rules['groups'] as $want) {
                     if (in_array(\core_text::strtolower($want), $names, true)) {
                         return true;
@@ -217,7 +220,8 @@ class audience {
         }
         if ($rules['categories']) {
             $names = $DB->get_fieldset_select(
-                'course_categories', 'name',
+                'course_categories',
+                'name',
                 'id IN (' . implode(',', $rules['categories']) . ')'
             );
             $parts[] = get_string('aud_sum_categories', 'theme_lmslabs', implode(', ', array_map('format_string', $names)));
@@ -232,7 +236,8 @@ class audience {
         $labels = array_column(self::field_options(), 'label', 'value');
         foreach ($rules['fields'] as $f) {
             $parts[] = get_string(
-                'aud_sum_field_' . $f['op'], 'theme_lmslabs',
+                'aud_sum_field_' . $f['op'],
+                'theme_lmslabs',
                 ['field' => $labels[$f['field']] ?? $f['field'], 'value' => $f['value']]
             );
         }

@@ -29,7 +29,7 @@
             <h2>{{#str}}messages, message{{/str}}</h2>
             <div class="ll-ib-listactions">
                 <a class="ll-iconbtn" href="{{prefsurl}}" title="{{#str}}msg_prefs, theme_lmslabs{{/str}}" aria-label="{{#str}}msg_prefs, theme_lmslabs{{/str}}">{{{i.settings}}}</a>
-                <button type="button" class="btn btn-primary btn-sm ll-btn-icon" data-ib="new">{{{i.plus}}}<span>{{#str}}msg_new, theme_lmslabs{{/str}}</span></button>
+                <button type="button" class="mds-btn btn btn-primary btn-sm mds-btn--size-sm ll-btn-icon" data-ib="new">{{{i.plus}}}<span>{{#str}}msg_new, theme_lmslabs{{/str}}</span></button>
             </div>
         </header>
         <div class="ll-ib-search">{{{i.search}}}<input type="search" placeholder="{{#str}}msg_search, theme_lmslabs{{/str}}" aria-label="{{#str}}msg_search, theme_lmslabs{{/str}}" data-ib="search"></div>
@@ -49,8 +49,8 @@
             <h3>{{#str}}msg_pick, theme_lmslabs{{/str}}</h3>
             <p>{{#str}}msg_pick_desc, theme_lmslabs{{/str}}</p>
             <div class="ll-ib-blank-actions">
-                <button type="button" class="btn btn-primary ll-btn-icon" data-ib="new">{{{i.plus}}}<span>{{#str}}msg_new, theme_lmslabs{{/str}}</span></button>
-                {{#canbroadcast}}<button type="button" class="btn btn-secondary ll-btn-icon" data-ib="broadcast">{{{i.users}}}<span>{{#str}}msg_broadcast, theme_lmslabs{{/str}}</span></button>{{/canbroadcast}}
+                <button type="button" class="mds-btn btn btn-primary ll-btn-icon" data-ib="new">{{{i.plus}}}<span>{{#str}}msg_new, theme_lmslabs{{/str}}</span></button>
+                {{#canbroadcast}}<button type="button" class="mds-btn btn btn-secondary ll-btn-icon" data-ib="broadcast">{{{i.users}}}<span>{{#str}}msg_broadcast, theme_lmslabs{{/str}}</span></button>{{/canbroadcast}}
             </div>
         </div>
         <div class="ll-ib-chat" data-ib="chat" hidden>
@@ -92,7 +92,7 @@
             <p class="ll-ib-modalhelp">{{#str}}msg_broadcast_desc, theme_lmslabs{{/str}}</p>
             <label class="ll-f"><span data-ll-tip="{{#str}}msg_bccourse_tip, theme_lmslabs{{/str}}">{{#str}}course{{/str}}</span><select class="form-select custom-select" data-ib="bccourse"></select></label>
             <label class="ll-f"><span>{{#str}}message, message{{/str}}</span><textarea class="form-control" rows="5" data-ib="bctext" placeholder="{{#str}}msg_write, theme_lmslabs{{/str}}"></textarea></label>
-            <div class="ll-ib-modalfoot"><button type="submit" class="btn btn-primary ll-btn-icon">{{{i.send}}}<span>{{#str}}msg_sendall, theme_lmslabs{{/str}}</span></button></div>
+            <div class="ll-ib-modalfoot"><button type="submit" class="mds-btn btn btn-primary ll-btn-icon">{{{i.send}}}<span>{{#str}}msg_sendall, theme_lmslabs{{/str}}</span></button></div>
         </form>
     </div>
     {{/canbroadcast}}

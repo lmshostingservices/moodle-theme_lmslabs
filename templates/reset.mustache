@@ -83,8 +83,8 @@
             </div>
         </section>
         <div class="ll-rt-bar">
-            <button type="submit" name="runnow" value="1" class="btn btn-outline-secondary ll-btn-icon" formnovalidate>{{{i.play}}}<span>{{#str}}rl_runnow, theme_lmslabs{{/str}}</span></button>
-            <button type="submit" class="btn btn-primary ll-btn-icon">{{{i.check}}}<span>{{#str}}savechanges{{/str}}</span></button>
+            <button type="submit" name="runnow" value="1" class="mds-btn btn btn-outline-secondary ll-btn-icon" formnovalidate>{{{i.play}}}<span>{{#str}}rl_runnow, theme_lmslabs{{/str}}</span></button>
+            <button type="submit" class="mds-btn btn btn-primary ll-btn-icon">{{{i.check}}}<span>{{#str}}savechanges{{/str}}</span></button>
         </div>
     </form>
     {{/rolling}}
@@ -96,7 +96,7 @@
             <span class="ll-ib-blank-ico ll-greenico">{{{i.check}}}</span>
             <h2>{{#str}}rs_done, theme_lmslabs{{/str}}</h2>
             <ul class="ll-rs-results">{{#results}}<li class="{{^ok}}is-bad{{/ok}}">{{#ok}}{{{i.check}}}{{/ok}}{{^ok}}{{{i.x}}}{{/ok}}<span><strong>{{component}}</strong> {{item}}</span></li>{{/results}}</ul>
-            <a class="btn btn-primary" href="{{courseurl}}">{{#str}}gr_opencourse, theme_lmslabs{{/str}}</a>
+            <a class="mds-btn btn btn-primary" href="{{courseurl}}">{{#str}}gr_opencourse, theme_lmslabs{{/str}}</a>
         </div>
     </section>
     {{/hasresults}}
@@ -127,7 +127,7 @@
         </section>
         <div class="ll-rs-confirm">
             <label class="ll-f"><span>{{#str}}rs_type, theme_lmslabs{{/str}}</span><input class="form-control ll-mono" name="confirm" autocomplete="off" data-rs-confirm placeholder="RESET"></label>
-            <button type="submit" class="btn btn-danger ll-btn-icon" data-rs-go disabled>{{{i.refresh}}}<span>{{#str}}rs_go, theme_lmslabs{{/str}}</span></button>
+            <button type="submit" class="mds-btn btn btn-danger ll-btn-icon" data-rs-go disabled>{{{i.refresh}}}<span>{{#str}}rs_go, theme_lmslabs{{/str}}</span></button>
         </div>
     </form>
     {{/hasresults}}

@@ -110,13 +110,16 @@ if (data_submitted() && confirm_sesskey() && ($tmp = optional_param('tmp', '', P
         $catid = required_param('category', PARAM_INT);
         if (!isset($categories[$catid])) {
             throw new required_capability_exception(
-                context_coursecat::instance($catid), 'moodle/course:create',
-                'nopermissions', ''
+                context_coursecat::instance($catid),
+                'moodle/course:create',
+                'nopermissions',
+                ''
             );
         }
         require_capability('moodle/restore:restorecourse', context_coursecat::instance($catid));
         [$fullname, $shortname] = restore_dbops::calculate_course_names(
-            0, $info->original_course_fullname,
+            0,
+            $info->original_course_fullname,
             $info->original_course_shortname
         );
         $targetid = restore_dbops::create_new_course($fullname, $shortname, $catid);
@@ -129,7 +132,10 @@ if (data_submitted() && confirm_sesskey() && ($tmp = optional_param('tmp', '', P
     $plan = $rc->get_plan();
     $withusers = optional_param('users', 0, PARAM_BOOL) && !empty($info->root_settings['users']) &&
         has_capability('moodle/restore:userinfo', $where === 'new' ? context_coursecat::instance($catid) : $ctx);
-    foreach (['users' => (int)$withusers, 'course_fullname' => $fullname ?? null, 'course_shortname' => $shortname ?? null] as $k => $v) {
+    foreach (
+        ['users' => (int)$withusers, 'course_fullname' => $fullname ?? null, 'course_shortname' => $shortname
+        ?? null] as $k => $v
+    ) {
         if ($v !== null && $plan->setting_exists($k) && $plan->get_setting($k)->get_status() == base_setting::NOT_LOCKED) {
             $plan->get_setting($k)->set_value($v);
         }
@@ -141,7 +147,9 @@ if (data_submitted() && confirm_sesskey() && ($tmp = optional_param('tmp', '', P
             delete_course($targetid, false);
         }
         redirect(
-            $url, implode(' ', $errors) ?: get_string('rt_failed', 'theme_lmslabs'), null,
+            $url,
+            implode(' ', $errors) ?: get_string('rt_failed', 'theme_lmslabs'),
+            null,
             \core\output\notification::NOTIFY_ERROR
         );
     }
@@ -152,7 +160,9 @@ if (data_submitted() && confirm_sesskey() && ($tmp = optional_param('tmp', '', P
     $rc->destroy();
     fulldelete($dir);
     redirect(
-        new moodle_url('/course/view.php', ['id' => $targetid]), get_string('rt_done', 'theme_lmslabs'), null,
+        new moodle_url('/course/view.php', ['id' => $targetid]),
+        get_string('rt_done', 'theme_lmslabs'),
+        null,
         \core\output\notification::NOTIFY_SUCCESS
     );
 }
@@ -190,8 +200,10 @@ if ($filehash) {
         'sections' => count($info->sections),
         'mods' => array_slice(
             array_map(function ($m, $n) {
-            return ['name' => get_string('modulenameplural', $m), 'n' => $n];
-        }, array_keys($mods), $mods), 0, 6
+                return ['name' => get_string('modulenameplural', $m), 'n' => $n];
+            }, array_keys($mods), $mods),
+            0,
+            6
         ),
         'hasusers' => $hasusers,
         'canusers' => $hasusers && has_capability('moodle/restore:userinfo', $ctx),
@@ -229,9 +241,10 @@ foreach ($areas as [$cid, $component, $area]) {
     }
 }
 usort(
-    $files, function ($a, $b) {
-    return $b['ts'] <=> $a['ts'];
-}
+    $files,
+    function ($a, $b) {
+        return $b['ts'] <=> $a['ts'];
+    }
 );
 
 $data = ($data ?? []) + [

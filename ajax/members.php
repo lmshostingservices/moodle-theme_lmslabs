@@ -47,11 +47,11 @@ switch ($action) {
         }
         break;
     case 'add':
-        $json = required_param('users', PARAM_RAW); // pipeline-ignore: PARAM_RAW — JSON, cleaned.
+        $json = required_param('users', PARAM_RAW); // JSON, cleaned below (pipeline-ignore: PARAM_RAW).
         $result['count'] = $members->add(json_decode($json, true) ?: []);
         break;
     case 'remove':
-        $json = required_param('users', PARAM_RAW); // pipeline-ignore: PARAM_RAW — JSON, cleaned.
+        $json = required_param('users', PARAM_RAW); // JSON, cleaned below (pipeline-ignore: PARAM_RAW).
         $result['count'] = $members->remove(json_decode($json, true) ?: []);
         break;
     default:

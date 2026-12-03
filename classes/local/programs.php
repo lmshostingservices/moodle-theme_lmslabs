@@ -140,8 +140,9 @@ class programs {
                     ['a' => $cm->instance, 'u' => $userid]
                 ) ||
                     $DB->record_exists_select(
-                        'assign_grades', 'assignment = :a AND userid = :u AND grade >= 0',
-                    ['a' => $cm->instance, 'u' => $userid]
+                        'assign_grades',
+                        'assignment = :a AND userid = :u AND grade >= 0',
+                        ['a' => $cm->instance, 'u' => $userid]
                     );
                 if (!$ok) {
                     return false;
@@ -427,9 +428,10 @@ class programs {
                 continue;
             }
             usort(
-                $sections, function ($a, $b) {
-                return $a['order'] <=> $b['order'];
-            }
+                $sections,
+                function ($a, $b) {
+                    return $a['order'] <=> $b['order'];
+                }
             );
             $count = 0;
             $completed = 0;
@@ -454,9 +456,10 @@ class programs {
         $others = [];
         $rest = array_diff_key($enrolled, $placed);
         uasort(
-            $rest, function ($a, $b) {
-            return strcasecmp($a->fullname, $b->fullname);
-        }
+            $rest,
+            function ($a, $b) {
+                return strcasecmp($a->fullname, $b->fullname);
+            }
         );
         foreach ($rest as $course) {
             $card = self::card($course, $userid, 0, null);
@@ -548,7 +551,10 @@ class programs {
             $n = 0;
             $next = null;
             foreach ($modinfo->get_cms() as $cm) {
-                if (!$cm->uservisible || $cm->deletioninprogress || !$cm->url || $info->is_enabled($cm) == COMPLETION_TRACKING_NONE) {
+                if (
+                    !$cm->uservisible || $cm->deletioninprogress || !$cm->url
+                    || $info->is_enabled($cm) == COMPLETION_TRACKING_NONE
+                ) {
                     continue;
                 }
                 $data = $info->get_data($cm, false, $userid);
@@ -638,7 +644,13 @@ class programs {
 
         // Picker: every course with its category.
         $picker = [];
-        $courses = $DB->get_records_select('course', 'id <> ?', [SITEID], 'fullname ASC', 'id, fullname, shortname, category, visible');
+        $courses = $DB->get_records_select(
+            'course',
+            'id <> ?',
+            [SITEID],
+            'fullname ASC',
+            'id, fullname, shortname, category, visible'
+        );
         $cats = \core_course_category::make_categories_list();
         foreach ($courses as $c) {
             $picker[] = [
@@ -770,12 +782,14 @@ class programs {
                 $gid = (int)($group['id'] ?? 0);
                 if ($gid && $DB->record_exists('theme_lmslabs_pgroup', ['id' => $gid, 'programid' => $id])) {
                     $DB->update_record(
-                        'theme_lmslabs_pgroup', (object)['id' => $gid, 'name' => $gname, 'sortorder' => $gi,
+                        'theme_lmslabs_pgroup',
+                        (object)['id' => $gid, 'name' => $gname, 'sortorder' => $gi,
                         'timemodified' => $now]
                     );
                 } else {
                     $gid = $DB->insert_record(
-                        'theme_lmslabs_pgroup', (object)['programid' => $id, 'name' => $gname,
+                        'theme_lmslabs_pgroup',
+                        (object)['programid' => $id, 'name' => $gname,
                         'sortorder' => $gi, 'timemodified' => $now]
                     );
                 }
@@ -783,8 +797,10 @@ class programs {
             }
             foreach ($group['courses'] ?? [] as $c) {
                 $courseid = (int)($c['id'] ?? 0);
-                if (!$courseid || $courseid == SITEID || isset($keepcourses[$courseid]) ||
-                        !$DB->record_exists('course', ['id' => $courseid])) {
+                if (
+                    !$courseid || $courseid == SITEID || isset($keepcourses[$courseid]) ||
+                        !$DB->record_exists('course', ['id' => $courseid])
+                ) {
                     continue;
                 }
                 $keepcourses[$courseid] = true;

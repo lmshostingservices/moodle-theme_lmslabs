@@ -41,8 +41,15 @@ class coresetting extends \admin_setting_configtext {
      * @param string $paramtype PARAM_* type.
      * @param string $default Default value.
      */
-    public function __construct(string $name, $visiblename, $description, string $corename, bool $sitefield = false,
-            string $paramtype = PARAM_TEXT, string $default = '') {
+    public function __construct(
+        string $name,
+        $visiblename,
+        $description,
+        string $corename,
+        bool $sitefield = false,
+        string $paramtype = PARAM_TEXT,
+        string $default = ''
+    ) {
         $this->corename = $corename;
         $this->sitefield = $sitefield;
         parent::__construct('theme_lmslabs/' . $name, $visiblename, $description, $default, $paramtype);

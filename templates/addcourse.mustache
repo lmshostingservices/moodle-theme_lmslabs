@@ -166,10 +166,10 @@
 
         <div class="ll-savebar">
             {{^editing}}
-            <button type="submit" class="btn btn-primary ll-btn-icon" name="next" value="open">{{{i.check}}}<span>{{#str}}ac_create, theme_lmslabs{{/str}}</span></button>
-            <button type="submit" class="btn btn-secondary" name="next" value="another">{{#str}}au_createanother, theme_lmslabs{{/str}}</button>
+            <button type="submit" class="mds-btn btn btn-primary ll-btn-icon" name="next" value="open">{{{i.check}}}<span>{{#str}}ac_create, theme_lmslabs{{/str}}</span></button>
+            <button type="submit" class="mds-btn btn btn-secondary" name="next" value="another">{{#str}}au_createanother, theme_lmslabs{{/str}}</button>
             {{/editing}}
-            {{#editing}}<button type="submit" class="btn btn-primary ll-btn-icon">{{{i.check}}}<span>{{#str}}savechanges{{/str}}</span></button>{{/editing}}
+            {{#editing}}<button type="submit" class="mds-btn btn btn-primary ll-btn-icon">{{{i.check}}}<span>{{#str}}savechanges{{/str}}</span></button>{{/editing}}
             <a class="ll-savebar-cancel" href="{{cancelurl}}">{{#str}}cancel{{/str}}</a>
             <span class="ll-savebar-hint">{{^editing}}{{#str}}ac_hint, theme_lmslabs{{/str}}{{/editing}}{{#editing}}{{#str}}ac_hint_save, theme_lmslabs{{/str}}{{/editing}}</span>
         </div>

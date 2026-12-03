@@ -45,7 +45,8 @@ if (($toggle = optional_param('toggle', 0, PARAM_INT)) && confirm_sesskey()) {
     $plugin = enrol_get_plugin($instance->enrol);
     require_capability('enrol/' . $instance->enrol . ':config', $ctx);
     if ($plugin && $plugin->can_hide_show_instance($instance)) {
-        $plugin->update_status($instance, $instance->status == ENROL_INSTANCE_ENABLED ? ENROL_INSTANCE_DISABLED : ENROL_INSTANCE_ENABLED);
+        $plugin->update_status($instance, $instance->status == ENROL_INSTANCE_ENABLED ? ENROL_INSTANCE_DISABLED
+            : ENROL_INSTANCE_ENABLED);
     }
     redirect($url, get_string('changessaved'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
@@ -56,7 +57,8 @@ $methods = [];
 $counts = $DB->get_records_sql_menu(
     "SELECT e.id, COUNT(ue.id) FROM {enrol} e
                                        LEFT JOIN {user_enrolments} ue ON ue.enrolid = e.id
-                                      WHERE e.courseid = ? GROUP BY e.id", [$course->id]
+                                      WHERE e.courseid = ? GROUP BY e.id",
+    [$course->id]
 );
 foreach (enrol_get_instances($course->id, false) as $instance) {
     $plugin = enrol_get_plugin($instance->enrol);
@@ -90,7 +92,10 @@ foreach (enrol_get_plugins(true) as $name => $plugin) {
         continue;
     }
     $add[] = ['name' => get_string('pluginname', 'enrol_' . $name), 'icon' => icons::svg($iconfor[$name] ?? 'door-open'),
-        'desc' => get_string_manager()->string_exists('em_' . $name, 'theme_lmslabs') ? get_string('em_' . $name, 'theme_lmslabs') : '',
+        'desc' => get_string_manager()->string_exists('em_' . $name, 'theme_lmslabs') ? get_string(
+            'em_' . $name,
+            'theme_lmslabs'
+        ) : '',
         'url' => (new moodle_url('/enrol/editinstance.php', ['type' => $name, 'courseid' => $course->id]))->out(false)];
 }
 

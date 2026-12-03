@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * Course badge actions: create, switch on or off, list people, award by hand.
  *
@@ -121,10 +120,12 @@ switch ($action) {
         $badge = $load();
         $have = array_keys(
             $badge->get_awards() ? array_column(
-            array_map(function ($a) {
-            return (array)$a;
-        }, $badge->get_awards()), null, 'userid'
-        ) : []
+                array_map(function ($a) {
+                    return (array)$a;
+                }, $badge->get_awards()),
+                null,
+                'userid'
+            ) : []
         );
         $fields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
         $users = get_enrolled_users($ctx, '', 0, "u.id, $fields, u.email", 'u.lastname, u.firstname', 0, 0, true);
@@ -163,8 +164,10 @@ switch ($action) {
         $enrolled = array_keys(get_enrolled_users($ctx, '', 0, 'u.id', null, 0, 0, true));
         $n = 0;
         foreach (array_filter(array_map('intval', explode(',', required_param('users', PARAM_SEQUENCE)))) as $uid) {
-            if (in_array($uid, $enrolled) &&
-                    \core_badges\award_manager::process_manual_award($uid, $USER->id, $issuerrole, $badge->id)) {
+            if (
+                in_array($uid, $enrolled) &&
+                    \core_badges\award_manager::process_manual_award($uid, $USER->id, $issuerrole, $badge->id)
+            ) {
                 // Issue it now, as Moodle's own award screen does.
                 badges_award_handle_manual_criteria_review(
                     (object)['crit' => $badge->criteria[BADGE_CRITERIA_TYPE_MANUAL],

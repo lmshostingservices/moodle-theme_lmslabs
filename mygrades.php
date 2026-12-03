@@ -47,8 +47,14 @@ $learning = [];
 $teaching = [];
 $percents = [];
 $tint = 0;
-foreach (enrol_get_all_users_courses($USER->id, true, 'id, fullname, shortname, showgrades, visible, enablecompletion',
-        'fullname ASC') as $course) {
+foreach (
+    enrol_get_all_users_courses(
+        $USER->id,
+        true,
+        'id, fullname, shortname, showgrades, visible, enablecompletion',
+        'fullname ASC'
+    ) as $course
+) {
     $ctx = context_course::instance($course->id);
     $card = [
         'id' => $course->id,
@@ -105,7 +111,10 @@ $rs = $DB->get_recordset_sql(
                                 JOIN {grade_items} gi ON gi.id = gg.itemid
                                WHERE gg.userid = :u AND gi.itemtype = 'mod' AND gg.finalgrade IS NOT NULL
                                      AND gg.hidden = 0 AND gi.hidden = 0
-                            ORDER BY gg.timemodified DESC", ['u' => $USER->id], 0, 30
+                            ORDER BY gg.timemodified DESC",
+    ['u' => $USER->id],
+    0,
+    30
 );
 $names = array_column(array_merge($learning, $teaching), 'name', 'id');
 foreach ($rs as $r) {

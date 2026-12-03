@@ -33,7 +33,7 @@
         <span class="ll-fcard-ico">{{{i.plus}}}</span>
         <input type="text" name="name" class="ll-chnew-name" required placeholder="{{#str}}ch_new_ph, theme_lmslabs{{/str}}" aria-label="{{#str}}ch_newname, theme_lmslabs{{/str}}" data-ll-tip-self data-ll-tip="{{#str}}ch_newname_tip, theme_lmslabs{{/str}}">
         <input type="text" name="idnumber" class="ll-chnew-id" placeholder="{{#str}}ch_idnumber_ph, theme_lmslabs{{/str}}" aria-label="{{#str}}idnumber{{/str}}" data-ll-tip-self data-ll-tip="{{#str}}tip_idnumber, theme_lmslabs{{/str}}">
-        <button type="submit" class="btn btn-primary">{{#str}}ch_create, theme_lmslabs{{/str}}</button>
+        <button type="submit" class="mds-btn btn btn-primary">{{#str}}ch_create, theme_lmslabs{{/str}}</button>
     </form>
     {{/canmanage}}
 
@@ -71,7 +71,7 @@
                         <span class="ll-way-ico">{{{i.paste}}}</span>
                         <strong>{{#str}}ch_paste, theme_lmslabs{{/str}}</strong>
                         <textarea name="people" rows="3" class="form-control" placeholder="{{#str}}ch_paste_ph, theme_lmslabs{{/str}}" aria-label="{{#str}}ch_paste, theme_lmslabs{{/str}}"></textarea>
-                        <button type="submit" class="btn btn-primary btn-sm">{{#str}}ch_add, theme_lmslabs{{/str}}</button>
+                        <button type="submit" class="mds-btn btn btn-primary btn-sm mds-btn--size-sm">{{#str}}ch_add, theme_lmslabs{{/str}}</button>
                     </form>
                     <a class="ll-way" href="{{bulkurl}}">
                         <span class="ll-way-ico">{{{i.list}}}</span>
@@ -86,7 +86,7 @@
                     <input type="hidden" name="id" value="{{id}}">
                     <label class="ll-f"><span>{{#str}}name{{/str}}</span><input type="text" name="name" class="form-control" value="{{rawname}}" required></label>
                     <label class="ll-f"><span>{{#str}}description{{/str}}</span><input type="text" name="description" class="form-control" value="{{description}}"></label>
-                    <button type="submit" name="action" value="rename" class="btn btn-secondary">{{#str}}savechanges{{/str}}</button>
+                    <button type="submit" name="action" value="rename" class="mds-btn btn btn-secondary">{{#str}}savechanges{{/str}}</button>
                     <button type="submit" name="action" value="delete" class="ll-linkbtn ll-danger" data-ch-delete data-confirm="{{#str}}ch_delete_again, theme_lmslabs{{/str}}">{{{i.trash}}}<span>{{#str}}ch_delete, theme_lmslabs{{/str}}</span></button>
                 </form>
                 {{/canmanage}}

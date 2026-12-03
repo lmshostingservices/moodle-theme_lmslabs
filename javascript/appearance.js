@@ -55,7 +55,7 @@
         var setFont = function() {
             var v = font.value;
             if (v === '' || v === 'system') {
-                prev.style.fontFamily = v === '' ? '"Geist", system-ui, sans-serif' : 'system-ui, sans-serif';
+                prev.style.fontFamily = v === '' ? '"Noto Sans", system-ui, sans-serif' : 'system-ui, sans-serif';
                 return;
             }
             if (!link) {

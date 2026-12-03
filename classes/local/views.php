@@ -63,7 +63,9 @@ class views {
     public static function default_query(int $userid, string $page): ?string {
         global $DB;
         $params = $DB->get_field(
-            'theme_lmslabs_view', 'params', ['userid' => $userid, 'page' => $page, 'isdefault' => 1],
+            'theme_lmslabs_view',
+            'params',
+            ['userid' => $userid, 'page' => $page, 'isdefault' => 1],
             IGNORE_MULTIPLE
         );
         return $params === false ? null : $params;
@@ -101,10 +103,11 @@ class views {
         parse_str($query, $params);
         unset($params['page'], $params['all'], $params['sesskey']);
         return $DB->insert_record(
-            'theme_lmslabs_view', (object)[
+            'theme_lmslabs_view',
+            (object)[
             'userid' => $userid, 'page' => $page, 'name' => $name,
             'params' => http_build_query($params, '', '&'), 'isdefault' => 0, 'timecreated' => time(),
-        ]
+            ]
         );
     }
 

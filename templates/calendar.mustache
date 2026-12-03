@@ -48,7 +48,7 @@
 
     <section class="ll-cal-main">
         <header class="ll-cal-bar">
-            <button type="button" class="btn btn-secondary ll-cal-today" data-cal="today">{{#str}}today, calendar{{/str}}</button>
+            <button type="button" class="mds-btn btn btn-secondary ll-cal-today" data-cal="today">{{#str}}today, calendar{{/str}}</button>
             <div class="ll-cal-nav">
                 <button type="button" class="ll-iconbtn" data-cal="prev" aria-label="{{#str}}previous{{/str}}">{{{i.left}}}</button>
                 <button type="button" class="ll-iconbtn" data-cal="next" aria-label="{{#str}}next{{/str}}">{{{i.right}}}</button>
@@ -69,7 +69,7 @@
                     <div class="ll-cal-copy"><input type="text" readonly value="{{feeds.ics}}" aria-label="{{#str}}cal_feedurl, theme_lmslabs{{/str}}" data-cal="feed"><button type="button" class="ll-iconbtn" data-cal="copy" aria-label="{{#str}}cal_copy, theme_lmslabs{{/str}}">{{{i.copy}}}</button></div>
                 </div>
             </div>
-            {{#canpersonal}}<button type="button" class="btn btn-primary ll-btn-icon" data-cal="new">{{{i.plus}}}<span>{{#str}}cal_new, theme_lmslabs{{/str}}</span></button>{{/canpersonal}}
+            {{#canpersonal}}<button type="button" class="mds-btn btn btn-primary ll-btn-icon" data-cal="new">{{{i.plus}}}<span>{{#str}}cal_new, theme_lmslabs{{/str}}</span></button>{{/canpersonal}}
         </header>
         <div class="ll-cal-body" data-cal="body" aria-live="polite"></div>
         <p class="ll-classic"><a href="{{classicurl}}">{{#str}}classicview, theme_lmslabs{{/str}}</a></p>
@@ -99,7 +99,7 @@
                 </div>
             </div>
             <label class="ll-f"><span>{{#str}}cal_notes, theme_lmslabs{{/str}} <em class="ll-opt">{{#str}}optional, theme_lmslabs{{/str}}</em></span><textarea class="form-control" rows="2" data-cal="nnotes"></textarea></label>
-            <div class="ll-ib-modalfoot"><button type="submit" class="btn btn-primary">{{#str}}cal_add, theme_lmslabs{{/str}}</button></div>
+            <div class="ll-ib-modalfoot"><button type="submit" class="mds-btn btn btn-primary">{{#str}}cal_add, theme_lmslabs{{/str}}</button></div>
         </form>
     </div>
     {{/canpersonal}}

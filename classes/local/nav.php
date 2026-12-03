@@ -50,6 +50,8 @@ class nav {
         'speedup' => ['tool_speedup', '/admin/tool/speedup/index.php', 'speedup', 'gauge', 'tool/speedup:view'],
         'simple2fa' => ['auth_simple2fa', '/admin/settings.php', 'simple2fa', 'shield-check', 'moodle/site:config',
             ['section' => 'authsettingsimple2fa']],
+        // Bring your own AI (AI Grader Central Config 1.1.0+): where each AI service runs, Moodle AI, own key or credits.
+        'byok' => ['local_aiconfig', '/local/aiconfig/byok.php', 'byok', 'key-round', 'local/aiconfig:manage'],
     ];
 
 
@@ -136,8 +138,15 @@ class nav {
      * @param \context|null $context
      * @return array|null
      */
-    protected function item(string $key, string $name, string $path, array $params, string $icon,
-            $caps = null, $context = null): ?array {
+    protected function item(
+        string $key,
+        string $name,
+        string $path,
+        array $params,
+        string $icon,
+        $caps = null,
+        $context = null
+    ): ?array {
         if ($caps !== null) {
             $context = $context ?? context_system::instance();
             if (!has_any_capability((array)$caps, $context)) {
@@ -153,6 +162,8 @@ class nav {
             'params' => $params,
             'icon' => icons::svg($icon),
             'iconname' => $icon,
+            // EU AI Act Art 50(1) / Art 4: entries that open an AI-powered plugin carry an "AI" badge.
+            'aibadge' => responsibleai::is_ai_key($key) ? responsibleai::badge() : '',
             'active' => false,
             'haschildren' => false,
             'children' => [],
@@ -230,10 +241,13 @@ class nav {
 
         if (!isloggedin() || isguestuser()) {
             $this->group(
-                'main', null, [
+                'main',
+                null,
+                [
                 $this->item('home', get_string('home'), '/', [], 'house'),
                 $this->item('courses', get_string('courses'), '/course/index.php', [], 'book-open'),
-            ], false
+                ],
+                false
             );
             return $this->finish();
         }
@@ -242,11 +256,14 @@ class nav {
 
         // Personal workspace. Calendar, messages, grades and badges live in the avatar menu.
         $this->group(
-            'main', null, [
+            'main',
+            null,
+            [
             $this->item('dashboard', get_string('myhome'), '/my/', [], 'layout-dashboard'),
             $this->item('mycourses', get_string('mycourses'), '/theme/lmslabs/courses.php', [], 'book-open'),
             $this->client_catalogue_item(),
-        ], false
+            ],
+            false
         );
 
         // The course being viewed.
@@ -262,9 +279,11 @@ class nav {
 
         // Help is for everyone, last in the menu.
         $this->group(
-            'help', self::str('help'), [
+            'help',
+            self::str('help'),
+            [
             $this->item('helpcentre', self::str('helpcentre'), '/theme/lmslabs/help.php', [], 'life-buoy'),
-        ]
+            ]
         );
 
         return $this->finish();
@@ -314,24 +333,38 @@ class nav {
             return [];
         }
         $this->group(
-            'main', self::str('sc_g_main'), [
+            'main',
+            self::str('sc_g_main'),
+            [
             $this->item('dashboard', get_string('myhome'), '/my/', [], 'layout-dashboard'),
             $this->item('mycourses', get_string('mycourses'), '/theme/lmslabs/courses.php', [], 'book-open'),
             $this->client_catalogue_item(),
             $this->item('p_calendar', get_string('calendar', 'calendar'), '/theme/lmslabs/calendar.php', [], 'calendar'),
             $this->item('p_grades', get_string('grades', 'grades'), '/theme/lmslabs/mygrades.php', [], 'chart-column'),
             !empty($CFG->enablebadges) ? $this->item(
-                'p_badges', self::str('mybadges'), '/theme/lmslabs/mybadges.php', [], 'award'
+                'p_badges',
+                self::str('mybadges'),
+                '/theme/lmslabs/mybadges.php',
+                [],
+                'award'
             ) : null,
             !empty($CFG->messaging) ? $this->item(
-                'p_messages', get_string('messages', 'message'), '/theme/lmslabs/messages.php', [], 'message-square'
+                'p_messages',
+                get_string('messages', 'message'),
+                '/theme/lmslabs/messages.php',
+                [],
+                'message-square'
             ) : null,
             $this->item(
-                'p_notifications', get_string('notifications', 'message'), '/theme/lmslabs/notifications.php', [], 'bell'
+                'p_notifications',
+                get_string('notifications', 'message'),
+                '/theme/lmslabs/notifications.php',
+                [],
+                'bell'
             ),
             $this->item('p_profile', get_string('profile'), '/theme/lmslabs/profile.php', [], 'user-round'),
             $this->item('p_preferences', get_string('preferences'), '/theme/lmslabs/prefs.php', [], 'settings'),
-        ]
+            ]
         );
         $course = $this->page->course;
         if ($course && $course->id != SITEID) {
@@ -339,9 +372,11 @@ class nav {
         }
         $this->add_admin_groups(context_system::instance());
         $this->group(
-            'help', self::str('help'), [
+            'help',
+            self::str('help'),
+            [
             $this->item('helpcentre', self::str('helpcentre'), '/theme/lmslabs/help.php', [], 'life-buoy'),
-        ]
+            ]
         );
 
         $flat = [];
@@ -374,12 +409,30 @@ class nav {
         // Popular admin tasks come first, for whoever can open them.
         $sys = context_system::instance();
         $extra = [
-            'addcohort' => $this->item('addcohort', self::str('sc_addcohort'), '/cohort/edit.php', ['contextid' => $sys->id],
-                'contact-round', 'moodle/cohort:manage'),
-            'installaddon' => self::exists('/admin/tool/installaddon/index.php') ? $this->item('installaddon',
-                self::str('sc_installplugins'), '/admin/tool/installaddon/index.php', [], 'puzzle', 'moodle/site:config') : null,
-            'adminnotifs' => $this->item('adminnotifs', self::str('sc_adminnotifs'), '/admin/index.php', [], 'bell',
-                'moodle/site:config'),
+            'addcohort' => $this->item(
+                'addcohort',
+                self::str('sc_addcohort'),
+                '/cohort/edit.php',
+                ['contextid' => $sys->id],
+                'contact-round',
+                'moodle/cohort:manage'
+            ),
+            'installaddon' => self::exists('/admin/tool/installaddon/index.php') ? $this->item(
+                'installaddon',
+                self::str('sc_installplugins'),
+                '/admin/tool/installaddon/index.php',
+                [],
+                'puzzle',
+                'moodle/site:config'
+            ) : null,
+            'adminnotifs' => $this->item(
+                'adminnotifs',
+                self::str('sc_adminnotifs'),
+                '/admin/index.php',
+                [],
+                'bell',
+                'moodle/site:config'
+            ),
         ];
         $out = [];
         foreach (self::POPULAR as $key) {
@@ -409,96 +462,185 @@ class nav {
 
         $grades = has_capability('moodle/grade:viewall', $ctx)
             ? $this->item(
-                'cgrades', get_string('grades', 'grades'), '/theme/lmslabs/gradebook.php', ['id' => $id],
-                'chart-column', 'moodle/grade:viewall', $ctx
+                'cgrades',
+                get_string('grades', 'grades'),
+                '/theme/lmslabs/gradebook.php',
+                ['id' => $id],
+                'chart-column',
+                'moodle/grade:viewall',
+                $ctx
             )
             : $this->item(
-                'cgrades', get_string('grades', 'grades'), '/grade/report/user/index.php', ['id' => $id],
-                'chart-column', 'moodle/grade:view', $ctx
+                'cgrades',
+                get_string('grades', 'grades'),
+                '/grade/report/user/index.php',
+                ['id' => $id],
+                'chart-column',
+                'moodle/grade:view',
+                $ctx
             );
 
         $badges = null;
         if (!empty($CFG->enablebadges) && !empty($CFG->badges_allowcoursebadges)) {
             $badges = $this->item(
-                'cbadges', get_string('badges', 'badges'), '/theme/lmslabs/coursebadges.php', ['id' => $id],
-                'award', ['moodle/badges:createbadge', 'moodle/badges:awardbadge', 'moodle/badges:configurecriteria'], $ctx
+                'cbadges',
+                get_string('badges', 'badges'),
+                '/theme/lmslabs/coursebadges.php',
+                ['id' => $id],
+                'award',
+                ['moodle/badges:createbadge', 'moodle/badges:awardbadge', 'moodle/badges:configurecriteria'],
+                $ctx
             );
         }
 
         $qbank = $this->item(
-            'qbank', get_string('questionbank', 'question'), '/theme/lmslabs/questionbank.php', ['id' => $id],
-            'file-question', ['moodle/question:editall', 'moodle/question:useall', 'moodle/question:viewall',
-                'moodle/question:editmine'], $ctx
+            'qbank',
+            get_string('questionbank', 'question'),
+            '/theme/lmslabs/questionbank.php',
+            ['id' => $id],
+            'file-question',
+            ['moodle/question:editall', 'moodle/question:useall', 'moodle/question:viewall',
+                'moodle/question:editmine'],
+            $ctx
         );
 
         $this->group(
-            'course', format_string($course->shortname, true, ['context' => $ctx]), [
+            'course',
+            format_string($course->shortname, true, ['context' => $ctx]),
+            [
             $this->item('chome', self::str('coursehome'), '/course/view.php', ['id' => $id], 'library'),
             $this->item(
-                'participants', get_string('participants'), '/theme/lmslabs/participants.php', ['id' => $id], 'users',
-                'moodle/course:viewparticipants', $ctx
+                'participants',
+                get_string('participants'),
+                '/theme/lmslabs/participants.php',
+                ['id' => $id],
+                'users',
+                'moodle/course:viewparticipants',
+                $ctx
             ),
             $this->item(
-                'grading', self::str('gr_title'), '/theme/lmslabs/grading.php', ['id' => $id], 'check-check',
-                ['mod/assign:grade', 'mod/quiz:grade'], $ctx
+                'grading',
+                self::str('gr_title'),
+                '/theme/lmslabs/grading.php',
+                ['id' => $id],
+                'check-check',
+                ['mod/assign:grade', 'mod/quiz:grade'],
+                $ctx
             ),
             $grades,
             $this->item(
-                'overrides', self::str('ov_title'), '/theme/lmslabs/overrides.php', ['id' => $id], 'clock',
-                ['mod/assign:manageoverrides', 'mod/quiz:manageoverrides'], $ctx
+                'overrides',
+                self::str('ov_title'),
+                '/theme/lmslabs/overrides.php',
+                ['id' => $id],
+                'clock',
+                ['mod/assign:manageoverrides', 'mod/quiz:manageoverrides'],
+                $ctx
             ),
             $this->item(
-                'creports', get_string('reports'), '/theme/lmslabs/reports.php', ['id' => $id], 'chart-line',
-                'moodle/site:viewreports', $ctx
+                'creports',
+                get_string('reports'),
+                '/theme/lmslabs/reports.php',
+                ['id' => $id],
+                'chart-line',
+                'moodle/site:viewreports',
+                $ctx
             ),
             \core_component::get_component_directory('block_aiplugin_nav')
                 && file_exists($CFG->dirroot . '/blocks/aiplugin_nav/course_report.php')
                 ? $this->item(
-                    'coursereport', self::str('coursereport'), '/blocks/aiplugin_nav/course_report.php', ['id' => $id],
-                    'chart-pie', 'moodle/course:manageactivities', $ctx
+                    'coursereport',
+                    self::str('coursereport'),
+                    '/blocks/aiplugin_nav/course_report.php',
+                    ['id' => $id],
+                    'chart-pie',
+                    'moodle/course:manageactivities',
+                    $ctx
                 )
                 : null,
             $this->item(
-                'completion', self::str('completion'), '/theme/lmslabs/completion.php', ['id' => $id], 'circle-check-big',
-                'moodle/course:update', $ctx
+                'completion',
+                self::str('completion'),
+                '/theme/lmslabs/completion.php',
+                ['id' => $id],
+                'circle-check-big',
+                'moodle/course:update',
+                $ctx
             ),
             $this->item(
-                'groups', get_string('groups'), '/theme/lmslabs/groups.php', ['id' => $id], 'users-round',
-                'moodle/course:managegroups', $ctx
+                'groups',
+                get_string('groups'),
+                '/theme/lmslabs/groups.php',
+                ['id' => $id],
+                'users-round',
+                'moodle/course:managegroups',
+                $ctx
             ),
             $this->item(
-                'cenrol', get_string('enrolmentinstances', 'enrol'), '/theme/lmslabs/enrolmethods.php', ['id' => $id],
-                'door-open', 'moodle/course:enrolreview', $ctx
+                'cenrol',
+                get_string('enrolmentinstances', 'enrol'),
+                '/theme/lmslabs/enrolmethods.php',
+                ['id' => $id],
+                'door-open',
+                'moodle/course:enrolreview',
+                $ctx
             ),
             $qbank,
             $badges,
             $this->item(
-                'csettings', get_string('settings'), '/course/edit.php', ['id' => $id], 'settings',
-                'moodle/course:update', $ctx
+                'csettings',
+                get_string('settings'),
+                '/course/edit.php',
+                ['id' => $id],
+                'settings',
+                'moodle/course:update',
+                $ctx
             ),
-        ]
+            ]
         );
 
         if ($canmanage || has_any_capability(['moodle/backup:backupcourse', 'moodle/restore:restorecourse'], $ctx)) {
             $this->group(
-                'coursereuse', self::str('coursereuse'), [
+                'coursereuse',
+                self::str('coursereuse'),
+                [
                 $this->item(
-                    'backup', get_string('backup'), '/theme/lmslabs/backup.php', ['id' => $id], 'hard-drive-download',
-                    'moodle/backup:backupcourse', $ctx
+                    'backup',
+                    get_string('backup'),
+                    '/theme/lmslabs/backup.php',
+                    ['id' => $id],
+                    'hard-drive-download',
+                    'moodle/backup:backupcourse',
+                    $ctx
                 ),
                 $this->item(
-                    'restore', get_string('restore'), '/theme/lmslabs/restore.php', ['id' => $id],
-                    'archive-restore', 'moodle/restore:restorecourse', $ctx
+                    'restore',
+                    get_string('restore'),
+                    '/theme/lmslabs/restore.php',
+                    ['id' => $id],
+                    'archive-restore',
+                    'moodle/restore:restorecourse',
+                    $ctx
                 ),
                 $this->item(
-                    'import', get_string('import'), '/theme/lmslabs/import.php', ['id' => $id], 'import',
-                    'moodle/restore:restoretargetimport', $ctx
+                    'import',
+                    get_string('import'),
+                    '/theme/lmslabs/import.php',
+                    ['id' => $id],
+                    'import',
+                    'moodle/restore:restoretargetimport',
+                    $ctx
                 ),
                 $this->item(
-                    'reset', get_string('reset'), '/theme/lmslabs/reset.php', ['id' => $id], 'rotate-ccw',
-                    'moodle/course:reset', $ctx
+                    'reset',
+                    get_string('reset'),
+                    '/theme/lmslabs/reset.php',
+                    ['id' => $id],
+                    'rotate-ccw',
+                    'moodle/course:reset',
+                    $ctx
                 ),
-            ]
+                ]
             );
         }
     }
@@ -527,7 +669,12 @@ class nav {
             $label = self::str($string);
             // The training plugins show staff the management view and learners their own.
             if ($key === 'trainingmatrix') {
-                if (!has_any_capability(['local/trainingmatrix:viewall', 'local/trainingmatrix:manage'], context_system::instance())) {
+                if (
+                    !has_any_capability(
+                        ['local/trainingmatrix:viewall', 'local/trainingmatrix:manage'],
+                        context_system::instance()
+                    )
+                ) {
                     [$path, $label] = ['/local/trainingmatrix/my.php', self::str('ad_mytraining')];
                 }
             } else if ($key === 'remedial') {
@@ -598,56 +745,101 @@ class nav {
     protected function add_admin_groups($sys): void {
         global $CFG;
         $this->group(
-            'users', get_string('users'), [
+            'users',
+            get_string('users'),
+            [
             $this->item(
-                'users', self::str('allusers'), '/theme/lmslabs/people.php', [], 'users',
+                'users',
+                self::str('allusers'),
+                '/theme/lmslabs/people.php',
+                [],
+                'users',
                 ['moodle/user:update', 'moodle/user:delete']
             ),
             $this->item(
-                'adduser', get_string('addnewuser'), '/user/editadvanced.php', ['id' => -1], 'user-plus',
+                'adduser',
+                get_string('addnewuser'),
+                '/user/editadvanced.php',
+                ['id' => -1],
+                'user-plus',
                 'moodle/user:create'
             ),
             $this->item(
-                'uploadusers', get_string('uploadusers', 'tool_uploaduser'), '/theme/lmslabs/uploadusers.php', [],
-                'upload', 'moodle/site:uploadusers'
+                'uploadusers',
+                get_string('uploadusers', 'tool_uploaduser'),
+                '/theme/lmslabs/uploadusers.php',
+                [],
+                'upload',
+                'moodle/site:uploadusers'
             ),
             $this->item(
-                'bulkusers', self::str('bulkactions'), '/admin/user/user_bulk.php', [], 'list-checks',
+                'bulkusers',
+                self::str('bulkactions'),
+                '/admin/user/user_bulk.php',
+                [],
+                'list-checks',
                 'moodle/user:update'
             ),
             $this->item(
-                'cohorts', get_string('cohorts', 'cohort'), '/cohort/index.php', [], 'contact-round',
+                'cohorts',
+                get_string('cohorts', 'cohort'),
+                '/cohort/index.php',
+                [],
+                'contact-round',
                 ['moodle/cohort:manage', 'moodle/cohort:view']
             ),
             ...$this->addon_items('users'),
-        ]
+            ]
         );
 
         $category = \core_course_category::get_default();
         $this->group(
-            'courses', get_string('courses'), [
+            'courses',
+            get_string('courses'),
+            [
             $this->item(
-                'managecourses', self::str('managecourses'), '/theme/lmslabs/manage.php', [], 'folder-tree',
+                'managecourses',
+                self::str('managecourses'),
+                '/theme/lmslabs/manage.php',
+                [],
+                'folder-tree',
                 ['moodle/category:manage', 'moodle/course:create']
             ),
             $category ? $this->item(
-                'addcourse', self::str('addcourse'), '/course/edit.php', ['category' => $category->id],
-                'square-plus', 'moodle/course:create', \context_coursecat::instance($category->id)
+                'addcourse',
+                self::str('addcourse'),
+                '/course/edit.php',
+                ['category' => $category->id],
+                'square-plus',
+                'moodle/course:create',
+                \context_coursecat::instance($category->id)
             ) : null,
             $this->item(
-                'uploadcourses', get_string('uploadcourses', 'tool_uploadcourse'), '/theme/lmslabs/uploadcourses.php',
-                [], 'file-up', 'tool/uploadcourse:use'
+                'uploadcourses',
+                get_string('uploadcourses', 'tool_uploadcourse'),
+                '/theme/lmslabs/uploadcourses.php',
+                [],
+                'file-up',
+                'tool/uploadcourse:use'
             ),
             $this->item(
-                'programs', self::str('programs'), '/theme/lmslabs/programs.php', [], 'layers',
+                'programs',
+                self::str('programs'),
+                '/theme/lmslabs/programs.php',
+                [],
+                'layers',
                 'theme/lmslabs:manageprograms'
             ),
             $this->item(
-                'restoresite', self::str('restorecourse'), '/theme/lmslabs/restore.php', [],
-                'archive-restore', 'moodle/restore:restorecourse'
+                'restoresite',
+                self::str('restorecourse'),
+                '/theme/lmslabs/restore.php',
+                [],
+                'archive-restore',
+                'moodle/restore:restorecourse'
             ),
             ...$this->addon_items('courses'),
-        ]
+            ]
         );
 
         $this->group('training', self::str('ad_traininggroup'), $this->addon_items('training'));
@@ -669,8 +861,12 @@ class nav {
         $reports = [];
         if ($children) {
             $parent = $this->item(
-                'beacon', self::str('beaconreports'), $children[0]['path'], $children[0]['params'],
-                'chart-pie', $caps
+                'beacon',
+                self::str('beaconreports'),
+                $children[0]['path'],
+                $children[0]['params'],
+                'chart-pie',
+                $caps
             );
             $parent['haschildren'] = true;
             $parent['children'] = $children;
@@ -683,8 +879,12 @@ class nav {
             && get_capability_info('local/clientportal:manageclients')
         ) {
             $reports[] = $this->item(
-                'clientsreport', self::str('clientsreport'), '/local/clientportal/admin/report.php', [],
-                'chart-column', 'local/clientportal:manageclients'
+                'clientsreport',
+                self::str('clientsreport'),
+                '/local/clientportal/admin/report.php',
+                [],
+                'chart-column',
+                'local/clientportal:manageclients'
             );
         }
         $reports = array_values(array_filter($reports));
@@ -699,34 +899,53 @@ class nav {
             [$component, $path, $string, $icon, $cap] = $def;
             $params = $def[5] ?? [];
             // Shown only to people the tool itself lets in, so the link never leads to an error page.
-            if (\core_component::get_component_directory($component) && get_capability_info($cap)) {
+            $dir = \core_component::get_component_directory($component);
+            // Pages that only exist in newer releases of a plugin (e.g. Bring your own AI) stay hidden until present.
+            $pagefile = $key === 'byok' && $dir ? $dir . '/byok.php' : null;
+            if ($dir && get_capability_info($cap) && ($pagefile === null || file_exists($pagefile))) {
                 $tools[] = $this->item($key, self::str($string), $path, $params, $icon, $cap);
             }
         }
         $tools = array_merge($tools, $this->addon_items('admintools'));
         $tools[] = $this->item(
-            'purge', self::str('purgecaches'), '/theme/lmslabs/purge.php', ['sesskey' => sesskey()],
-            'rotate-ccw', $brand
+            'purge',
+            self::str('purgecaches'),
+            '/theme/lmslabs/purge.php',
+            ['sesskey' => sesskey()],
+            'rotate-ccw',
+            $brand
         );
         $this->group('admintools', self::str('admintools'), $tools);
         $this->add_missing_group();
 
         $this->group(
-            'site', self::str('site'), [
+            'site',
+            self::str('site'),
+            [
             $this->item('setup', self::str('setup_title'), '/theme/lmslabs/getstarted.php', [], 'sparkles', $brand),
             $this->item(
-                'themesettings', self::str('appearance'), '/theme/lmslabs/appearance.php', [],
-                'palette', $brand
+                'themesettings',
+                self::str('appearance'),
+                '/theme/lmslabs/appearance.php',
+                [],
+                'palette',
+                $brand
             ),
             is_siteadmin() ? $this->item(
-                'hosting', self::str('hostingsettings'), '/theme/lmslabs/hosting.php',
-                [], 'server'
+                'hosting',
+                self::str('hostingsettings'),
+                '/theme/lmslabs/hosting.php',
+                [],
+                'server'
             ) : null,
             is_siteadmin() ? $this->item(
-                'boostview', self::str('boostview'), '/admin/search.php',
-                ['lmsw' => 'boost', 'sesskey' => sesskey()], 'square-terminal'
+                'boostview',
+                self::str('boostview'),
+                '/admin/search.php',
+                ['lmsw' => 'boost', 'sesskey' => sesskey()],
+                'square-terminal'
             ) : null,
-        ]
+            ]
         );
     }
 

@@ -36,7 +36,7 @@
                 {{#options}}<label class="ll-chipcheck" data-ll-tip-self="{{tip}}"><input type="checkbox" name="opt_{{key}}" value="1"{{#on}} checked{{/on}}><span>{{{i.check}}}{{label}}</span></label>{{/options}}
             </div>
             <div class="ll-bk-go">
-                <button type="submit" class="btn btn-primary ll-btn-icon" data-bk-go>{{{i.download}}}<span>{{#str}}bk_go, theme_lmslabs{{/str}}</span></button>
+                <button type="submit" class="mds-btn btn btn-primary ll-btn-icon" data-bk-go>{{{i.download}}}<span>{{#str}}bk_go, theme_lmslabs{{/str}}</span></button>
                 <span class="ll-bk-busy" data-bk-busy hidden><span class="ll-spin"></span>{{#str}}bk_busy, theme_lmslabs{{/str}}</span>
             </div>
         </div>
@@ -51,8 +51,8 @@
                 <span class="ll-bk-fico ll-bk-{{kindclass}}">{{{i.restore}}}</span>
                 <div class="ll-bk-fmain"><strong>{{when}}</strong><span>{{kind}} · {{size}} · {{ago}}</span></div>
                 {{#isnew}}<span class="ll-badge-new">{{#str}}bk_justmade, theme_lmslabs{{/str}}</span>{{/isnew}}
-                <a class="btn btn-primary btn-sm ll-btn-icon" href="{{download}}"{{#isnew}} data-bk-autodl{{/isnew}}>{{{i.download}}}<span>{{#str}}download{{/str}}</span></a>
-                <a class="btn btn-outline-secondary btn-sm ll-btn-icon" href="{{restore}}">{{{i.restore}}}<span>{{#str}}restore{{/str}}</span></a>
+                <a class="mds-btn btn btn-primary btn-sm mds-btn--size-sm ll-btn-icon" href="{{download}}"{{#isnew}} data-bk-autodl{{/isnew}}>{{{i.download}}}<span>{{#str}}download{{/str}}</span></a>
+                <a class="mds-btn btn btn-outline-secondary btn-sm mds-btn--size-sm ll-btn-icon" href="{{restore}}">{{{i.restore}}}<span>{{#str}}restore{{/str}}</span></a>
                 {{#delete}}<a class="ll-iconbtn ll-bk-del" href="{{delete}}" data-bk-del title="{{#str}}delete{{/str}}" aria-label="{{#str}}delete{{/str}}">{{{i.trash}}}</a>{{/delete}}
             </div>
             {{/files}}

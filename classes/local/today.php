@@ -96,7 +96,10 @@ class today {
             }
         }
         if ($teaching) {
-            $tiles[] = ['icon' => icons::svg('check-check'), 'value' => $tomark, 'label' => get_string('td_tomark', 'theme_lmslabs'),
+            $tiles[] = ['icon' => icons::svg('check-check'), 'value' => $tomark, 'label' => get_string(
+                'td_tomark',
+                'theme_lmslabs'
+            ),
                 'url' => (new moodle_url('/theme/lmslabs/mygrades.php'))->out(false), 'hot' => $tomark > 0];
         }
 
@@ -120,7 +123,8 @@ class today {
             'tiles' => $tiles,
             'calendarurl' => (new moodle_url('/theme/lmslabs/calendar.php'))->out(false),
             'mycoursesurl' => (new moodle_url('/theme/lmslabs/courses.php'))->out(false),
-            'i' => ['play' => icons::svg('play'), 'calendar' => icons::svg('calendar-days'), 'arrow' => icons::svg('arrow-up-right'),
+            'i' => ['play' => icons::svg('play'), 'calendar' => icons::svg('calendar-days'),
+                'arrow' => icons::svg('arrow-up-right'),
                 'check' => icons::svg('circle-check')],
         ];
         $cache->set($key, $data);

@@ -71,7 +71,13 @@ switch ($action) {
             'id' => $user->id,
             'name' => fullname($user),
             'email' => $canviewemail ? $user->email : '',
-            'lastaccess' => $user->lastaccess ? get_string('ago', 'message', implode(' ', array_slice(explode(' ', format_time(time() - $user->lastaccess)), 0, 2))) : get_string('never'),
+            'lastaccess' => $user->lastaccess
+                ? get_string('ago', 'message', implode(' ', array_slice(
+                    explode(' ', format_time(time() - $user->lastaccess)),
+                    0,
+                    2
+                )))
+                : get_string('never'),
             'profileurl' => (new moodle_url('/user/profile.php', ['id' => $user->id]))->out(false),
             'courses' => $courses,
         ];

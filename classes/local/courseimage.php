@@ -68,7 +68,11 @@ class courseimage {
         foreach (get_file_storage()->get_area_files($ctx->id, 'course', 'overviewfiles', 0, 'filename', false) as $file) {
             if ($file->is_valid_image()) {
                 return moodle_url::make_pluginfile_url(
-                    $ctx->id, 'course', 'overviewfiles', null, $file->get_filepath(),
+                    $ctx->id,
+                    'course',
+                    'overviewfiles',
+                    null,
+                    $file->get_filepath(),
                     $file->get_filename()
                 )->out(false);
             }
@@ -89,8 +93,12 @@ class courseimage {
         }
         $ctx = context_course::instance($course->id);
         $files = get_file_storage()->get_area_files(
-            $ctx->id, 'format_aicourse', 'sectioncardimage', false,
-            'itemid, timemodified DESC', false
+            $ctx->id,
+            'format_aicourse',
+            'sectioncardimage',
+            false,
+            'itemid, timemodified DESC',
+            false
         );
         if (!$files) {
             return null;
@@ -107,7 +115,10 @@ class courseimage {
         [$in, $params] = $DB->get_in_or_equal(array_keys($bysection));
         $params[] = $course->id;
         $sections = $DB->get_records_select_menu(
-            'course_sections', "id $in AND course = ?", $params, 'section ASC',
+            'course_sections',
+            "id $in AND course = ?",
+            $params,
+            'section ASC',
             'id, section'
         );
         // First real section; the general section only when it's the only one with a picture.
@@ -124,8 +135,12 @@ class courseimage {
         }
         $file = $bysection[$pick];
         return moodle_url::make_pluginfile_url(
-            $ctx->id, 'format_aicourse', 'sectioncardimage', $file->get_itemid(),
-            $file->get_filepath(), $file->get_filename()
+            $ctx->id,
+            'format_aicourse',
+            'sectioncardimage',
+            $file->get_itemid(),
+            $file->get_filepath(),
+            $file->get_filename()
         )->out(false);
     }
 

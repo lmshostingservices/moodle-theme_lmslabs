@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace theme_lmslabs\local;
 
 use context_course;
@@ -75,8 +74,10 @@ class rolling {
                                         JOIN {enrol} e ON e.id = ue.enrolid AND e.courseid = :c
                                         JOIN {user} u ON u.id = ue.userid AND u.deleted = 0 AND u.suspended = 0
                                        WHERE ue.status = 0
-                                         AND EXISTS (SELECT 1 FROM {role_assignments} ra WHERE ra.userid = u.id AND ra.contextid = :ctx
-                                                     AND ra.roleid $rin)", ['c' => $course->id, 'ctx' => $ctx->id] + $rp
+                                         AND EXISTS (SELECT 1 FROM {role_assignments} ra WHERE ra.userid = u.id AND ra
+                                             .contextid = :ctx
+                                                     AND ra.roleid $rin)",
+            ['c' => $course->id, 'ctx' => $ctx->id] + $rp
         );
         $out = [];
         $now = time();
@@ -101,12 +102,13 @@ class rolling {
      */
     public static function fill(string $text, \stdClass $user, \stdClass $course, int $due): string {
         return strtr(
-            $text, [
+            $text,
+            [
             '{name}' => $user->firstname,
             '{course}' => format_string($course->fullname),
             '{date}' => userdate($due, get_string('strftimedaydate', 'langconfig')),
             '{url}' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
-        ]
+            ]
         );
     }
 
@@ -151,13 +153,16 @@ class rolling {
         $roleids = array_keys($DB->get_records('role_assignments', ['userid' => $user->id, 'contextid' => $ctx->id], '', 'roleid'));
         $groupids = array_keys(
             $DB->get_records_sql(
-            "SELECT g.id FROM {groups} g JOIN {groups_members} gm ON gm.groupid = g.id
-                                                      WHERE g.courseid = ? AND gm.userid = ?", [$course->id, $user->id]
-        )
+                "SELECT g.id FROM {groups} g JOIN {groups_members} gm ON gm.groupid = g.id
+                                                      WHERE g.courseid = ? AND gm.userid = ?",
+                [$course->id, $user->id]
+            )
         );
         $enrol = $DB->get_record_sql(
             "SELECT e.* FROM {enrol} e JOIN {user_enrolments} ue ON ue.enrolid = e.id
-                                       WHERE e.courseid = ? AND ue.userid = ? ORDER BY ue.id", [$course->id, $user->id], IGNORE_MULTIPLE
+                                       WHERE e.courseid = ? AND ue.userid = ? ORDER BY ue.id",
+            [$course->id, $user->id],
+            IGNORE_MULTIPLE
         );
 
         $wanted = [$ctx->id => true];
@@ -171,13 +176,18 @@ class rolling {
         foreach ($manager->get_contexts_for_userid($user->id) as $list) {
             $ids = array_values(
                 array_filter(
-                $list->get_contextids(), function ($id) use ($wanted) {
-                return isset($wanted[$id]);
-            }
-            )
+                    $list->get_contextids(),
+                    function ($id) use ($wanted) {
+                        return isset($wanted[$id]);
+                    }
+                )
             );
             if ($ids) {
-                $approved->add_contextlist(new \core_privacy\local\request\approved_contextlist($user, $list->get_component(), $ids));
+                $approved->add_contextlist(new \core_privacy\local\request\approved_contextlist(
+                    $user,
+                    $list->get_component(),
+                    $ids
+                ));
             }
         }
         $manager->delete_data_for_user($approved);
@@ -226,14 +236,18 @@ class rolling {
                 self::reset_learner($course, $u, $s['after']);
                 if ($s['notify']) {
                     self::notify(
-                        $u, $course, self::fill($s['donesubject'], $u, $course, $l['due']),
+                        $u,
+                        $course,
+                        self::fill($s['donesubject'], $u, $course, $l['due']),
                         self::fill($s['donebody'], $u, $course, $l['due'])
                     );
                 }
                 $done['reset']++;
             } else if ($l['state'] === 'soon' && $s['notify'] && empty($state['warned'])) {
                 self::notify(
-                    $u, $course, self::fill($s['subject'], $u, $course, $l['due']),
+                    $u,
+                    $course,
+                    self::fill($s['subject'], $u, $course, $l['due']),
                     self::fill($s['body'], $u, $course, $l['due'])
                 );
                 $state['warned'] = time();

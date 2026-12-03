@@ -40,8 +40,14 @@ class coreselect extends \admin_setting_configselect {
      * @param string $default Default value.
      * @param array $choices Value => label.
      */
-    public function __construct(string $name, $visiblename, $description, string $corename, string $default,
-            array $choices) {
+    public function __construct(
+        string $name,
+        $visiblename,
+        $description,
+        string $corename,
+        string $default,
+        array $choices
+    ) {
         $this->corename = $corename;
         parent::__construct('theme_lmslabs/' . $name, $visiblename, $description, $default, $choices);
     }

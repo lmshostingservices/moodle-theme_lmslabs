@@ -51,9 +51,10 @@ class reminders extends \core\task\scheduled_task {
             $sent = json_decode((string)get_user_preferences('theme_lmslabs_remsent', '{}', $user), true) ?: [];
             // Forget reminders for events that are long past.
             $sent = array_filter(
-                $sent, function ($ts) use ($now) {
-                return $ts > $now - 2 * DAYSECS;
-            }
+                $sent,
+                function ($ts) use ($now) {
+                    return $ts > $now - 2 * DAYSECS;
+                }
             );
             $due = [];
             foreach (\theme_lmslabs\local\calendar::events($now, $now + DAYSECS, $user->id) as $e) {
@@ -65,11 +66,12 @@ class reminders extends \core\task\scheduled_task {
             }
             if ($due) {
                 $list = implode(
-                    "\n", array_map(function ($e) use ($user) {
-                    return '- ' . $e['name'] . ($e['course'] ? ' (' . $e['course'] . ')' : '') . ', ' .
+                    "\n",
+                    array_map(function ($e) use ($user) {
+                        return '- ' . $e['name'] . ($e['course'] ? ' (' . $e['course'] . ')' : '') . ', ' .
                         userdate($e['start'], get_string('strftimedaydatetime', 'langconfig'), $user->timezone) .
                         ($e['url'] ? "\n  " . $e['url'] : '');
-                }, $due)
+                    }, $due)
                 );
                 $message = new \core\message\message();
                 $message->component = 'moodle';
@@ -77,14 +79,18 @@ class reminders extends \core\task\scheduled_task {
                 $message->userfrom = \core_user::get_noreply_user();
                 $message->userto = $user;
                 $message->subject = get_string(
-                    'cal_reminder_subject', 'theme_lmslabs', $due[0]['name'] .
+                    'cal_reminder_subject',
+                    'theme_lmslabs',
+                    $due[0]['name'] .
                     (count($due) > 1 ? ' +' . (count($due) - 1) : '')
                 );
                 $message->fullmessage = get_string(
-                    'cal_reminder_body', 'theme_lmslabs', (object)[
+                    'cal_reminder_body',
+                    'theme_lmslabs',
+                    (object)[
                     'name' => $user->firstname, 'list' => $list,
                     'url' => (new \moodle_url('/theme/lmslabs/calendar.php'))->out(false),
-                ]
+                    ]
                 );
                 $message->fullmessageformat = FORMAT_PLAIN;
                 $message->fullmessagehtml = nl2br(s($message->fullmessage));

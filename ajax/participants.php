@@ -59,8 +59,11 @@ switch ($action) {
         $missing = [];
         foreach (array_filter(array_map('trim', preg_split('/[\s,;]+/', core_text::strtolower($raw)))) as $t) {
             $id = $DB->get_field_select(
-                'user', 'id', 'deleted = 0 AND mnethostid = :h AND (LOWER(email) = :e OR LOWER(username) = :u)',
-                ['h' => $CFG->mnet_localhost_id, 'e' => $t, 'u' => $t], IGNORE_MULTIPLE
+                'user',
+                'id',
+                'deleted = 0 AND mnethostid = :h AND (LOWER(email) = :e OR LOWER(username) = :u)',
+                ['h' => $CFG->mnet_localhost_id, 'e' => $t, 'u' => $t],
+                IGNORE_MULTIPLE
             );
             if ($id) {
                 $ids[] = (int)$id;

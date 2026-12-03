@@ -20,7 +20,7 @@
     Help centre.
 
     Example context (json):
-    {"articles": [], "topics": [], "audiences": [], "mine": "admin", "total": 0, "support": "", "youtube": "", "i": {} }
+    {"articles": [], "topics": [], "audiences": [], "mine": "admin", "total": 0, "support": "", "youtube": "", "responsibleai": null, "i": {} }
 }}
 <div class="ll-help" data-ll-help data-mine="{{mine}}">
     <header class="ll-help-hero">
@@ -34,6 +34,30 @@
             <kbd>/</kbd>
         </label>
     </header>
+
+    {{#responsibleai}}
+    <section class="ll-rai lx-card" aria-labelledby="ll-rai-title" data-ll-rai>
+        <div class="ll-rai-head">
+            <span class="ll-rai-ico" aria-hidden="true">{{{icon}}}</span>
+            <div>
+                <p class="lx-eyebrow">{{#str}}rai_eyebrow, theme_lmslabs{{/str}}</p>
+                <h3 id="ll-rai-title">{{#str}}rai_title, theme_lmslabs{{/str}}</h3>
+                <p class="ll-rai-intro">{{#str}}rai_intro, theme_lmslabs, {{count}}{{/str}}</p>
+            </div>
+        </div>
+        <div class="ll-rai-cols">
+            <ul class="ll-rai-plugins">
+                {{#plugins}}
+                <li><span class="ll-ai-badge">AI</span><strong>{{name}}</strong><span>{{use}}</span></li>
+                {{/plugins}}
+            </ul>
+            <ol class="ll-rai-points">
+                {{#points}}<li>{{text}}</li>{{/points}}
+            </ol>
+        </div>
+        <p class="ll-rai-foot">{{{scale}}}<span>{{#str}}rai_foot, theme_lmslabs{{/str}}</span></p>
+    </section>
+    {{/responsibleai}}
 
     <div class="ll-help-filters">
         <div class="ll-help-seg" role="group" aria-label="{{#str}}help_for, theme_lmslabs{{/str}}">
@@ -93,7 +117,7 @@
                     {{#steps}}<li data-n="{{n}}"><span>{{n}}</span><p>{{text}}</p></li>{{/steps}}
                 </ol>
                 <div class="ll-help-tip">{{{i.bulb}}}<p>{{tip}}</p></div>
-                <a class="btn btn-primary ll-help-open" href="{{url}}">{{#str}}help_open, theme_lmslabs{{/str}} {{{i.open}}}</a>
+                <a class="mds-btn btn btn-primary ll-help-open" href="{{url}}">{{#str}}help_open, theme_lmslabs{{/str}} {{{i.open}}}</a>
             </div>
         </article>
         {{/articles}}

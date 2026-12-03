@@ -52,6 +52,7 @@
             <div class="ll-gr-actions">
                 {{#reporturl}}<a class="ll-iconbtn" href="{{reporturl}}" title="{{#str}}gr_report, theme_lmslabs{{/str}}" aria-label="{{#str}}gr_report, theme_lmslabs{{/str}}">{{{i.chart}}}</a>{{/reporturl}}
                 {{#secondaryurl}}<a class="ll-pill ll-pill-sm" href="{{secondaryurl}}">{{{i.bolt}}}<span>Fast Grade</span></a>{{/secondaryurl}}
+                {{{aibadge}}}
                 <a class="btn ll-btn-icon ll-gr-go{{#isfastgrade}} is-fg{{/isfastgrade}}{{#isaigrader}} is-ai{{/isaigrader}}" href="{{primaryurl}}">
                     {{#isfastgrade}}{{{i.bolt}}}{{/isfastgrade}}{{#isaigrader}}{{{i.sparkles}}}{{/isaigrader}}<span>{{primarylabel}}</span>
                 </a>

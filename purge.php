@@ -37,6 +37,8 @@ if ($returnurl === '') {
 }
 purge_caches();
 redirect(
-    new moodle_url($returnurl ?: '/my/'), get_string('cachespurged', 'theme_lmslabs'), null,
+    new moodle_url($returnurl ?: '/my/'),
+    get_string('cachespurged', 'theme_lmslabs'),
+    null,
     \core\output\notification::NOTIFY_SUCCESS
 );

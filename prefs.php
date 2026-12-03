@@ -77,7 +77,7 @@ $cards = [
                 ->out(false), 'icon' => icons::svg('key')] : null,
             ['label' => get_string('profile'), 'url' => (new moodle_url('/user/profile.php'))->out(false),
                 'icon' => icons::svg('arrow-up-right')],
-        ])
+            ])
         ),
     ],
     [
@@ -91,15 +91,18 @@ $cards = [
                 + $select('timezone', $zones, $USER->timezone),
             ['label' => get_string('pref_timeformat', 'calendar'), 'tip' => get_string('pf_timeformat_tip', 'theme_lmslabs')]
                 + $select(
-                    'calendar_timeformat', ['' => get_string('default'), '%I:%M %p' => '2:30 PM', '%H:%M' => '14:30'],
+                    'calendar_timeformat',
+                    ['' => get_string('default'), '%I:%M %p' => '2:30 PM', '%H:%M' => '14:30'],
                     get_user_preferences('calendar_timeformat', '')
                 ),
             ['label' => get_string('pref_startwday', 'calendar'), 'tip' => get_string('pf_startwday_tip', 'theme_lmslabs')]
                 + $select(
-                    'calendar_startwday', [1 => get_string('monday', 'calendar'), 0 => get_string('sunday', 'calendar'),
-                    6 => get_string('saturday', 'calendar')], get_user_preferences('calendar_startwday', $CFG->calendar_startwday ?? 1)
+                    'calendar_startwday',
+                    [1 => get_string('monday', 'calendar'), 0 => get_string('sunday', 'calendar'),
+                    6 => get_string('saturday', 'calendar')],
+                    get_user_preferences('calendar_startwday', $CFG->calendar_startwday ?? 1)
                 ),
-        ])
+            ])
         ),
     ],
     [
@@ -107,12 +110,16 @@ $cards = [
         'desc' => get_string('pf_notify_desc', 'theme_lmslabs'),
         'toggles' => [
             $toggle(
-                'emailstop', empty($USER->emailstop), get_string('pf_emails', 'theme_lmslabs'),
+                'emailstop',
+                empty($USER->emailstop),
+                get_string('pf_emails', 'theme_lmslabs'),
                 get_string('pf_emails_desc', 'theme_lmslabs')
             ),
             $toggle(
-                'theme_lmslabs_reminders', (bool)get_user_preferences('theme_lmslabs_reminders', 0),
-                get_string('cal_reminders', 'theme_lmslabs'), get_string('cal_reminders_desc', 'theme_lmslabs')
+                'theme_lmslabs_reminders',
+                (bool)get_user_preferences('theme_lmslabs_reminders', 0),
+                get_string('cal_reminders', 'theme_lmslabs'),
+                get_string('cal_reminders_desc', 'theme_lmslabs')
             ),
         ],
         'links' => [['label' => get_string('pf_allnotifications', 'theme_lmslabs'), 'icon' => icons::svg('sliders-horizontal'),
@@ -124,8 +131,10 @@ $cards = [
         'selects' => [['label' => get_string('pf_whocan', 'theme_lmslabs'), 'tip' => get_string('pf_whocan_tip', 'theme_lmslabs')]
             + $select('message_blocknoncontacts', $who, $blocknon)],
         'toggles' => [$toggle(
-            'message_entertosend', (bool)get_user_preferences('message_entertosend', 1),
-            get_string('pf_enter', 'theme_lmslabs'), get_string('pf_enter_desc', 'theme_lmslabs')
+            'message_entertosend',
+            (bool)get_user_preferences('message_entertosend', 1),
+            get_string('pf_enter', 'theme_lmslabs'),
+            get_string('pf_enter_desc', 'theme_lmslabs')
         )],
     ],
     [
@@ -133,16 +142,22 @@ $cards = [
         'desc' => get_string('pf_forums_desc', 'theme_lmslabs'),
         'selects' => [['label' => get_string('emaildigest'), 'tip' => get_string('pf_digest_tip', 'theme_lmslabs')]
             + $select(
-                'maildigest', [0 => get_string('pf_digest0', 'theme_lmslabs'), 1 => get_string('pf_digest1', 'theme_lmslabs'),
-                2 => get_string('pf_digest2', 'theme_lmslabs')], $USER->maildigest
+                'maildigest',
+                [0 => get_string('pf_digest0', 'theme_lmslabs'), 1 => get_string('pf_digest1', 'theme_lmslabs'),
+                2 => get_string('pf_digest2', 'theme_lmslabs')],
+                $USER->maildigest
             )],
         'toggles' => [
             $toggle(
-                'autosubscribe', (bool)$USER->autosubscribe, get_string('pf_autosub', 'theme_lmslabs'),
+                'autosubscribe',
+                (bool)$USER->autosubscribe,
+                get_string('pf_autosub', 'theme_lmslabs'),
                 get_string('pf_autosub_desc', 'theme_lmslabs')
             ),
             $toggle(
-                'trackforums', (bool)$USER->trackforums, get_string('pf_track', 'theme_lmslabs'),
+                'trackforums',
+                (bool)$USER->trackforums,
+                get_string('pf_track', 'theme_lmslabs'),
                 get_string('pf_track_desc', 'theme_lmslabs')
             ),
         ],

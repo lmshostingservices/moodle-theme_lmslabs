@@ -101,10 +101,13 @@ class siteowner {
             return [];
         }
         return get_role_users(
-            $role->id, \context_system::instance(), false,
+            $role->id,
+            \context_system::instance(),
+            false,
             'u.id, u.email, u.deleted, u.suspended, u.auth, u.mailformat, u.username, u.firstname, u.lastname, ' .
             'u.firstnamephonetic, u.lastnamephonetic, u.middlename, u.alternatename, u.emailstop',
-            null, false
+            null,
+            false
         );
     }
 }

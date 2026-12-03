@@ -25,7 +25,6 @@ namespace theme_lmslabs\admin;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 trait coreaccess {
-
     /** @var string The core setting name, or the site course field name. */
     private $corename = '';
 

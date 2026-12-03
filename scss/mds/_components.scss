@@ -1,0 +1,4734 @@
+// stylelint-disable max-line-length
+// Moodle Design System 5.6.0 component CSS (@moodlehq/design-system, GPL-3.0). Do not edit: regenerate from the package.
+/* _internal/index.css */
+.mds-btn.btn.mds-btn--icon-only.mds-btn--size-sm.mds-field-info-button {
+    padding: 0;
+}
+
+.mds-btn.btn.mds-btn--icon-only.mds-btn--size-sm.mds-field-info-button i,
+.mds-btn.btn.mds-btn--icon-only.mds-btn--size-sm.mds-field-info-button svg {
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xs);
+    font-size: var(--mds-icons-xs);
+}
+
+/* _internal/index.css */
+/* Layout for Tag's identity content (avatar + up to three text lines),
+   shared with Combobox's menu rows via TagContent.tsx — see the
+   comment there for why this is a shared helper rather than a Tag prop.
+
+   Deliberately host-agnostic: no cursor, no container chrome and no
+   disabled colours live here. Typography (font, size, line height) and the
+   name's colour are inherited from the host element, and each host applies
+   its own disabled treatment through these hooks (Tag's is in tag.css). */
+
+/* Figma's `content` frame: avatar beside the text lines. It keeps its own
+   8px gap, separate from the host's gap to whatever follows it (Tag's close
+   button), which grows to 12px at the md and lg density tiers. */
+.mds-tag__body {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--mds-spacing-xs);
+    min-inline-size: 0;
+}
+
+.mds-tag__avatar[class] {
+    flex-shrink: 0;
+}
+
+/* Three stacked lines: name, then the Position 2 bucket, then institution.
+   Each line is its own row so it can truncate independently. */
+.mds-tag__content {
+    display: inline-flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    min-inline-size: 0;
+    overflow: hidden;
+}
+
+.mds-tag__name,
+.mds-tag__institution {
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Line 2 — a single row holding the Position 2 items, divider-separated
+   from each other when there is more than one. */
+.mds-tag__supporting-row {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mds-spacing-xxs);
+    max-inline-size: 100%;
+    overflow: hidden;
+}
+
+.mds-tag__supporting-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-inline-size: 0;
+}
+
+.mds-tag__supporting-text,
+.mds-tag__institution {
+    color: var(--mds-text-subtle);
+    font-weight: var(--mds-font-weight-regular);
+}
+
+.mds-tag__divider {
+    flex-shrink: 0;
+    inline-size: var(--mds-stroke-weight-sm);
+    block-size: var(--mds-font-size-paragraph-small);
+    background-color: var(--mds-border-subtle);
+}
+
+/* activity-icon/index.css */
+.mds-activity-icon {
+    align-items: center;
+    /*
+   * content-box so block-size/inline-size declare the ICON content area.
+   * Padding then expands the tile beyond that — matching Figma's structure
+   * where "size" is the icon and padding is added by the container variant.
+   */
+    box-sizing: content-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* none: no background tile, no padding — tile equals the icon size */
+.mds-activity-icon--none {
+    border-radius: var(--mds-border-radius-none);
+}
+
+/*
+ * default: 8px padding each side — tile = icon + 16px (e.g. lg: 24+16 = 40px total).
+ * large:  12px padding each side — tile = icon + 24px (e.g. lg: 24+24 = 48px total).
+ */
+.mds-activity-icon--default {
+    border-radius: var(--mds-border-radius-xl);
+    padding: var(--mds-spacing-xs);
+}
+
+.mds-activity-icon--large {
+    border-radius: var(--mds-border-radius-xl);
+    padding: var(--mds-spacing-sm);
+}
+
+/* Figma uses a smaller outer radius for default+sm only. */
+.mds-activity-icon--default.mds-activity-icon--size-sm {
+    border-radius: var(--mds-border-radius-lg);
+}
+
+/* Category background colors apply only when a background container is active. */
+.mds-activity-icon:is(
+.mds-activity-icon--default,
+.mds-activity-icon--large).mds-activity-icon--category-assessment {
+    background-color: var(--mds-activity-icon-assessment-bg);
+}
+
+.mds-activity-icon:is(
+.mds-activity-icon--default,
+.mds-activity-icon--large).mds-activity-icon--category-collaboration {
+    background-color: var(--mds-activity-icon-collaboration-bg);
+}
+
+.mds-activity-icon:is(
+.mds-activity-icon--default,
+.mds-activity-icon--large).mds-activity-icon--category-communication {
+    background-color: var(--mds-activity-icon-communication-bg);
+}
+
+.mds-activity-icon:is(
+.mds-activity-icon--default,
+.mds-activity-icon--large).mds-activity-icon--category-interactive {
+    background-color: var(--mds-activity-icon-interactive-bg);
+}
+
+.mds-activity-icon:is(
+.mds-activity-icon--default,
+.mds-activity-icon--large).mds-activity-icon--category-other {
+    background-color: var(--mds-activity-icon-other-bg);
+}
+
+.mds-activity-icon:is(
+.mds-activity-icon--default,
+.mds-activity-icon--large).mds-activity-icon--category-resource {
+    background-color: var(--mds-activity-icon-resource-bg);
+}
+
+/*
+ * muted: tile and icon use the muted tokens. Declared after the category rules with matching specificity so
+ * it wins; none has no tile, so only the icon is muted.
+ */
+.mds-activity-icon:is(
+.mds-activity-icon--default,
+.mds-activity-icon--large):is(.mds-activity-icon--muted, .mds-activity-icon--muted-filter) {
+    background-color: var(--mds-activity-icon-muted-bg);
+}
+
+.mds-activity-icon--muted {
+    position: relative;
+}
+
+/* Hide the full-colour asset (it stays in the a11y tree) and paint its shape in the muted token colour. */
+.mds-activity-icon--muted .mds-activity-icon__asset {
+    opacity: 0;
+}
+
+.mds-activity-icon__mask {
+    background-color: var(--mds-activity-icon-muted-icon);
+    /* Match the asset's radius so muted icons keep the same rounded corners. */
+    border-radius: var(--mds-border-radius-xs);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    pointer-events: none;
+    position: absolute;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+}
+
+.mds-activity-icon--none .mds-activity-icon__mask {
+    inset: 0;
+}
+
+.mds-activity-icon--default .mds-activity-icon__mask {
+    inset: var(--mds-spacing-xs);
+}
+
+.mds-activity-icon--large .mds-activity-icon__mask {
+    inset: var(--mds-spacing-sm);
+}
+
+/* Forced colours override the mask's background, which would hide the icon, so show the real asset instead. */
+@media (forced-colors: active) {
+    .mds-activity-icon--muted .mds-activity-icon__asset {
+        opacity: 1;
+    }
+
+    .mds-activity-icon__mask {
+        display: none;
+    }
+}
+
+/*
+ * muted-filter: fallback for third-party brand icons (see mutedFilterFallbackIcons) and every custom `src` image.
+ * We can't control the colour of third-party artwork and masking would erase
+ * its detail, so the <img> has its saturation reduced instead. No opacity is applied, so the artwork keeps its contrast. This is NOT token-driven and contrast varies by artwork, which
+ * the repo guardrails discourage and which differs from the token-driven muted
+ * state. Keep it limited to flagged assets and custom images.
+ */
+.mds-activity-icon--muted-filter .mds-activity-icon__asset {
+    filter: saturate(0.2);
+}
+
+/* Size variants */
+.mds-activity-icon--size-sm {
+    block-size: var(--mds-icons-sm);
+    inline-size: var(--mds-icons-sm);
+}
+
+.mds-activity-icon--size-md {
+    /* Intentionally follows the Figma token mapping, where md uses the lg icon token. */
+    block-size: var(--mds-icons-lg);
+    inline-size: var(--mds-icons-lg);
+}
+
+.mds-activity-icon--size-lg {
+    /* Intentionally follows the Figma token mapping, where lg uses the xl icon token. */
+    block-size: var(--mds-icons-xl);
+    inline-size: var(--mds-icons-xl);
+}
+
+.mds-activity-icon--size-xl {
+    /* Intentionally follows the Figma token mapping, where xl uses the xxl icon token. */
+    block-size: var(--mds-icons-xxl);
+    inline-size: var(--mds-icons-xxl);
+}
+
+.mds-activity-icon__asset {
+    block-size: 100%;
+    border-radius: var(--mds-border-radius-xs);
+    display: block;
+    inline-size: 100%;
+}
+
+/*
+ * custom: an image supplied through `src`. Registry glyphs sit inside their 24px
+ * artboard with about 12.5% of whitespace on each side (median ~75% fill), so the
+ * custom image is inset by the same amount to look the same size beside them, and
+ * fitted with contain so non-square artwork is not stretched.
+ */
+.mds-activity-icon--custom .mds-activity-icon__asset {
+    box-sizing: border-box;
+    object-fit: contain;
+    padding: 12.5%;
+}
+
+/* Hide the broken-image placeholder while the icon has no source. */
+.mds-activity-icon__asset:not([src]) {
+    visibility: hidden;
+}
+
+/* alert/index.css */
+.mds-alert {
+    display: flex;
+    gap: var(--mds-spacing-md);
+    align-items: flex-start;
+    inline-size: 100%;
+    padding: var(--mds-spacing-md);
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-feedback-primary);
+    border-radius: var(--mds-border-radius-md);
+    background-color: var(--mds-bg-feedback-primary-light);
+    color: var(--mds-text-feedback-primary);
+}
+
+.mds-alert--success {
+    background-color: var(--mds-bg-feedback-success-light);
+    border-color: var(--mds-border-feedback-success);
+    color: var(--mds-text-feedback-success);
+}
+
+.mds-alert--warning {
+    background-color: var(--mds-bg-feedback-warning-light);
+    border-color: var(--mds-border-feedback-warning);
+    color: var(--mds-text-feedback-warning);
+}
+
+.mds-alert--danger {
+    background-color: var(--mds-bg-feedback-danger-light);
+    border-color: var(--mds-border-feedback-danger);
+    color: var(--mds-text-feedback-danger);
+}
+
+.mds-alert-icon-wrap {
+    display: flex;
+    flex-shrink: 0;
+    inline-size: 20px; /* Figma defines icon frame as fixed 20x20. */
+    block-size: 20px; /* Figma defines icon frame as fixed 20x20. */
+}
+
+.mds-alert--no-title .mds-alert-icon-wrap {
+    block-size: 24px; /* Figma no-title variant uses a 20x24 icon frame. */
+}
+
+.mds-alert-icon {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background-color: var(--mds-bg-feedback-primary-default);
+    mask-image: url([[pix:theme_lmslabs|mds/mds-b3632f3aea]]);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-b3632f3aea]]);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+.mds-alert--success .mds-alert-icon {
+    background-color: var(--mds-bg-feedback-success-default);
+    mask-image: url([[pix:theme_lmslabs|mds/mds-fc4c081ae4]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-fc4c081ae4]]);
+}
+
+.mds-alert--warning .mds-alert-icon {
+    background-color: var(--mds-bg-feedback-warning-default);
+    mask-image: url([[pix:theme_lmslabs|mds/mds-76208b8b4e]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-76208b8b4e]]);
+}
+
+.mds-alert--danger .mds-alert-icon {
+    background-color: var(--mds-bg-feedback-danger-default);
+    mask-image: url([[pix:theme_lmslabs|mds/mds-d979ad9555]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-d979ad9555]]);
+}
+
+.mds-alert-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--mds-spacing-md);
+    min-inline-size: 0;
+}
+
+.mds-alert-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mds-spacing-xs);
+}
+
+.mds-alert-title {
+    margin: 0;
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-headings-6);
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-headings-6);
+    color: inherit;
+}
+
+.mds-alert-message {
+    margin: 0;
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-default);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-default);
+    color: inherit;
+}
+
+.mds-alert-message a,
+.mds-alert-custom a {
+    color: var(--mds-text-link-primary-default);
+    text-decoration: underline;
+}
+
+.mds-alert-custom {
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-default);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-default);
+    color: inherit;
+}
+
+.mds-alert-actions {
+    display: flex;
+}
+
+.mds-alert-dismiss {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.mds-alert-dismiss-button {
+    color: inherit;
+}
+
+/* avatar/index.css */
+/*
+ * avatar.css
+ * Styles for the Avatar component.
+ *
+ * Sizing uses --mds-scale-* primitives because no semantic avatar-size tokens
+ * exist in the current token set. When dedicated tokens are added, replace
+ * the scale references here.
+ */
+
+.mds-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--mds-border-radius-pill);
+    background-color: var(--mds-bg-surface-strong);
+    color: var(--mds-text-default);
+    /* Prevent the avatar from collapsing in flex or grid containers */
+    flex-shrink: 0;
+}
+
+/* ── Size variants ─────────────────────────────────────────────────────────── */
+
+.mds-avatar--xs {
+    width: var(--mds-avatars-xs);
+    height: var(--mds-avatars-xs);
+}
+
+.mds-avatar--sm {
+    width: var(--mds-avatars-sm);
+    height: var(--mds-avatars-sm);
+}
+
+.mds-avatar--md {
+    width: var(--mds-avatars-md);
+    height: var(--mds-avatars-md);
+}
+
+.mds-avatar--lg {
+    width: var(--mds-avatars-lg);
+    height: var(--mds-avatars-lg);
+}
+
+.mds-avatar--xl {
+    width: var(--mds-avatars-xl);
+    height: var(--mds-avatars-xl);
+}
+
+.mds-avatar--xxl {
+    width: var(--mds-avatars-xxl);
+    height: var(--mds-avatars-xxl);
+}
+
+/* ── Image content ─────────────────────────────────────────────────────────── */
+
+.mds-avatar__image {
+    /* Absolutely positioned so it overlays the initials base layer.
+     overflow: hidden on the parent clips it to the circular shape. */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── Initials content ──────────────────────────────────────────────────────── */
+
+.mds-avatar__initials {
+    font-family: var(--mds-font-family-base);
+    letter-spacing: var(--mds-letter-spacing-default);
+    /* line-height is intentionally the unitless value 1, not a token.
+     All --mds-line-height-* tokens are absolute rem values designed for prose
+     (e.g. --mds-line-height-paragraph-lead resolves to 2.5rem). Using any of
+     them here would add a fixed vertical gutter that is independent of the
+     avatar's font-size, causing the glyphs to sit off-centre in the flex
+     container at one or more size variants. The unitless 1 means "line box
+     height = 1× font-size" and scales correctly with every size variant. */
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+}
+
+/* xs and sm are image-only per the design spec. Hide the initials layer at
+   these sizes so a blank circle is not displayed if the DOM node is present
+   (e.g. during an image-load error before imgFailed state flips). */
+.mds-avatar--xs .mds-avatar__initials,
+.mds-avatar--sm .mds-avatar__initials {
+    display: none;
+}
+
+/* When an image is visible the initials layer is both aria-hidden and
+   visually hidden. Using visibility: hidden (rather than opacity/display)
+   means the element stays in the DOM so the fallback is instant on error,
+   but removes the underlying text from axe's colour-contrast analysis. */
+.mds-avatar--has-image .mds-avatar__initials {
+    visibility: hidden;
+}
+
+/* md uses the smallest paragraph size. */
+.mds-avatar--md .mds-avatar__initials {
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+}
+
+.mds-avatar--lg .mds-avatar__initials {
+    font-size: var(--mds-font-size-paragraph-default);
+    font-weight: var(--mds-font-weight-regular);
+}
+
+.mds-avatar--xl .mds-avatar__initials,
+.mds-avatar--xxl .mds-avatar__initials {
+    font-size: var(--mds-font-size-paragraph-lead);
+    font-weight: var(--mds-font-weight-regular);
+}
+
+/* badge/index.css */
+.mds-badge[class] {
+    display: inline-flex;
+    align-items: center;
+    /* Holds its own intrinsic height regardless of taller flex siblings —
+     without this, a parent flex container's default align-items: stretch
+     would stretch the badge to match the tallest sibling in the row. */
+    align-self: flex-start;
+    gap: 0;
+    padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
+    border-radius: var(--mds-border-radius-sm);
+
+    font-family: var(--mds-font-family-base);
+    font-weight: var(--mds-font-weight-medium);
+    font-size: var(--mds-font-size-paragraph-small);
+    line-height: var(--mds-line-height-paragraph-xs);
+    letter-spacing: var(--mds-letter-spacing-default);
+    white-space: nowrap;
+    vertical-align: baseline;
+}
+
+.mds-badge[class].mds-badge--has-icon {
+    gap: var(--mds-spacing-xxs);
+}
+
+/* Normalize icon dimensions to match the badge icon token across <i> and <svg> usage. */
+.mds-badge[class] > i,
+.mds-badge[class] > svg {
+    width: var(--mds-icons-xxs);
+    height: var(--mds-icons-xxs);
+    font-size: var(--mds-icons-xxs);
+    flex-shrink: 0;
+}
+
+/* Pill shape overrides the default rounded corners */
+.mds-badge[class].mds-badge--pill {
+    border-radius: var(--mds-border-radius-pill);
+}
+
+/*
+ * Per-variant colour rules.
+ * Default contrast: solid coloured background with inverse text.
+ * Subtle contrast (.mds-badge--subtle): light tinted background, dark feedback text, visible border.
+ */
+
+.mds-badge[class].mds-badge--subtle {
+    border: var(--mds-stroke-weight-sm) solid transparent;
+}
+
+/* --- Primary --- */
+.mds-badge[class].mds-badge--primary {
+    background-color: var(--mds-bg-feedback-primary-default);
+    color: var(--mds-text-inverse);
+}
+
+.mds-badge[class].mds-badge--primary.mds-badge--subtle {
+    background-color: var(--mds-bg-feedback-primary-subtle);
+    color: var(--mds-text-feedback-primary);
+    border-color: var(--mds-border-feedback-primary);
+}
+
+/* --- Secondary --- */
+.mds-badge[class].mds-badge--secondary {
+    background-color: var(--mds-bg-feedback-secondary-default);
+    color: var(--mds-text-feedback-secondary);
+}
+
+.mds-badge[class].mds-badge--secondary.mds-badge--subtle {
+    background-color: var(--mds-bg-feedback-secondary-subtle);
+    color: var(--mds-text-feedback-secondary);
+    border-color: var(--mds-border-feedback-secondary);
+}
+
+/* --- Success --- */
+.mds-badge[class].mds-badge--success {
+    background-color: var(--mds-bg-feedback-success-default);
+    color: var(--mds-text-inverse);
+}
+
+.mds-badge[class].mds-badge--success.mds-badge--subtle {
+    background-color: var(--mds-bg-feedback-success-subtle);
+    color: var(--mds-text-feedback-success);
+    border-color: var(--mds-border-feedback-success);
+}
+
+/* --- Danger --- */
+.mds-badge[class].mds-badge--danger {
+    background-color: var(--mds-bg-feedback-danger-default);
+    color: var(--mds-text-inverse);
+}
+
+.mds-badge[class].mds-badge--danger.mds-badge--subtle {
+    background-color: var(--mds-bg-feedback-danger-subtle);
+    color: var(--mds-text-feedback-danger);
+    border-color: var(--mds-border-feedback-danger);
+}
+
+/* --- Warning --- */
+.mds-badge[class].mds-badge--warning {
+    background-color: var(--mds-bg-feedback-warning-default);
+    color: var(--mds-text-feedback-warning);
+}
+
+.mds-badge[class].mds-badge--warning.mds-badge--subtle {
+    background-color: var(--mds-bg-feedback-warning-subtle);
+    color: var(--mds-text-feedback-warning);
+    border-color: var(--mds-border-feedback-warning);
+}
+
+/* --- Info --- */
+.mds-badge[class].mds-badge--info {
+    background-color: var(--mds-bg-feedback-info-default);
+    color: var(--mds-text-inverse);
+}
+
+.mds-badge[class].mds-badge--info.mds-badge--subtle {
+    background-color: var(--mds-bg-feedback-info-subtle);
+    color: var(--mds-text-feedback-info);
+    border-color: var(--mds-border-feedback-info);
+}
+
+/* breadcrumb/index.css */
+/* ─── List ─────────────────────────────────────────────────────────────────── */
+
+.mds-breadcrumb__list.breadcrumb {
+    /* Never wrap to a second line — labels truncate via flex shrink so the
+     trail always fits inline. */
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-bottom: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ─── Items ─────────────────────────────────────────────────────────────────── */
+
+/* Every rule here is scoped to .mds-breadcrumb so it can't restyle other
+   Bootstrap breadcrumbs on the page (e.g. Moodle LMS) that share the
+   .breadcrumb-item class. */
+.mds-breadcrumb .mds-breadcrumb__item--count-2 {
+    max-width: 50%;
+}
+.mds-breadcrumb .mds-breadcrumb__item--count-3 {
+    max-width: 33.3333%;
+}
+.mds-breadcrumb .mds-breadcrumb__item--count-4 {
+    max-width: 25%;
+}
+.mds-breadcrumb .mds-breadcrumb__item--current {
+    max-width: 50%;
+}
+
+.mds-breadcrumb .mds-breadcrumb__item {
+    /* Each item is its own flex row: the Bootstrap ::before divider and the
+     link/span become flex siblings rather than inline boxes. This eliminates
+     the inline-box strut that previously added 2 px to every link item
+     (making them 26 px while the current-page item was 24 px), and prevents
+     the ::before + span from wrapping to a second line when the <li> is
+     narrower than the span's natural width. Bootstrap's float:left on
+     ::before is ignored inside a flex container - the divider becomes a
+     zero-shrink flex item at its natural content size, which is correct. */
+    display: flex;
+    align-items: center;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* --- Link items --------------------------------------------------------------------------- */
+
+/* When a Tooltip wraps a Link it becomes a flex item inside the <li> flex
+   container. Its default min-width:auto prevents the flex algorithm from
+   shrinking the wrapper, causing text overlap on narrow viewports. Overriding
+   to min-width:0 lets the wrapper shrink freely alongside the other items. */
+.mds-breadcrumb .mds-breadcrumb__item .mds-tooltip {
+    min-width: 0;
+}
+
+/* The overflow trigger is wrapped by Dropdown's root element (.mds-dropdown,
+   display:inline-flex) so it can reuse Dropdown's floating-ui orchestration.
+   display:contents makes that wrapper transparent to the <li> flex layout,
+   matching the un-wrapped button that used to be the direct flex item. */
+.mds-breadcrumb__item--overflow .mds-dropdown {
+    display: contents;
+}
+
+/* ─── Shared text styles ─────────────────────────────────────────────────────── */
+
+/* The overflow trigger button and current-page label are not rendered by the
+   Link component, so they need explicit typography to match it. Token values
+   mirror those set in link.css so the row stays visually uniform. */
+.mds-breadcrumb__overflow-trigger,
+.mds-breadcrumb__item--current .mds-breadcrumb__label {
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-default);
+    /* paragraph-xs matches the Link component's own line-height token */
+    line-height: var(--mds-line-height-paragraph-xs);
+    letter-spacing: var(--mds-letter-spacing-default);
+}
+
+/* ─── Link truncation overrides (on top of the Link component styles) ────────── */
+
+/* Link is inline-flex so min-width:0 is required to allow it to shrink below
+   its natural content width when the breadcrumb row is too narrow. */
+.mds-breadcrumb__link.mds-link {
+    min-width: 0;
+}
+
+/* Truncate the text inside Link's inner label span. min-width:0 lets the flex
+   item shrink below its natural text width (flex default is min-width:auto). */
+.mds-breadcrumb__link.mds-link .mds-link__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    line-height: var(--mds-line-height-paragraph-default);
+}
+
+/* ─── Current page label ─────────────────────────────────────────────────────── */
+
+.mds-breadcrumb__item--current .mds-breadcrumb__label {
+    color: var(--mds-text-subtle);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-default);
+
+    /* The span is a flex item inside the current-page <li> flex container.
+     Flex items are blockified, so overflow:hidden + text-overflow:ellipsis
+     work without an explicit display override. flex:1 1 auto fills the
+     remaining space after the ::before divider; min-width:0 allows the span
+     to shrink below its natural text width when the container is narrow. */
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* The label is focusable (tabIndex=0) so its truncation tooltip is reachable
+   by keyboard, matching the Link items' focus-visible treatment. */
+.mds-breadcrumb__item--current .mds-breadcrumb__label:focus {
+    outline: none;
+}
+
+.mds-breadcrumb__item--current .mds-breadcrumb__label:focus-visible {
+    outline: none;
+    box-shadow:
+        inset 0 calc(-1 * var(--mds-stroke-weight-md)) 0
+        var(--mds-focus-default);
+}
+
+/* ─── Overflow trigger ───────────────────────────────────────────────────────── */
+
+/* The overflow button is visually styled to match the Link component. */
+.mds-breadcrumb__overflow-trigger {
+    display: inline-flex;
+    align-items: center;
+    line-height: var(--mds-line-height-paragraph-default);
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    /* Colour and weight to match Link's primary resting state */
+    color: var(--mds-text-link-primary-default);
+    font-weight: var(--mds-font-weight-regular);
+    text-decoration: none;
+}
+
+.mds-breadcrumb__overflow-trigger:hover:not(:focus-visible) {
+    color: var(--mds-text-link-primary-hover);
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+}
+
+.mds-breadcrumb__overflow-trigger:active {
+    color: var(--mds-text-link-primary-hover);
+}
+
+.mds-breadcrumb__overflow-trigger:focus {
+    outline: none;
+}
+
+.mds-breadcrumb__overflow-trigger:focus-visible {
+    /* Use an inset underline so focus does not change layout height. */
+    outline: none;
+    box-shadow:
+        inset 0 calc(-1 * var(--mds-stroke-weight-md)) 0
+        var(--mds-focus-default);
+}
+
+/* Link's base focus style adds border/padding and can shift breadcrumb rows.
+   Override to a non-layout-affecting inset underline within breadcrumb only. */
+.mds-breadcrumb__link.mds-link:focus-visible {
+    padding-bottom: 0;
+    border-bottom: 0;
+    box-shadow:
+        inset 0 calc(-1 * var(--mds-stroke-weight-md)) 0
+        var(--mds-focus-default);
+}
+
+/* ─── Overflow link items (per-element overrides) ────────────────────────────── */
+
+/* Bootstrap's breadcrumb divider is CSS-generated via content: and is therefore
+   read aloud by screen readers (VoiceOver, NVDA, JAWS). Override it here with
+   the CSS content alt-text syntax (content: <value> / "") to keep the visual
+   separator while silencing it for assistive technologies (MDN: Breadcrumb
+   navigation — Accessibility concerns; WCAG 1.3.3). */
+.mds-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    content: '/' / '';
+    color: var(--mds-text-muted);
+    /* Own spacing on both sides of the divider to keep gaps visually even. */
+    margin-inline: var(--mds-spacing-xs);
+    padding: 0;
+    float: none;
+}
+
+.mds-breadcrumb .breadcrumb-item + .breadcrumb-item {
+    /* Neutralize Bootstrap's physical padding so RTL/LTR both rely on the
+     symmetric divider margins above. */
+    padding-inline: 0;
+}
+
+/* button/index.css */
+.mds-btn.btn {
+    background-color: var(--mds-bg-interactive-primary-default);
+    border: none;
+    border-radius: var(--mds-border-radius-md);
+    padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+
+    color: var(--mds-text-inverse);
+    font-family: var(--mds-font-family-base);
+    font-weight: var(--mds-font-weight-regular);
+    font-size: var(--mds-font-size-paragraph-default);
+    line-height: var(--mds-line-height-paragraph-xs);
+    letter-spacing: var(--mds-letter-spacing-default);
+
+    /* Keep icon/text spacing consistent with icon variants from the design matrix. */
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mds-spacing-xs);
+}
+
+/* Icon-only sizing in Figma is not derived from text button size classes. */
+.mds-btn.btn.mds-btn--icon-only {
+    padding: var(--mds-spacing-xs);
+    border-radius: var(--mds-border-radius-xl);
+}
+
+.mds-btn.btn.mds-btn--icon-only i,
+.mds-btn.btn.mds-btn--icon-only svg {
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xs);
+    font-size: var(--mds-icons-xs);
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.mds-btn.btn.mds-btn--icon-only.mds-btn--size-sm {
+    padding: var(--mds-spacing-xxs);
+}
+
+.mds-btn.btn.mds-btn--icon-only.mds-btn--size-sm i,
+.mds-btn.btn.mds-btn--icon-only.mds-btn--size-sm svg {
+    inline-size: var(--mds-icons-xxs);
+    block-size: var(--mds-icons-xxs);
+    font-size: var(--mds-icons-xxs);
+}
+
+.mds-btn.btn.mds-btn--icon-only.mds-btn--size-lg {
+    padding: var(--mds-spacing-xs);
+    border-radius: var(--mds-border-radius-md);
+}
+
+.mds-btn.btn.mds-btn--size-sm i,
+.mds-btn.btn.mds-btn--size-sm svg {
+    inline-size: var(--mds-icons-xxs);
+    block-size: var(--mds-icons-xxs);
+    font-size: var(--mds-icons-xxs);
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.mds-btn.btn.mds-btn--size-md i,
+.mds-btn.btn.mds-btn--size-md svg,
+.mds-btn.btn.mds-btn--size-lg i,
+.mds-btn.btn.mds-btn--size-lg svg {
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xs);
+    font-size: var(--mds-icons-xs);
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.mds-btn.btn:focus {
+    box-shadow: none;
+    outline: none;
+}
+.mds-btn.btn:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+.mds-btn.btn:active:focus-visible {
+    box-shadow: none;
+}
+.mds-btn.btn.btn-danger:focus-visible,
+.mds-btn.btn.btn-outline-danger:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-danger);
+}
+.mds-btn.btn:hover {
+    background-color: var(--mds-bg-interactive-primary-hover);
+}
+.mds-btn.btn:active {
+    background-color: var(--mds-bg-interactive-primary-active);
+    box-shadow: none;
+}
+.mds-btn.btn:disabled {
+    background-color: var(--mds-bg-interactive-primary-disabled);
+}
+
+/**
+  * Secondary variants
+  */
+.mds-btn.btn.btn-secondary {
+    background-color: var(--mds-bg-interactive-secondary-default);
+    color: var(--mds-text-subtle);
+}
+.mds-btn.btn.btn-secondary:hover {
+    background-color: var(--mds-bg-interactive-secondary-hover);
+}
+.mds-btn.btn.btn-secondary:active {
+    background-color: var(--mds-bg-interactive-secondary-active);
+}
+.mds-btn.btn.btn-secondary:disabled {
+    background-color: var(--mds-bg-interactive-secondary-disabled);
+    color: var(--mds-text-muted);
+}
+
+/**
+  * Danger variants
+  */
+.mds-btn.btn-danger {
+    background-color: var(--mds-bg-interactive-danger-default);
+}
+.mds-btn.btn-danger:hover {
+    background-color: var(--mds-bg-interactive-danger-hover);
+}
+.mds-btn.btn-danger:active {
+    background-color: var(--mds-bg-interactive-danger-active);
+}
+.mds-btn.btn.btn-danger:disabled {
+    background-color: var(--mds-bg-interactive-danger-disabled);
+}
+
+/**
+  * Ghost variants
+  */
+.mds-btn.btn.btn-ghost {
+    background-color: transparent;
+    color: var(--mds-text-subtle);
+}
+.mds-btn.btn.btn-ghost:hover {
+    background-color: var(--mds-bg-interactive-secondary-hover);
+    color: var(--mds-text-subtle);
+}
+.mds-btn.btn.btn-ghost:active {
+    background-color: var(--mds-bg-interactive-secondary-active);
+    color: var(--mds-text-subtle);
+}
+.mds-btn.btn.btn-ghost:disabled {
+    background-color: transparent;
+    color: var(--mds-text-muted);
+}
+
+/**
+  * Outline Primary variants
+  */
+.mds-btn.btn:is(
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-danger) {
+    background-color: transparent;
+    border: var(--mds-stroke-weight-sm) solid transparent;
+}
+
+.mds-btn.btn.btn-outline-primary {
+    border-color: var(--mds-border-interactive-primary-default);
+    color: var(--mds-text-link-primary-default);
+}
+.mds-btn.btn-outline-primary:hover {
+    border-color: var(--mds-bg-interactive-primary-hover);
+    background-color: var(--mds-bg-interactive-primary-hover);
+    color: var(--mds-text-inverse);
+}
+.mds-btn.btn-outline-primary:active {
+    border-color: var(--mds-bg-interactive-primary-active);
+    background-color: var(--mds-bg-interactive-primary-active);
+    color: var(--mds-text-inverse);
+}
+.mds-btn.btn.btn-outline-primary:disabled {
+    border-color: var(--mds-border-interactive-primary-disabled);
+    color: var(--mds-text-link-primary-disabled);
+}
+
+/**
+  * Outline Secondary variants
+  */
+.mds-btn.btn.btn-outline-secondary {
+    border-color: var(--mds-border-interactive-secondary-default);
+    color: var(--mds-text-subtle);
+}
+.mds-btn.btn-outline-secondary:hover {
+    border-color: var(--mds-border-interactive-secondary-hover);
+    background-color: var(--mds-border-interactive-secondary-hover);
+    color: var(--mds-text-inverse);
+}
+.mds-btn.btn-outline-secondary:active {
+    border-color: var(--mds-border-interactive-secondary-active);
+    background-color: var(--mds-border-interactive-secondary-active);
+    color: var(--mds-text-inverse);
+}
+.mds-btn.btn.btn-outline-secondary:disabled {
+    border-color: var(--mds-border-interactive-secondary-disabled);
+    color: var(--mds-text-muted);
+}
+
+/**
+  * Outline Danger variants
+  */
+.mds-btn.btn.btn-outline-danger {
+    border-color: var(--mds-border-interactive-danger-default);
+    color: var(--mds-text-danger);
+}
+.mds-btn.btn-outline-danger:hover {
+    border-color: var(--mds-bg-interactive-danger-hover);
+    background-color: var(--mds-bg-interactive-danger-hover);
+    color: var(--mds-text-inverse);
+}
+.mds-btn.btn-outline-danger:active {
+    border-color: var(--mds-bg-interactive-danger-active);
+    background-color: var(--mds-bg-interactive-danger-active);
+    color: var(--mds-text-inverse);
+}
+.mds-btn.btn.btn-outline-danger:disabled {
+    border-color: var(--mds-border-interactive-danger-disabled);
+    color: var(--mds-text-danger-disabled);
+}
+
+/**
+  * Size variants
+  */
+.mds-btn.mds-btn--size-sm {
+    padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
+    border-radius: var(--mds-border-radius-sm);
+    font-weight: var(--mds-font-weight-medium);
+    font-size: var(--mds-font-size-paragraph-small);
+}
+.mds-btn.mds-btn--size-md {
+    padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+    font-size: var(--mds-font-size-paragraph-default);
+}
+.mds-btn.mds-btn--size-lg {
+    padding: var(--mds-spacing-sm) var(--mds-spacing-md);
+    font-size: var(--mds-font-size-paragraph-default);
+}
+
+/* Keep outer geometry aligned with filled variants when outline border is present. */
+.mds-btn.mds-btn--size-sm:is(
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-danger) {
+    padding:
+        calc(var(--mds-spacing-xxs) - var(--mds-stroke-weight-sm))
+        calc(var(--mds-spacing-xs) - var(--mds-stroke-weight-sm));
+}
+
+.mds-btn.mds-btn--size-md:is(
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-danger) {
+    padding:
+        calc(var(--mds-spacing-xs) - var(--mds-stroke-weight-sm))
+        calc(var(--mds-spacing-sm) - var(--mds-stroke-weight-sm));
+}
+
+.mds-btn.mds-btn--size-lg:is(
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-danger) {
+    padding:
+        calc(var(--mds-spacing-sm) - var(--mds-stroke-weight-sm))
+        calc(var(--mds-spacing-md) - var(--mds-stroke-weight-sm));
+}
+
+.mds-btn.mds-btn--icon-only:is(
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-danger) {
+    padding: calc(var(--mds-spacing-xs) - var(--mds-stroke-weight-sm));
+}
+
+.mds-btn.mds-btn--icon-only.mds-btn--size-sm:is(
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-danger) {
+    padding: calc(var(--mds-spacing-xxs) - var(--mds-stroke-weight-sm));
+}
+
+.mds-btn.mds-btn--icon-only.mds-btn--size-lg:is(
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-danger) {
+    padding: calc(var(--mds-spacing-xs) - var(--mds-stroke-weight-sm));
+}
+
+/* checkbox/index.css */
+/* Use [class] to outrank Bootstrap selectors like .form-check .form-check-input */
+.mds-checkbox[class] {
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-items: start;
+    align-self: start;
+    padding: var(--mds-spacing-none);
+    column-gap: var(--mds-spacing-xs);
+    row-gap: var(--mds-spacing-xxs);
+
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-default);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-default);
+    letter-spacing: var(--mds-letter-spacing-default);
+}
+
+/* Touch-target wrapper: enforces the Figma minimum height and vertically centres the
+   indicator within it so it optically aligns with the first line of a wrapped label. */
+.mds-checkbox[class] .mds-checkbox-input-wrapper {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+.mds-checkbox[class] .mds-checkbox-input {
+    border-radius: var(--mds-border-radius-xs);
+    border:
+        var(--mds-stroke-weight-sm) solid
+        var(--mds-border-interactive-secondary-default);
+    /* Disable Bootstrap's state transitions to avoid a one-frame focus colour flash. */
+    transition: none;
+    /* Bootstrap applies float/offset styles to .form-check-input for indented label layouts.
+     Match selector specificity and reset float/margins for the grid-based sibling layout. */
+    margin: 0;
+    float: none;
+    background-color: var(--mds-bg-surface-default);
+}
+
+.mds-checkbox[class] .mds-checkbox-input:is(:checked, :indeterminate) {
+    background-color: var(--mds-bg-interactive-primary-default);
+    border-color: transparent;
+}
+
+.mds-checkbox[class] .mds-checkbox-input:disabled {
+    border-color: var(--mds-border-interactive-secondary-disabled);
+}
+
+.mds-checkbox[class] .mds-checkbox-input:disabled:is(:checked, :indeterminate) {
+    background-color: var(--mds-bg-interactive-primary-disabled);
+    border-color: transparent;
+}
+
+.mds-checkbox[class] .mds-checkbox-input.is-invalid {
+    border-color: var(--mds-border-interactive-danger-default);
+}
+
+.mds-checkbox[class]
+.mds-checkbox-input.is-invalid:is(:checked, :indeterminate) {
+    background-color: var(--mds-bg-interactive-danger-default);
+    border-color: transparent;
+}
+
+.mds-checkbox[class] .mds-checkbox-input.is-invalid:disabled {
+    background-color: var(--mds-bg-interactive-secondary-disabled);
+    border-color: var(--mds-border-interactive-secondary-disabled);
+}
+
+.mds-checkbox[class]
+.mds-checkbox-input.is-invalid:disabled:is(:checked, :indeterminate) {
+    background-color: var(--mds-bg-interactive-primary-disabled);
+    border-color: transparent;
+}
+
+.mds-checkbox[class] .mds-checkbox-input:focus {
+    /* Reset Bootstrap's :focus box-shadow; our ring is applied on :focus-visible only */
+    box-shadow: none;
+    outline: none;
+}
+
+/* Bootstrap also sets border-color on :focus. Restore the correct border for each state,
+   excluding checked/indeterminate which keep their transparent border. */
+.mds-checkbox[class]
+.mds-checkbox-input:focus:not(:checked):not(:indeterminate) {
+    border-color: var(--mds-border-interactive-secondary-default);
+}
+
+.mds-checkbox[class]
+.mds-checkbox-input.is-invalid:focus:not(:checked):not(:indeterminate) {
+    border-color: var(--mds-border-interactive-danger-default);
+}
+
+.mds-checkbox[class] .mds-checkbox-input:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+.mds-checkbox[class] .mds-checkbox-input.is-invalid:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-border-feedback-danger);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+.mds-checkbox[class] .mds-checkbox-label {
+    /* In the radio-style sibling layout, the checkbox should align to the label text line,
+     not to an expanded label hit area. Keep the label box tight and let htmlFor preserve click behavior. */
+    padding: 0;
+    color: var(--mds-text-default);
+}
+
+.mds-checkbox[class]
+.mds-checkbox-input-wrapper:has(:disabled) ~ .mds-checkbox-label {
+    color: var(--mds-text-muted);
+}
+
+.mds-checkbox[class]
+.mds-checkbox-input-wrapper:has(.is-invalid) ~ .mds-checkbox-label {
+    color: var(--mds-text-danger);
+}
+
+/* Disabled takes precedence over invalid — restore muted colour when both are active. */
+.mds-checkbox[class]
+.mds-checkbox-input-wrapper:has(.is-invalid:disabled) ~ .mds-checkbox-label {
+    color: var(--mds-text-muted);
+}
+
+.mds-checkbox[class] .mds-checkbox-required {
+    color: var(--mds-text-danger);
+    margin-inline-start: var(--mds-spacing-xxs);
+}
+
+.mds-checkbox[class] .mds-checkbox-feedback {
+    /* Bootstrap hides .invalid-feedback via display:none and reveals it with an .is-invalid
+     sibling selector. The input is now inside .mds-checkbox-input-wrapper so that selector
+     no longer reaches the feedback div. Override here — we control rendering in JSX. */
+    display: block;
+    grid-column: 2;
+    margin: 0;
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-small);
+}
+
+/* Invalid feedback is explicitly danger-coloured. */
+.mds-checkbox[class] .mds-checkbox-feedback.invalid-feedback {
+    color: var(--mds-text-danger);
+}
+
+/* Supporting text is subtle by default. */
+.mds-checkbox[class] .mds-checkbox-feedback.mds-checkbox-supporting-text {
+    color: var(--mds-text-subtle);
+}
+
+/* Supporting text is danger-coloured when invalid (not disabled) to match the .mds-checkbox-label */
+.mds-checkbox[class]
+.mds-checkbox-input-wrapper:has(.is-invalid:not(:disabled)) ~ .mds-checkbox-feedback.mds-checkbox-supporting-text {
+    color: var(--mds-text-danger);
+}
+
+.mds-checkbox[class]
+.mds-checkbox-input-wrapper:has(:disabled) ~ .mds-checkbox-feedback {
+    opacity: 0.5;
+}
+
+/* choicebox/index.css */
+/* ==========================================================================
+   Choicebox
+   A full-surface interactive card for single-select option picking.
+   HTML structure:
+     .mds-choicebox-wrapper
+       input.mds-choicebox-input  (visually hidden radio)
+       label.mds-choicebox
+         span.mds-choicebox-icon?   (optional — aria-hidden)
+         span.mds-choicebox-labels
+           span.mds-choicebox-label
+           span.mds-choicebox-supporting-text?
+         span.mds-choicebox-indicator  (decorative — aria-hidden)
+   State is driven entirely by CSS sibling selectors (.mds-choicebox-input
+   precedes .mds-choicebox in the DOM), avoiding any JS state management.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Wrapper
+   -------------------------------------------------------------------------- */
+
+.mds-choicebox-wrapper {
+    display: block;
+    /* Prevent flex containers from stretching this element */
+    align-self: start;
+    min-width: 320px; /* Ensure enough space for the indicator and some label text */
+}
+
+/* --------------------------------------------------------------------------
+   Hidden input
+   Visually hidden but focusable so keyboard and assistive tech can reach it.
+   pointer-events: none prevents it from receiving clicks — the <label for>
+   association handles delegation to the radio input instead.
+   -------------------------------------------------------------------------- */
+
+.mds-choicebox-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Card (label element — full-surface clickable area)
+   -------------------------------------------------------------------------- */
+
+.mds-choicebox {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--mds-spacing-xs);
+
+    padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+    border-radius: var(--mds-border-radius-md);
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
+    background-color: var(--mds-bg-surface-subtle);
+
+    cursor: pointer;
+    /* Ensure the label fills its container when Choicebox is used in a grid or flex layout */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Hover — unselected */
+.mds-choicebox-input:not(:disabled):not(:checked) + .mds-choicebox:hover {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-default);
+}
+
+/* Active/pressed — unselected */
+.mds-choicebox-input:not(:disabled):not(:checked) + .mds-choicebox:active {
+    background-color: var(--mds-bg-surface-strong);
+    border-color: var(--mds-border-default);
+}
+
+/* Selected — default */
+.mds-choicebox-input:checked + .mds-choicebox {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+    border-color: var(--mds-border-feedback-primary);
+}
+
+/* Selected — hover */
+.mds-choicebox-input:not(:disabled):checked + .mds-choicebox:hover {
+    background-color: var(--mds-bg-surface-subtle);
+    border-color: var(--mds-border-feedback-primary);
+}
+
+/* Selected — pressed */
+.mds-choicebox-input:not(:disabled):checked + .mds-choicebox:active {
+    background-color: var(--mds-bg-surface-strong);
+    border-color: var(--mds-border-feedback-primary);
+}
+
+/* Disabled — show 'not-allowed' cursor over the whole card area.
+   cursor: not-allowed cannot be set on the label itself because
+   pointer-events: none (below) removes it from hit-testing, making the cursor
+   rule unreachable. :has() is safe for all Moodle-target browsers. */
+.mds-choicebox-wrapper:has(.mds-choicebox-input:disabled) {
+    cursor: not-allowed;
+}
+
+/* Block clicks on the label so the disabled radio cannot be activated */
+.mds-choicebox-input:disabled + .mds-choicebox {
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Focus — ring appears on the indicator per design spec
+   -------------------------------------------------------------------------- */
+
+.mds-choicebox-input:focus-visible + .mds-choicebox
+.mds-choicebox-indicator::after {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Icon slot
+   -------------------------------------------------------------------------- */
+
+.mds-choicebox-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--mds-spacing-xxs);
+    flex-shrink: 0;
+    /* Icon size matches --mds-icons-sm (16px) */
+    font-size: var(--mds-icons-sm);
+    color: var(--mds-text-default);
+}
+
+/* Selected icon */
+.mds-choicebox-input:checked + .mds-choicebox .mds-choicebox-icon {
+    color: var(--mds-text-feedback-primary);
+}
+
+/* Disabled unselected icon */
+.mds-choicebox-input:disabled:not(:checked) + .mds-choicebox
+.mds-choicebox-icon {
+    color: var(--mds-text-muted);
+}
+
+/* Disabled selected icon */
+.mds-choicebox-input:disabled:checked + .mds-choicebox .mds-choicebox-icon {
+    color: var(--mds-text-link-primary-disabled);
+}
+
+/* --------------------------------------------------------------------------
+   Labels container
+   -------------------------------------------------------------------------- */
+
+.mds-choicebox-labels {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 0;
+    gap: var(--mds-spacing-xxs);
+    padding: var(--mds-spacing-xxs) 0;
+    min-width: 0; /* Allow text to wrap within the flex item */
+}
+
+/* --------------------------------------------------------------------------
+   Label text
+   -------------------------------------------------------------------------- */
+
+.mds-choicebox-label {
+    display: block;
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-headings-6);
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-headings-6);
+    letter-spacing: var(--mds-letter-spacing);
+    color: var(--mds-text-default);
+    word-break: break-word;
+}
+
+/* Selected label */
+.mds-choicebox-input:checked + .mds-choicebox .mds-choicebox-label {
+    color: var(--mds-text-feedback-primary);
+}
+
+/* Disabled unselected label */
+.mds-choicebox-input:disabled:not(:checked) + .mds-choicebox
+.mds-choicebox-label {
+    color: var(--mds-text-muted);
+}
+
+/* Disabled selected label */
+.mds-choicebox-input:disabled:checked + .mds-choicebox .mds-choicebox-label {
+    color: var(--mds-text-link-primary-disabled);
+}
+
+/* --------------------------------------------------------------------------
+   Supporting text
+   -------------------------------------------------------------------------- */
+
+.mds-choicebox-supporting-text {
+    display: block;
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-small);
+    letter-spacing: var(--mds-letter-spacing);
+    color: var(--mds-text-subtle);
+    word-break: break-word;
+}
+
+/* Disabled unselected supporting text */
+.mds-choicebox-input:disabled:not(:checked) + .mds-choicebox
+.mds-choicebox-supporting-text {
+    color: var(--mds-text-subtle);
+}
+
+/* Disabled selected supporting text */
+.mds-choicebox-input:disabled:checked + .mds-choicebox
+.mds-choicebox-supporting-text {
+    color: var(--mds-text-link-primary-disabled);
+}
+
+/* --------------------------------------------------------------------------
+   Choice indicator
+   The visible circle and circle-check are rendered via ::after so no extra
+   DOM nodes are needed. The input's checked/disabled state drives the styling
+   via CSS sibling selectors.
+   -------------------------------------------------------------------------- */
+
+.mds-choicebox-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 16px;
+    height: 16px;
+    /* Vertically centre the indicator against the label line.
+     labels container has padding-block-start: spacing-xxs (0.25rem);
+     the label line-height is 1.2rem; indicator height is 1rem.
+     Offset = labels-padding-top + (label-line-height − indicator-height) / 2 */
+    margin-block-start:
+        calc(
+            var(--mds-spacing-xxs) + (var(--mds-line-height-headings-6) - 1rem) / 2
+        );
+    flex-shrink: 0;
+}
+
+/* Unselected circle */
+.mds-choicebox-indicator::after {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--mds-border-radius-pill);
+    border:
+        var(--mds-stroke-weight-sm) solid
+        var(--mds-border-interactive-secondary-default);
+    background-color: var(--mds-bg-surface-subtle);
+    box-sizing: border-box;
+}
+
+/* Checkmark is a reusable mask so icon colour can follow tokens/system colours. */
+.mds-choicebox-indicator::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+    background-color: var(--mds-text-inverse);
+    mask-image: url([[pix:theme_lmslabs|mds/mds-0708f514ed]]);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: cover;
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-0708f514ed]]);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: cover;
+}
+
+/* Unselected hover indicator background follows card background. */
+.mds-choicebox-input:not(:disabled):not(:checked) + .mds-choicebox:hover
+.mds-choicebox-indicator::after {
+    background-color: var(--mds-bg-surface-default);
+}
+
+.mds-choicebox-input:not(:disabled):not(:checked) + .mds-choicebox:active
+.mds-choicebox-indicator::after {
+    background-color: var(--mds-bg-surface-strong);
+}
+
+/* Checked: filled circle with token-coloured checkmark mask. */
+.mds-choicebox-input:checked + .mds-choicebox .mds-choicebox-indicator::after {
+    border: none;
+    background-color: var(--mds-bg-interactive-primary-default);
+}
+
+.mds-choicebox-input:checked + .mds-choicebox .mds-choicebox-indicator::before {
+    opacity: 1;
+}
+
+/* Disabled unselected indicator — muted border */
+.mds-choicebox-input:disabled:not(:checked) + .mds-choicebox
+.mds-choicebox-indicator::after {
+    border-color: var(--mds-border-interactive-secondary-disabled);
+}
+
+/* Disabled selected indicator — dimmed fill */
+.mds-choicebox-input:disabled:checked + .mds-choicebox
+.mds-choicebox-indicator::after {
+    background-color: var(--mds-bg-interactive-primary-disabled);
+}
+
+/* --------------------------------------------------------------------------
+   Forced colors (Windows High Contrast)
+   Card borders and indicator geometry use system colour keywords so they
+   remain visible when forced-colors is active. Text colours are left to adapt
+   automatically — they reference CSS custom properties that the browser will
+   remap to system colours.
+   Checked icon is rendered as a mask so it can map to system colours.
+   -------------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+    .mds-choicebox {
+        // stylelint-disable-next-line csstree/validator
+        border-color: ButtonText;
+    }
+
+    .mds-choicebox-input:checked + .mds-choicebox {
+        // stylelint-disable-next-line csstree/validator
+        border-color: Highlight;
+    }
+
+    .mds-choicebox-input:disabled + .mds-choicebox {
+        // stylelint-disable-next-line csstree/validator
+        border-color: GrayText;
+    }
+
+    /* Preserve the indicator circle using forced-color-adjust: none so the
+     border/fill remain under author control via system colour keywords. */
+    .mds-choicebox-indicator::after {
+        forced-color-adjust: none;
+        // stylelint-disable-next-line csstree/validator
+        border-color: ButtonText;
+        // stylelint-disable-next-line csstree/validator
+        background-color: Canvas;
+    }
+
+    .mds-choicebox-indicator::before {
+        forced-color-adjust: none;
+        // stylelint-disable-next-line csstree/validator
+        background-color: Canvas;
+    }
+
+    .mds-choicebox-input:checked + .mds-choicebox
+    .mds-choicebox-indicator::after {
+        forced-color-adjust: none;
+        // stylelint-disable-next-line csstree/validator
+        background-color: Highlight;
+    }
+
+    .mds-choicebox-input:checked + .mds-choicebox
+    .mds-choicebox-indicator::before {
+        forced-color-adjust: none;
+        // stylelint-disable-next-line csstree/validator
+        background-color: HighlightText;
+    }
+
+    .mds-choicebox-input:disabled:not(:checked) + .mds-choicebox
+    .mds-choicebox-indicator::after {
+        forced-color-adjust: none;
+        // stylelint-disable-next-line csstree/validator
+        border-color: GrayText;
+        // stylelint-disable-next-line csstree/validator
+        background-color: Canvas;
+    }
+
+    .mds-choicebox-input:disabled:checked + .mds-choicebox
+    .mds-choicebox-indicator::after {
+        forced-color-adjust: none;
+        // stylelint-disable-next-line csstree/validator
+        background-color: GrayText;
+    }
+
+    .mds-choicebox-input:disabled:checked + .mds-choicebox
+    .mds-choicebox-indicator::before {
+        forced-color-adjust: none;
+        // stylelint-disable-next-line csstree/validator
+        background-color: Canvas;
+    }
+
+    /* Keep the focus ring aligned with the system Highlight colour */
+    .mds-choicebox-input:focus-visible + .mds-choicebox
+    .mds-choicebox-indicator::after {
+        // stylelint-disable-next-line csstree/validator
+        outline-color: Highlight;
+    }
+}
+
+/* close-button/index.css */
+.mds-close-button.btn-close {
+    inline-size: var(--mds-icons-md);
+    block-size: var(--mds-icons-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: var(--mds-border-radius-xs);
+    color: var(--mds-text-subtle);
+    background-color: transparent;
+    background-image: none;
+    opacity: 1;
+}
+
+.mds-close-button.btn-close::before {
+    content: '';
+    display: block;
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xs);
+    background-color: currentColor;
+    mask-image: url([[pix:theme_lmslabs|mds/mds-f1f9b56371]]);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 100%;
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-f1f9b56371]]);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: 100%;
+}
+
+.mds-close-button.btn-close:hover {
+    color: var(--mds-text-emphasis);
+}
+
+.mds-close-button.btn-close:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.mds-close-button.btn-close:focus-visible {
+    color: var(--mds-text-emphasis);
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: 0;
+    box-shadow: none;
+}
+
+.mds-close-button.btn-close:disabled,
+.mds-close-button.btn-close.disabled {
+    color: var(--mds-text-muted);
+}
+
+.mds-close-button.btn-close.mds-close-button--sm {
+    inline-size: var(--mds-icons-sm);
+    block-size: var(--mds-icons-sm);
+}
+
+.mds-close-button.btn-close.mds-close-button--sm::before {
+    inline-size: var(--mds-icons-xxs);
+    block-size: var(--mds-icons-xxs);
+}
+
+.mds-close-button.btn-close.mds-close-button--md {
+    inline-size: var(--mds-icons-md);
+    block-size: var(--mds-icons-md);
+}
+
+.mds-close-button.btn-close.mds-close-button--lg {
+    inline-size: var(--mds-icons-lg);
+    block-size: var(--mds-icons-lg);
+}
+
+.mds-close-button.btn-close.mds-close-button--lg::before {
+    inline-size: var(--mds-icons-sm);
+    block-size: var(--mds-icons-sm);
+}
+
+/* combobox/index.css */
+/*
+ * Combobox — field extensions, popup, and option rows.
+ * Figma: "Combobox" component set (file bPRkRtSszcbWw9f9p9rXvA, node 15956:7179).
+ *
+ * The field is a nested SearchInput, so its border, radius,
+ * hover, focus ring and invalid styling all come from input.css — nothing here
+ * restyles them. Rules below only let the field grow to hold wrapped tags and
+ * style the trailing buttons, the listbox, and its rows.
+ * Option content (avatar + name + supporting lines) uses the shared
+ * _internal/tag-content.css hooks. Field overrides use a higher-specificity
+ * selector than input.css, so stylesheet load order doesn't matter.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Field                                                               */
+/* ------------------------------------------------------------------ */
+
+/* Chosen tags wrap onto extra rows, so the field grows instead of holding
+   input.css's fixed 42px height (kept as the minimum). */
+.mds-combobox.mds-input[class] .mds-input-field-wrapper {
+    block-size: auto;
+    min-block-size: 42px; /* Matches the Input field height, fixed in Figma. */
+    padding-block: var(--mds-spacing-xxs);
+}
+
+/* Tags and the native input share one wrapping row; the input takes the
+   remaining space and drops to its own row when it would get too narrow. */
+.mds-combobox__field {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mds-spacing-xs);
+    min-inline-size: 0;
+    cursor: text;
+}
+
+/* Tag sets align-self: flex-start so it keeps its own height beside taller
+   siblings. In this row that pins it to the top while the input (taller, from
+   its own padding) is centred, so tag and placeholder misalign. */
+.mds-combobox__field .mds-tag[class] {
+    align-self: center;
+}
+
+.mds-combobox.mds-input[class] .mds-combobox__field .mds-input-field[class] {
+    flex: 1 1 25%;
+    inline-size: auto;
+    min-inline-size: 0;
+}
+
+/* Announcement text for assistive tech only. Pixel size and clip are the
+   standard visually-hidden recipe, not a design value. */
+.mds-combobox__live {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Chevron button. The clear button is SearchInput's own. */
+.mds-combobox__action {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    inline-size: 24px; /* Figma defines the chevron frame as fixed 24x24. */
+    block-size: 24px; /* Figma defines the chevron frame as fixed 24x24. */
+    padding: 0;
+    border: none;
+    border-radius: var(--mds-border-radius-xs);
+    background: none;
+    color: var(--mds-text-default);
+    font-size: var(--mds-icons-xxs);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mds-combobox__action:disabled {
+    color: var(--mds-text-muted);
+    cursor: not-allowed;
+}
+
+.mds-combobox__action:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.mds-combobox__action:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Popup and listbox                                                   */
+/* ------------------------------------------------------------------ */
+
+/* Same surface as the Dropdown menu. Width and max height are applied inline by
+   Floating UI's size() middleware (field width, available viewport height). */
+.mds-combobox__popup {
+    z-index: 1000; /* Above page content, in step with Bootstrap's dropdown layer. */
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: var(--mds-spacing-xxs);
+    background-color: var(--mds-bg-surface-default);
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
+    border-radius: var(--mds-border-radius-md);
+    overflow: hidden;
+}
+
+/* Shows up to 10 single-line rows before the list scrolls — the listbox scrolls,
+   not the page. Rows with supporting lines are taller, so fewer fit. */
+.mds-combobox__listbox {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mds-spacing-xxs);
+    min-block-size: 0;
+    max-block-size:
+        calc(
+            10 * (2 * var(--mds-spacing-xs) + var(--mds-line-height-paragraph-small)) +
+            9 * var(--mds-spacing-xxs)
+        );
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.mds-combobox__option,
+.mds-combobox__status {
+    box-sizing: border-box;
+    padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-small);
+    line-height: var(--mds-line-height-paragraph-small);
+    letter-spacing: var(--mds-letter-spacing-default);
+}
+
+.mds-combobox__option {
+    display: flex;
+    flex: 0 0 auto;
+    border-radius: var(--mds-border-radius-xs);
+    color: var(--mds-text-emphasis);
+    font-weight: var(--mds-font-weight-medium);
+    cursor: pointer;
+}
+
+/* Moodle core styles `[role="listbox"] [role="option"][aria-selected="true"]`
+   in bold (specificity 0,3,0). `aria-selected` follows the highlight here, so
+   without this the hovered or arrowed row turns bold. The extra class lifts
+   this rule above core's so Figma's medium weight holds in every state. */
+.mds-combobox__popup
+.mds-combobox__listbox
+.mds-combobox__option[aria-selected='true'] {
+    font-weight: var(--mds-font-weight-medium);
+}
+
+/* Mouse hover and the arrow-key highlight share one treatment. */
+.mds-combobox__option:hover:not(.mds-combobox__option--disabled),
+.mds-combobox__option--active:not(.mds-combobox__option--disabled) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+/* Keyboard focus ring on the highlighted row (DOM focus stays on the input,
+   so this is drawn from the active class rather than :focus-visible). */
+.mds-combobox__listbox--keyboard
+.mds-combobox__option--active:not(.mds-combobox__option--disabled) {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    /* Drawn inside the row: the listbox scrolls (overflow clips) and a ring
+     outside the row was cut off at the list edge. */
+    outline-offset: calc(-1 * var(--mds-stroke-weight-md));
+}
+
+.mds-combobox__option:active:not(.mds-combobox__option--disabled) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+/* Same disabled treatment as Dropdown items. */
+.mds-combobox__option--disabled {
+    color: var(--mds-text-muted);
+    cursor: default;
+    pointer-events: none;
+}
+
+/* Disabled mutes every line of the row, not just the name. */
+.mds-combobox__option--disabled .mds-tag__supporting-text,
+.mds-combobox__option--disabled .mds-tag__institution {
+    color: inherit;
+}
+
+/* Loading and no-results messages. */
+.mds-combobox__status {
+    color: var(--mds-text-subtle);
+    font-weight: var(--mds-font-weight-regular);
+}
+
+/* dropdown/index.css */
+/*
+ * Dropdown — trigger, menu panel, and item rows.
+ * Figma: "Dropdown" component set (file MvAObVzHaB9QZ5JGaP8sO2).
+ *
+ * The trigger reuses button.css / nav-pill.css via shared classes; rules here
+ * only add what the Dropdown needs on top (chevron, open state, menu, items).
+ * Depends on button.css and nav-pill.css being loaded (both are part of
+ * components/index.css, which precedes this file).
+ */
+
+/* ------------------------------------------------------------------ */
+/* Trigger                                                             */
+/* ------------------------------------------------------------------ */
+
+/* Chevron — masked so the glyph follows the trigger's text color across
+   hover/active/disabled states. md and lg triggers use the 12×8 glyph.
+   Always points downward (no rotation). */
+.mds-dropdown-trigger__chevron {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xxs);
+    background-color: currentColor;
+    mask-image: url([[pix:theme_lmslabs|mds/mds-ae4b6f7011]]);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-ae4b6f7011]]);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+/* sm and nav-pill triggers use the 8×8 glyph. */
+.mds-dropdown-trigger__chevron--sm {
+    inline-size: var(--mds-icons-xxs);
+    mask-image: url([[pix:theme_lmslabs|mds/mds-69671dbf9f]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-69671dbf9f]]);
+}
+
+/* Open (Figma State=active): filled appearances keep the active fill and gain
+   a 1px inside ring. The inset box-shadow is a pressed-state ring, not a
+   focus ring — focus rings remain outline-based per the focus ring pattern. */
+.mds-dropdown-trigger--open.mds-btn.btn.btn-secondary,
+.mds-dropdown-trigger--open.mds-btn.btn.btn-ghost {
+    background-color: var(--mds-bg-interactive-secondary-active);
+    color: var(--mds-text-subtle);
+    box-shadow:
+        inset 0 0 0 var(--mds-stroke-weight-sm)
+        var(--mds-border-interactive-secondary-active);
+}
+
+/* Open outlined appearance: solid dark fill with inverse text. */
+.mds-dropdown-trigger--open.mds-btn.btn.btn-outline-secondary {
+    border-color: var(--mds-border-interactive-secondary-active);
+    background-color: var(--mds-border-interactive-secondary-active);
+    color: var(--mds-text-inverse);
+}
+
+/* nav-pill trigger renders a <button>; nav-pill.css already resets border and
+   background for the class, so only layout inherited from Bootstrap's button
+   normalisation needs neutralising. */
+.mds-dropdown-trigger--nav-pill {
+    font-family: var(--mds-font-family-base);
+}
+
+.mds-dropdown-trigger--open.mds-nav-pill {
+    background-color: var(--mds-bg-nav-pill-pressed);
+}
+
+/* ------------------------------------------------------------------ */
+/* Menu panel                                                          */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mds-spacing-xxs);
+    align-items: stretch;
+    min-inline-size: 13.5625rem; /* 217px per Figma; grows with content */
+    padding: var(--mds-spacing-xxs);
+    background-color: var(--mds-bg-surface-default);
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
+    border-radius: var(--mds-border-radius-md);
+    overflow: clip;
+}
+
+/* ------------------------------------------------------------------ */
+/* Item rows — shared chrome                                           */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown-item {
+    display: flex;
+    gap: var(--mds-spacing-xs);
+    align-items: center;
+    inline-size: 100%;
+    padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+    border: none;
+    border-radius: var(--mds-border-radius-xs);
+    background: none;
+    margin: 0;
+    text-align: start;
+    cursor: pointer;
+    font-family: var(--mds-font-family-base);
+    color: var(--mds-text-subtle);
+    position: relative;
+    box-sizing: border-box;
+}
+
+.mds-dropdown-item:disabled,
+.mds-dropdown-item[aria-disabled='true'] {
+    cursor: default;
+    pointer-events: none;
+    color: var(--mds-text-muted);
+}
+
+/* Rows with a description top-align their content. */
+.mds-dropdown-item--with-description {
+    align-items: flex-start;
+}
+
+.mds-dropdown-item:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.mds-dropdown-item:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+.mds-dropdown-item__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 24px; /* 24px per Figma. */
+    flex-shrink: 0;
+}
+
+.mds-dropdown-item__icon i,
+.mds-dropdown-item__icon svg {
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xs);
+    font-size: var(--mds-icons-xs);
+    line-height: 1;
+}
+
+.mds-dropdown-item__label-wrap {
+    display: flex;
+    flex: 1 0 0;
+    min-inline-size: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.mds-dropdown-item--with-description .mds-dropdown-item__label-wrap {
+    gap: var(--mds-spacing-xxs);
+}
+
+.mds-dropdown-item__label {
+    font-size: var(--mds-font-size-paragraph-default);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-default);
+    white-space: nowrap;
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mds-dropdown-item__description {
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-small);
+    color: var(--mds-text-muted);
+    white-space: normal;
+}
+
+/* Figma: on hover (and disabled) the description matches the row color. */
+.mds-dropdown-item:hover .mds-dropdown-item__description,
+.mds-dropdown-item:disabled .mds-dropdown-item__description,
+.mds-dropdown-item[aria-disabled='true'] .mds-dropdown-item__description {
+    color: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* Action item                                                         */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown-item--action:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+.mds-dropdown-item--action:active:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+.mds-dropdown-item--action[role='menuitem'].mds-dropdown-item--danger {
+    color: var(--mds-text-danger);
+}
+
+.mds-dropdown-item--action.mds-dropdown-item--danger:hover:not(:disabled):not(
+[aria-disabled='true']) {
+    color: var(--mds-text-danger);
+    background-color: var(--mds-bg-interactive-danger-default-light);
+}
+
+.mds-dropdown-item--action.mds-dropdown-item--danger:active:not(:disabled):not(
+[aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-danger-default-light);
+}
+
+.mds-dropdown-item--action[role='menuitem'].mds-dropdown-item--danger:disabled,
+.mds-dropdown-item--action[role='menuitem'].mds-dropdown-item--danger[aria-disabled='true'] {
+    color: var(--mds-text-danger-disabled);
+}
+
+.mds-dropdown-item--action[role='menuitem'].mds-dropdown-item--danger:focus-visible {
+    outline-color: var(--mds-focus-danger);
+}
+
+/* Link variant: reset default anchor styling to match button appearance */
+.mds-dropdown-item--action[role='menuitem'] {
+    text-decoration: none;
+    color: var(--mds-text-subtle);
+}
+
+.mds-dropdown-item--action[role='menuitem'][aria-disabled='true'] {
+    color: var(--mds-text-muted);
+}
+
+.mds-dropdown-item--action[role='menuitem']:not(
+.mds-dropdown-item--danger):hover,
+.mds-dropdown-item--action[role='menuitem']:not(
+    .mds-dropdown-item--danger):active,
+.mds-dropdown-item--action[role='menuitem']:not(
+        .mds-dropdown-item--danger):focus,
+.mds-dropdown-item--action[role='menuitem']:not(
+            .mds-dropdown-item--danger):visited {
+    text-decoration: none;
+    color: var(--mds-text-subtle);
+}
+
+/* ------------------------------------------------------------------ */
+/* Select item                                                         */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown-item--select:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+.mds-dropdown-item--select:active:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+.mds-dropdown-item--select.mds-dropdown-item--selected {
+    background-color: var(--mds-bg-surface-subtle);
+}
+
+/* Hover wins over the selected fill, matching the Figma state matrix. */
+.mds-dropdown-item--select.mds-dropdown-item--selected:hover:not(:disabled):not(
+[aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+/* Check mark — Figma color/theme/primary; text-link token carries the same
+  semantic primary color for glyph-on-surface use. */
+.mds-dropdown-item__check-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: var(--mds-icons-md);
+    flex-shrink: 0;
+}
+
+.mds-dropdown-item__check {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xxs);
+    background-color: var(--mds-text-link-primary-default);
+    margin: auto 0;
+    mask-image: url([[pix:theme_lmslabs|mds/mds-b1f549b3e7]]);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-b1f549b3e7]]);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+/* Check is always in the DOM to preserve trailing-column width across
+   selection state changes. Hide it visually when the row is unselected. */
+.mds-dropdown-item--select:not(.mds-dropdown-item--selected)
+.mds-dropdown-item__check {
+    visibility: hidden;
+}
+
+.mds-dropdown-item:disabled .mds-dropdown-item__check,
+.mds-dropdown-item[aria-disabled='true'] .mds-dropdown-item__check {
+    background-color: var(--mds-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Expandable item                                                     */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown-item--expandable:hover:not(:disabled):not(
+[aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+.mds-dropdown-item--expandable:active:not(:disabled):not(
+[aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+.mds-dropdown-item__chevron-right {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: var(--mds-icons-xxs);
+    block-size: var(--mds-icons-xs);
+    background-color: var(--mds-text-subtle);
+    mask-image: url([[pix:theme_lmslabs|mds/mds-fda5173ce5]]);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-fda5173ce5]]);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+/* Mirror the submenu chevron under RTL so it keeps pointing towards the
+   inline-end where the submenu opens. */
+[dir='rtl'] .mds-dropdown-item__chevron-right {
+    transform: scaleX(-1);
+}
+
+/* Disabled expandable row: mute the chevron to match the label color. */
+.mds-dropdown-item[aria-disabled='true'] .mds-dropdown-item__chevron-right {
+    background-color: var(--mds-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Header item                                                         */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown-item--header {
+    cursor: default;
+    gap: var(--mds-spacing-xxs);
+}
+
+.mds-dropdown-item--header .mds-dropdown-item__label {
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-paragraph-xs);
+    color: var(--mds-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Divider                                                             */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown-divider {
+    inline-size: 100%;
+    block-size: var(--mds-stroke-weight-sm);
+    background-color: var(--mds-border-default);
+    border-radius: var(--mds-border-radius-pill);
+    flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* List item                                                         */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown-item--list {
+    pointer-events: none;
+    align-items: flex-start;
+}
+
+/* List rows can contain longer status text; allow wrapping on narrow menus
+   instead of inheriting the default single-line ellipsis behavior. */
+.mds-dropdown-item--list .mds-dropdown-item__label {
+    color: var(--mds-text-subtle);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+}
+
+/* Keep the list indicator aligned with the first text line when labels wrap. */
+.mds-dropdown-item--list .mds-dropdown-item__check {
+    /* margin-block-start: var(--mds-spacing-xxs); */
+}
+
+/* Unselected (todo) list items show an empty circle instead of the filled check. */
+.mds-dropdown-item--list:not(.mds-dropdown-item--selected)
+.mds-dropdown-item__check {
+    background-color: var(--mds-text-subtle);
+    mask-image: url([[pix:theme_lmslabs|mds/mds-584798aff5]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-584798aff5]]);
+}
+
+/* List items are aria-disabled for read-only semantics; keep done state check
+   on the primary token instead of inheriting the generic disabled mute color. */
+.mds-dropdown-item--list.mds-dropdown-item--selected .mds-dropdown-item__check {
+    background-color: var(--mds-text-link-primary-default);
+}
+
+/* ------------------------------------------------------------------ */
+/* Multiselect item                                                    */
+/* ------------------------------------------------------------------ */
+
+/* Keep top/bottom spacing on the XS token while preserving the default
+   horizontal spacing used by other dropdown rows. */
+.mds-dropdown-item.mds-dropdown-item--multiselect {
+    padding-block: var(--mds-spacing-xs);
+    gap: 0; /* Checkbox has its own internal gap. */
+}
+
+.mds-dropdown-item--multiselect:hover:not([aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+.mds-dropdown-item--multiselect:active:not([aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+/* Multiselect rows can include longer option labels; wrap rather than
+   truncating so text does not collide with the trailing indicator area. */
+.mds-dropdown-item--multiselect .mds-dropdown-item__label {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+}
+
+/* The inert wrapper span for the Checkbox visual indicator — remove from
+   layout flow so the Checkbox's own form-check structure sits inline. */
+.mds-dropdown-item__checkbox {
+    display: contents;
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom item (slot)                                                  */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown-item--custom {
+    cursor: default;
+}
+
+.mds-dropdown-item__slot {
+    flex: 1 0 0;
+    min-inline-size: 0;
+}
+
+/* ------------------------------------------------------------------ */
+
+/* Group wrapper                                                       */
+/* ------------------------------------------------------------------ */
+
+/* display:contents removes the wrapper from layout flow so the menu
+   panel's gap applies uniformly across group labels and items. */
+.mds-dropdown-item-group {
+    display: contents;
+}
+
+/* Styled to match DropdownItemHeader visually. */
+.mds-dropdown-item-group__label {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    color: var(--mds-text-muted);
+    line-height: var(--mds-line-height-paragraph-xs);
+    box-sizing: border-box;
+    cursor: default;
+}
+
+/* ------------------------------------------------------------------ */
+/* Composed Dropdown                                                   */
+/* ------------------------------------------------------------------ */
+
+.mds-dropdown {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* No position:relative needed — the menu is portaled via FloatingPortal */
+}
+
+/* favourite-button/index.css */
+/* Favourite button (icon-only toggle) */
+
+.mds-favourite-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--mds-spacing-xs);
+    border: none;
+    border-radius: var(--mds-border-radius-pill);
+    background-color: var(--mds-bg-surface-default);
+    color: var(--mds-text-subtle);
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease-in-out,
+        color 0.15s ease-in-out;
+}
+
+.mds-favourite-button__icon {
+    display: block;
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xs);
+    background-color: currentColor;
+    mask-image: url([[pix:theme_lmslabs|mds/mds-1d77903c09]]);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-1d77903c09]]);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+.mds-favourite-button--selected .mds-favourite-button__icon {
+    mask-image: url([[pix:theme_lmslabs|mds/mds-f9863a3082]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-f9863a3082]]);
+}
+
+/* Unselected states */
+.mds-favourite-button:hover:not(:disabled) {
+    background-color: var(--mds-bg-surface-subtle);
+    color: var(--mds-text-subtle);
+}
+
+.mds-favourite-button:active:not(:disabled) {
+    background-color: var(--mds-bg-surface-strong);
+    color: var(--mds-text-subtle);
+}
+
+/* Selected states */
+.mds-favourite-button--selected {
+    background-color: var(--mds-bg-surface-default);
+    color: var(--mds-text-link-primary-default);
+}
+
+.mds-favourite-button--selected:hover:not(:disabled) {
+    background-color: var(--mds-bg-surface-subtle);
+    color: var(--mds-text-link-primary-hover);
+}
+
+.mds-favourite-button--selected:active:not(:disabled) {
+    background-color: var(--mds-bg-surface-strong);
+    color: var(--mds-text-link-primary-default);
+}
+
+/* Disabled states */
+.mds-favourite-button:disabled {
+    background-color: var(--mds-bg-surface-default);
+    color: var(--mds-text-muted);
+    cursor: not-allowed;
+}
+
+.mds-favourite-button--selected:disabled {
+    color: var(--mds-text-link-primary-disabled);
+}
+
+/* Focus ring */
+.mds-favourite-button:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.mds-favourite-button:focus-visible {
+    box-shadow: none;
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: 0;
+}
+
+/* input/index.css */
+/* Input component
+  Single-line text-like field with label and feedback/support text.
+  Shared field layout classes are also reused by PasswordInput. */
+
+.mds-input[class] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mds-spacing-xxs);
+
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+}
+
+.mds-input[class] .mds-input-label-row {
+    display: flex;
+    align-items: center;
+    min-height: 16px;
+    gap: var(--mds-spacing-xxs);
+}
+
+.mds-input[class] .mds-input-label {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--mds-spacing-xxs);
+
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-paragraph-xs);
+    color: var(--mds-text-subtle);
+}
+
+.mds-input[class] .mds-input-required {
+    color: var(--mds-text-danger);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+}
+
+/* This wrapper (not the <input>) carries the field's visual chrome —
+   border, radius, background — because the start icon, input, and trailing
+   action are laid out as real flex siblings inside it. That keeps each
+   element's hit box matching what it looks like, rather than the previous
+   approach of absolutely-positioning icons on top of the input's full-width
+   box, which let clicks/hover meant for the input land "through" the
+   overlaid trailing action and vice versa. Interactive state (hover, focus,
+   invalid, disabled, ...) is still driven by the <input>'s own
+   pseudo-classes, projected onto the wrapper via :has(). */
+.mds-input[class] .mds-input-field-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--mds-spacing-xs);
+    width: 100%;
+    height: 42px;
+    padding-inline: var(--mds-spacing-sm);
+
+    background-color: transparent;
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
+    border-radius: var(--mds-border-radius-sm);
+    transition: background-color 150ms ease;
+}
+
+.mds-input[class] .mds-input-field[class] {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    width: 100%;
+    /* Resets Bootstrap's .form-control padding-inline (0.75rem) — horizontal
+     spacing is now owned entirely by the wrapper's padding-inline + gap. */
+    padding: var(--mds-spacing-xs) 0;
+
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-default);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-default);
+    letter-spacing: var(--mds-letter-spacing-default);
+    color: var(--mds-text-default);
+
+    background-color: transparent;
+    border: none;
+}
+
+/* Reset Bootstrap's .form-control:focus box-shadow (border-color is moot
+   since the field's own border is always none) — focus visuals now live on
+   the wrapper via :has(), not on the field itself. */
+.mds-input[class] .mds-input-field[class]:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.mds-input[class] .mds-input-field[class]::placeholder {
+    color: var(--mds-text-muted);
+    opacity: 1;
+}
+
+/* Hide the native number spin buttons; consumers add their own stepper
+   actions via mds-input-actions when needed. */
+.mds-input[class] .mds-input-field[class]::-webkit-outer-spin-button,
+.mds-input[class] .mds-input-field[class]::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.mds-input[class] .mds-input-field[type='number'][class] {
+    -moz-appearance: textfield;
+}
+
+/* No [class] bump inside :has(): these rules style our own wrapper, which
+   Bootstrap never targets, and they still outrank the 0,3,0 base wrapper rule.
+   Moodle compiles this CSS through its vendored scssphp 1.x, whose
+   matchExtends() raises "Array to string conversion" on [class] nested in
+   :has(), which fails Moodle's PHPUnit runs (failOnWarning). Don't add it back. */
+.mds-input[class]
+.mds-input-field-wrapper:has(
+    .mds-input-field:hover:not(:disabled):not(:focus)) {
+    background-color: var(--mds-bg-surface-default);
+}
+
+.mds-input[class]
+.mds-input-field-wrapper:has(
+    .mds-input-field:active:not(
+        :disabled,
+        .mds-input-field--readonly,
+        .is-invalid)) {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-interactive-primary-default);
+}
+
+.mds-input[class]
+.mds-input-field-wrapper:has(
+    .mds-input-field.is-invalid:active:not(
+        :disabled,
+        .mds-input-field--readonly)) {
+    background-color: var(--mds-bg-surface-default);
+}
+
+.mds-input[class] .mds-input-field-wrapper:has(.mds-input-field:focus) {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-default);
+}
+
+.mds-input[class] .mds-input-field-wrapper:has(.mds-input-field:focus-visible) {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: 0;
+    border-color: var(--mds-focus-default);
+}
+
+.mds-input[class]
+.mds-input-field-wrapper:has(.mds-input-field--pointer-focus:focus-visible) {
+    outline: none;
+    border-color: var(--mds-border-interactive-primary-default);
+}
+
+/* Overrides Bootstrap's own .form-control.is-invalid validation icon —
+   this component renders its own invalid icon as a flex sibling instead,
+   spaced by the wrapper's gap. */
+.mds-input[class] .mds-input-field.is-invalid[class] {
+    background-image: none;
+}
+
+.mds-input[class] .mds-input-field-wrapper:has(.mds-input-field.is-invalid) {
+    border-color: var(--mds-border-interactive-danger-default);
+}
+
+.mds-input[class]
+.mds-input-field-wrapper:has(.mds-input-field.is-invalid:focus-visible) {
+    outline-color: var(--mds-focus-danger);
+    border-color: var(--mds-focus-danger);
+}
+
+.mds-input[class]
+.mds-input-field-wrapper:has(
+    .mds-input-field--pointer-focus.is-invalid:focus-visible) {
+    outline: none;
+    border-color: var(--mds-border-interactive-danger-default);
+}
+
+.mds-input[class] .mds-input-field--readonly[class] {
+    color: var(--mds-text-muted);
+}
+
+.mds-input[class] .mds-input-field-wrapper:has(.mds-input-field--readonly) {
+    border-color: var(--mds-border-default);
+}
+
+.mds-input[class] .mds-input-field[class]:disabled {
+    color: var(--mds-text-muted);
+    cursor: not-allowed;
+}
+
+.mds-input[class] .mds-input-field-wrapper:has(.mds-input-field:disabled) {
+    background-color: var(--mds-bg-surface-strong);
+    border-color: var(--mds-border-interactive-secondary-default);
+}
+
+.mds-input[class] .mds-input-start-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    color: var(--mds-text-default);
+    font-size: var(--mds-icons-xs);
+    line-height: 1;
+}
+
+.mds-input[class] .mds-input-actions {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--mds-spacing-xxs);
+}
+
+.mds-input[class] .mds-input-invalid-icon {
+    color: var(--mds-text-danger);
+    font-size: var(--mds-icons-xs);
+    line-height: 1;
+}
+
+.mds-input[class] .mds-input-supporting-text,
+.mds-input[class] .mds-input-invalid-feedback {
+    margin: 0;
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-small);
+    letter-spacing: var(--mds-letter-spacing-default);
+}
+
+.mds-input[class] .mds-input-supporting-text {
+    color: var(--mds-text-muted);
+}
+
+/* Supporting text remains visible without invalid feedback, so it adopts the
+   invalid field colour to clearly communicate the validation state. */
+.mds-input[class]:has(.mds-input-field.is-invalid:not(:disabled))
+.mds-input-supporting-text {
+    color: var(--mds-text-danger);
+}
+
+.mds-input[class] .mds-input-invalid-feedback {
+    color: var(--mds-text-danger);
+}
+
+/* input/index.css */
+/* PasswordInput component
+   Wrapper hook class for password-specific composition over Input. */
+
+/* Disabled buttons don't receive pointer events, so cursor must be set on
+   the (non-disabled) actions wrapper instead of the toggle itself. */
+.mds-password-input[class]
+.mds-input-actions:has(.mds-input-password-toggle:disabled) {
+    cursor: not-allowed;
+}
+
+/* Suppresses Edge/IE's built-in password-reveal and clear icons so they don't
+   render alongside the custom visibility toggle button. */
+.mds-password-input[class] .mds-input-field[class]::-ms-reveal,
+.mds-password-input[class] .mds-input-field[class]::-ms-clear {
+    display: none;
+}
+
+/* Masked dots read as too light at regular weight, so the field is bolded
+   only once it holds a masked value; the empty/placeholder state and
+   revealed (type="text") text stay at the shared Input weight. */
+.mds-password-input[class]
+.mds-input-field[type='password']:not(:placeholder-shown) {
+    font-weight: var(--mds-font-weight-bold);
+}
+
+/* Button's own icon rules (.mds-btn.btn.mds-btn--icon-only i, etc.) size this
+   <i> to its standard icon-slot box, which keeps the toggle button's overall
+   size exactly as button.css defines it (28px, per Figma). The artwork
+   itself is Figma-accurate and slightly larger than that slot, so it is
+   centered with flexbox (same technique Figma's own layout uses) rather
+   than inset+margin, which centers unevenly once the content overflows
+   its box. */
+.mds-input-password-toggle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mds-input-password-toggle-icon::before {
+    content: '';
+    display: block;
+    /* Prevents the flex container from shrinking this pseudo-element down to
+     its 12x12 box; the Figma artwork is intentionally larger and must
+     overflow the icon slot rather than being scaled to fit it. */
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+/* input-eye.svg's viewBox is padded (matted, not scaled) to match
+   input-eye-slash.svg's 15x12 canvas - the slash needs the extra room for
+   its diagonal line, and the open eye has no equivalent use for it. Giving
+   both icons the same canvas size, with the eye shape centered the same way
+   in each, means centering this box also keeps the eyelid glyph itself
+   visually anchored (and the same overall size) across the toggle, without
+   touching either path's geometry. */
+.mds-input-password-toggle-icon--hidden::before,
+.mds-input-password-toggle-icon--visible::before {
+    inline-size: 15px; /* Figma fixed SVG bounds; input-eye.svg is 13.5x10.5, matted to 15x12. */
+    block-size: 12px; /* Figma fixed SVG bounds; input-eye.svg is 13.5x10.5, matted to 15x12. */
+}
+
+.mds-input-password-toggle-icon--hidden::before {
+    mask-image: url([[pix:theme_lmslabs|mds/mds-a52889302d]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-a52889302d]]);
+}
+
+.mds-input-password-toggle-icon--visible::before {
+    mask-image: url([[pix:theme_lmslabs|mds/mds-3bbaaf1a76]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-3bbaaf1a76]]);
+}
+
+/* input/index.css */
+/* SearchInput component
+   Wrapper hook class for search-specific composition over Input. */
+
+/* Suppresses the native browser affordances for type="search" (Chrome/Safari's
+   built-in clear "x" and any decorative padding) so only the custom clear
+   button renders. */
+.mds-search-input[class] .mds-input-field[class]::-webkit-search-cancel-button,
+.mds-search-input[class] .mds-input-field[class]::-webkit-search-decoration {
+    display: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* link/index.css */
+.mds-link[class] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mds-spacing-xs);
+
+    color: var(--mds-text-link-primary-default);
+    font-family: var(--mds-font-family-base);
+    font-weight: var(--mds-font-weight-regular);
+    font-size: var(--mds-font-size-paragraph-default);
+    line-height: var(--mds-line-height-paragraph-xs);
+    letter-spacing: var(--mds-letter-spacing-default);
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.mds-link[class]:hover:not(:focus-visible) {
+    color: var(--mds-text-link-primary-hover);
+}
+
+.mds-link[class]:active {
+    color: var(--mds-text-link-primary-hover);
+}
+
+/* Underline on hover applies only to the label text, not the icon.
+   Pressed state has no underline (Figma). Thickness and position use
+   from-font so the underline follows the font's own metrics. */
+.mds-link[class]:hover:not(:focus-visible) .mds-link__label {
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+}
+
+/* Slide icon toward the label on hover using transform so the link node width
+   stays constant (gap remains --mds-spacing-xs; only the icon moves visually). */
+.mds-link[class]:hover:not(:focus-visible) .mds-link__icon:first-child {
+    transform: translateX(var(--mds-spacing-xxs));
+}
+
+.mds-link[class]:hover:not(:focus-visible) .mds-link__icon:last-child {
+    transform: translateX(calc(-1 * var(--mds-spacing-xxs)));
+}
+
+[dir='rtl']
+.mds-link[class]:hover:not(:focus-visible)
+.mds-link__icon:first-child {
+    transform: translateX(calc(-1 * var(--mds-spacing-xxs)));
+}
+
+[dir='rtl']
+.mds-link[class]:hover:not(:focus-visible)
+.mds-link__icon:last-child {
+    transform: translateX(var(--mds-spacing-xxs));
+}
+
+/* Reset icon position on press */
+.mds-link[class]:active .mds-link__icon {
+    transform: none;
+}
+
+.mds-link[class]:focus {
+    outline: none;
+}
+
+.mds-link[class]:focus-visible {
+    /* Bottom-only focus underline matching Figma: 2px border-bottom, 1px gap below content */
+    outline: none;
+    border-radius: 0;
+    padding-bottom: var(--mds-spacing-offset);
+    border-bottom: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+}
+
+.mds-link[class].mds-link--secondary {
+    color: var(--mds-text-subtle);
+}
+
+.mds-link[class].mds-link--secondary:hover:not(:focus-visible),
+.mds-link[class].mds-link--secondary:active {
+    color: var(--mds-text-default);
+}
+
+/* Inline links stay underlined at rest and inherit surrounding paragraph type. */
+.mds-link[class].mds-link--inline {
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+}
+
+.mds-link[class].mds-link--inline .mds-link__label {
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+}
+
+/* Inline focus uses only the focus stroke (no stacked underline). */
+.mds-link[class].mds-link--inline:focus-visible .mds-link__label {
+    text-decoration: none;
+}
+
+.mds-link[class].mds-link--disabled,
+.mds-link[class].mds-link--disabled:hover,
+.mds-link[class].mds-link--disabled:active {
+    color: var(--mds-text-link-primary-disabled);
+    pointer-events: none;
+}
+
+.mds-link[class].mds-link--disabled .mds-link__icon,
+.mds-link[class].mds-link--disabled:hover .mds-link__icon,
+.mds-link[class].mds-link--disabled:active .mds-link__icon {
+    transform: none;
+}
+
+.mds-link[class].mds-link--disabled .mds-link__label,
+.mds-link[class].mds-link--disabled:hover .mds-link__label,
+.mds-link[class].mds-link--disabled:active .mds-link__label {
+    text-decoration: none;
+}
+
+.mds-link[class].mds-link--secondary.mds-link--disabled,
+.mds-link[class].mds-link--secondary.mds-link--disabled:hover,
+.mds-link[class].mds-link--secondary.mds-link--disabled:active {
+    color: var(--mds-text-muted);
+}
+
+.mds-link[class] .mds-link__icon,
+.mds-link[class] .mds-link__icon i,
+.mds-link[class] .mds-link__icon svg {
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xs);
+    font-size: var(--mds-icons-xs);
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.mds-link[class] .mds-link__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 150ms ease;
+}
+
+.mds-link[class] .mds-link__label {
+    text-align: start;
+}
+
+/* nav-pill/index.css */
+/* Nav pill — compact navigation destination indicator */
+
+.mds-nav-pill,
+.mds-nav-pill:visited {
+    /* Reset anchor/link defaults */
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mds-spacing-xxs);
+    padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+
+    border-radius: var(--mds-border-radius-md);
+
+    /* Label colour: unselected default */
+    color: var(--mds-text-subtle);
+    text-decoration: none;
+}
+
+.mds-nav-pill:hover,
+.mds-nav-pill:focus,
+.mds-nav-pill:active,
+.mds-nav-pill:visited {
+    text-decoration: none;
+}
+
+/* ---- Label ---- */
+
+.mds-nav-pill__label {
+    /* UI small — matches Figma: $font-size-sm / font-weight/medium / line-height/paragraph/xs */
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-paragraph-xs);
+    white-space: nowrap;
+}
+
+/* ---- Active-indicator dot (selected state only) ---- */
+
+.mds-nav-pill__indicator {
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: var(--mds-border-radius-pill);
+    background-color: var(--mds-bg-interactive-primary-default);
+    flex-shrink: 0;
+}
+
+/* ---- Hover (unselected) ---- */
+
+.mds-nav-pill:hover:not([aria-disabled='true']):not(.mds-nav-pill--selected) {
+    background-color: var(--mds-bg-nav-pill-hover);
+}
+
+/* ---- Pressed / active (unselected) ---- */
+
+.mds-nav-pill:active:not([aria-disabled='true']):not(.mds-nav-pill--selected) {
+    background-color: var(--mds-bg-nav-pill-pressed);
+}
+
+/* ---- Focus-visible ring — keyboard navigation ---- */
+
+.mds-nav-pill:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.mds-nav-pill:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+/* ---- Disabled ---- */
+
+.mds-nav-pill[aria-disabled='true'] {
+    color: var(--mds-text-muted);
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+/* ---- Selected state ---- */
+
+.mds-nav-pill--selected {
+    color: var(--mds-text-default);
+    background-color: var(--mds-bg-nav-pill-selected);
+}
+
+.mds-nav-pill--selected:visited {
+    color: var(--mds-text-default);
+}
+
+.mds-nav-pill--selected:hover:not([aria-disabled='true']) {
+    background-color: var(--mds-bg-nav-pill-selected);
+}
+
+/* pagination/index.css */
+.mds-pagination {
+    display: flex;
+    gap: var(--mds-spacing-xxs);
+    align-items: center;
+    flex-wrap: wrap;
+    font-family: inherit;
+    direction: inherit;
+}
+
+/* Shared base styles for buttons and page items */
+.mds-pagination__button,
+.mds-pagination__page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    padding: var(--mds-spacing-xs);
+    border: var(--mds-stroke-weight-sm) solid transparent;
+    border-radius: var(--mds-border-radius-xs);
+    background-color: transparent;
+    color: var(--mds-text-default);
+    font-size: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Keep hover affordance on prev/next controls only. Page-number buttons must
+   switch state atomically to avoid visible handoff when ellipsis positions move. */
+.mds-pagination__button {
+    transition: background-color 150ms ease;
+}
+
+.mds-pagination__page {
+    transition: none;
+}
+
+.mds-pagination__button:hover:not(:disabled),
+.mds-pagination__page:hover:not(:disabled) {
+    background-color: var(--mds-bg-interactive-secondary-hover);
+}
+
+.mds-pagination__button:active:not(:disabled),
+.mds-pagination__page:active:not(:disabled) {
+    background-color: var(--mds-bg-interactive-secondary-active);
+}
+
+.mds-pagination__button:focus,
+.mds-pagination__page:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.mds-pagination__button:focus-visible:not(:disabled),
+.mds-pagination__page:focus-visible:not(:disabled) {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+.mds-pagination__button:disabled,
+.mds-pagination__page:disabled {
+    color: var(--mds-text-muted);
+    cursor: not-allowed;
+}
+
+/* Icon sizing */
+.mds-pagination__button i {
+    /* width/font-size use --mds-icons-sm (= scale-600 = 1rem = 16px, the icon md size). */
+    width: var(--mds-icons-sm);
+    font-size: var(--mds-icons-sm);
+    line-height: var(--mds-line-height-paragraph-xs);
+}
+
+/* Full variant */
+.mds-pagination--full .mds-pagination__pages {
+    display: flex;
+    gap: var(--mds-spacing-xxs);
+    align-items: center;
+}
+
+/* Page items */
+.mds-pagination__page {
+    line-height: var(--mds-line-height-paragraph-xs);
+}
+
+/* Current page state */
+.mds-pagination__page[data-current='true'] {
+    background-color: var(--mds-bg-interactive-primary-default);
+    color: var(--mds-text-inverse);
+}
+
+.mds-pagination__page[data-current='true']:disabled {
+    background-color: transparent;
+    color: var(--mds-text-muted);
+}
+
+.mds-pagination__page[data-current='true']:hover:not(:disabled) {
+    background-color: var(--mds-bg-interactive-primary-hover);
+}
+
+.mds-pagination__page[data-current='true']:active:not(:disabled) {
+    background-color: var(--mds-bg-interactive-primary-active);
+}
+
+.mds-pagination__page[data-current='true']:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+/* Ellipsis */
+.mds-pagination__ellipsis {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    color: var(--mds-text-muted);
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Grouped variant - only shows prev/next buttons */
+.mds-pagination--grouped .mds-pagination__pages {
+    display: none;
+}
+
+/* Grouped button styling */
+.mds-pagination--grouped .mds-pagination__button {
+    border-color: var(--mds-border-interactive-secondary-default);
+}
+
+/* Flip prev/next chevrons in RTL so they point in the correct travel direction */
+[dir='rtl'] .mds-pagination__button i {
+    transform: scaleX(-1);
+}
+
+/* progress-bar/index.css */
+/* Wrapper layout */
+.mds-progress-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mds-spacing-xs);
+    /* 120px is intentionally has no token by design just as in Figma. */
+    min-width: 120px;
+    width: 100%;
+}
+
+/* Inline variant: bar on the left, count on the right in one row. */
+.mds-progress-bar.mds-progress-bar--label-inline {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Track (outer container) */
+.mds-progress-bar-track.progress {
+    /* Re-state Bootstrap progress primitives here so host .progress overrides cannot drift MDS visuals. */
+    /* 0.375rem = 6px from Figma; intentionally has no token by design for consumer flexibility. */
+    display: flex;
+    height: 0.375rem;
+    overflow: hidden;
+    border-radius: var(--mds-border-radius-pill);
+    background-color: var(--mds-bg-feedback-secondary-default);
+    box-shadow: none;
+}
+
+/* In-progress and loading use the primary-subtle track. */
+.mds-progress-bar--in-progress .mds-progress-bar-track,
+.mds-progress-bar--loading .mds-progress-bar-track {
+    background-color: var(--mds-bg-feedback-primary-subtle);
+}
+
+/* Error track. */
+.mds-progress-bar--error .mds-progress-bar-track {
+    background-color: var(--mds-bg-feedback-danger-subtle);
+}
+
+/* Warning track. */
+.mds-progress-bar--warning .mds-progress-bar-track {
+    background-color: var(--mds-bg-feedback-warning-subtle);
+}
+
+/* Completed and empty keep the default secondary track. */
+.mds-progress-bar--completed .mds-progress-bar-track,
+.mds-progress-bar--empty .mds-progress-bar-track {
+    background-color: var(--mds-bg-feedback-secondary-default);
+}
+
+/* Inline variant: track should fill available row space. */
+.mds-progress-bar--label-inline .mds-progress-bar-track {
+    flex: 1 1 0;
+    min-inline-size: var(--mds-spacing-xxl);
+}
+
+/* Fill (inner progress indicator) */
+.mds-progress-bar-fill.progress-bar {
+    /* Keep core progress-bar behavior local so host --bs-progress-* token changes do not leak in. */
+    display: flex;
+    overflow: hidden;
+    background-color: var(--mds-bg-interactive-primary-default);
+    transition: width 0.3s ease;
+}
+
+/* Explicit striped styles avoid dependence on host Bootstrap variables. */
+.mds-progress-bar-fill.progress-bar-striped {
+    background-image:
+        linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.15) 25%,
+            transparent 25%,
+            transparent 50%,
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.15) 75%,
+            transparent 75%,
+            transparent
+        );
+    /* Figma loading pattern uses a larger tile than the 6px bar height. */
+    background-size: var(--mds-spacing-md) var(--mds-spacing-md);
+    background-repeat: repeat;
+    background-position-x: 0;
+}
+
+[dir='rtl'] .mds-progress-bar-fill.progress-bar-striped {
+    background-image:
+        linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.15) 25%,
+            transparent 25%,
+            transparent 50%,
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.15) 75%,
+            transparent 75%,
+            transparent
+        );
+}
+
+.mds-progress-bar-fill.progress-bar-animated {
+    animation: mds-progress-bar-stripes 0.8s linear infinite;
+}
+
+[dir='rtl'] .mds-progress-bar-fill.progress-bar-animated {
+    animation-name: mds-progress-bar-stripes-rtl;
+}
+
+@keyframes mds-progress-bar-stripes {
+    0% {
+        background-position-x: var(--mds-spacing-md);
+    }
+}
+
+@keyframes mds-progress-bar-stripes-rtl {
+    0% {
+        background-position-x: calc(var(--mds-spacing-md) * -1);
+    }
+}
+
+/* Error fill. */
+.mds-progress-bar--error .mds-progress-bar-fill {
+    background-color: var(--mds-bg-feedback-danger-default);
+}
+
+/* Warning fill. */
+.mds-progress-bar--warning .mds-progress-bar-fill {
+    background-color: var(--mds-bg-feedback-warning-default);
+}
+
+/* Completed fill. */
+.mds-progress-bar--completed .mds-progress-bar-fill {
+    background-color: var(--mds-bg-feedback-success-default);
+}
+
+/* Empty fill blends with the track. */
+.mds-progress-bar--empty .mds-progress-bar-fill {
+    background-color: var(--mds-bg-feedback-secondary-default);
+}
+
+/* Label container */
+.mds-progress-bar-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--mds-spacing-xs);
+    width: 100%;
+
+    /* UI text/small */
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-small);
+    line-height: var(--mds-line-height-paragraph-small);
+    letter-spacing: var(--mds-letter-spacing-default);
+    color: var(--mds-text-subtle);
+}
+
+/* Title text */
+.mds-progress-bar-title {
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-paragraph-small);
+    word-break: break-word;
+}
+
+/* In title-and-count layout, title and count share one row and must both be able to shrink. */
+.mds-progress-bar--label-title-and-count .mds-progress-bar-title {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+/* Count / percentage text */
+.mds-progress-bar-count {
+    font-weight: var(--mds-font-weight-regular);
+
+    /* Inline count sits outside .mds-progress-bar-label, so it needs explicit text styles. */
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-small);
+    line-height: var(--mds-line-height-paragraph-small);
+    letter-spacing: var(--mds-letter-spacing-default);
+    color: var(--mds-text-subtle);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+}
+
+/* In title-and-count layout, count is bounded to prevent hogging the row. */
+.mds-progress-bar--label-title-and-count .mds-progress-bar-count {
+    flex: 0 1 50%;
+    max-inline-size: 50%;
+    text-align: end;
+}
+
+/* In inline layout, count takes only what it needs, leaving space for the track. */
+.mds-progress-bar--label-inline .mds-progress-bar-count {
+    flex: 0 1 auto;
+    max-inline-size: 40%;
+    text-align: start;
+}
+
+/* radio/index.css */
+/* Use [class] to outrank Bootstrap selectors like .form-check .form-check-input.
+   The input rules carry a second [class] so they also beat Bootstrap's
+   .was-validated .form-check-input:valid/:invalid rules, which would otherwise
+   tie on specificity and recolour radios depending on stylesheet load order. */
+.mds-radio[class] {
+    /* Grid keeps feedback aligned under the label without Bootstrap's offset layout. */
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-items: start;
+    align-self: start;
+    padding: var(--mds-spacing-none);
+    column-gap: var(--mds-spacing-xs);
+    row-gap: var(--mds-spacing-xxs);
+
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-default);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-default);
+    letter-spacing: var(--mds-letter-spacing-default);
+}
+
+/* Touch-target wrapper: enforces the Figma minimum height and vertically centres the
+   indicator within it so it optically aligns with the first line of a wrapped label. */
+.mds-radio[class] .mds-radio-input-wrapper {
+    display: flex;
+    align-items: center;
+    min-height: 24px; /* Intentional Figma fixed size. */
+}
+
+.mds-radio[class] .mds-radio-input[class] {
+    border-radius: var(--mds-border-radius-pill);
+    border:
+        var(--mds-stroke-weight-sm) solid
+        var(--mds-border-interactive-secondary-default);
+    /* Disable Bootstrap's state transitions to avoid a one-frame focus colour flash. */
+    transition: none;
+    /* Avoid the background shorthand so Bootstrap's checked dot SVG remains applied. */
+    margin: 0;
+    float: none;
+    background-color: var(--mds-bg-surface-default);
+}
+.mds-radio[class] .mds-radio-input[class]:checked {
+    background-color: var(--mds-bg-interactive-primary-default);
+    border-color: transparent;
+}
+.mds-radio[class] .mds-radio-input[class]:disabled {
+    border-color: var(--mds-border-interactive-secondary-disabled);
+}
+.mds-radio[class] .mds-radio-input[class]:disabled:checked {
+    background-color: var(--mds-bg-interactive-primary-disabled);
+    border-color: transparent;
+}
+.mds-radio[class] .mds-radio-input[class].is-invalid {
+    border-color: var(--mds-border-interactive-danger-default);
+}
+.mds-radio[class] .mds-radio-input[class].is-invalid:checked {
+    background-color: var(--mds-bg-interactive-danger-default);
+    border-color: transparent;
+}
+
+/* Disabled takes precedence over invalid when both states are active. */
+.mds-radio[class] .mds-radio-input[class].is-invalid:disabled {
+    background-color: var(--mds-bg-interactive-secondary-disabled);
+    border-color: var(--mds-border-interactive-secondary-disabled);
+}
+.mds-radio[class] .mds-radio-input[class].is-invalid:disabled:checked {
+    background-color: var(--mds-bg-interactive-primary-disabled);
+    border-color: transparent;
+}
+.mds-radio[class] .mds-radio-input[class]:focus {
+    /* Reset Bootstrap's :focus box-shadow; our ring is applied on :focus-visible only */
+    box-shadow: none;
+    outline: none;
+}
+.mds-radio[class] .mds-radio-input[class]:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+.mds-radio[class] .mds-radio-input[class].is-invalid:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-border-feedback-danger);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+.mds-radio[class] .mds-radio-label {
+    color: var(--mds-text-default);
+}
+
+/* Use :has() on the wrapper so label colour follows the input state across the wrapper boundary. */
+.mds-radio[class] .mds-radio-input-wrapper:has(:disabled) ~ .mds-radio-label {
+    color: var(--mds-text-muted);
+}
+.mds-radio[class] .mds-radio-input-wrapper:has(.is-invalid) ~ .mds-radio-label {
+    color: var(--mds-text-danger);
+}
+
+/* Disabled takes precedence over invalid — restore muted colour when both are active. */
+.mds-radio[class]
+.mds-radio-input-wrapper:has(.is-invalid:disabled) ~ .mds-radio-label {
+    color: var(--mds-text-muted);
+}
+
+.mds-radio[class] .mds-radio-feedback {
+    /* Bootstrap hides .invalid-feedback via display:none and reveals it with an .is-invalid
+     sibling selector. The input is now inside .mds-radio-input-wrapper so that selector
+     no longer reaches the feedback div. Override here — we control rendering in JSX. */
+    display: block;
+    /* Keep feedback aligned with the label column in the grid layout. */
+    grid-column: 2;
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-paragraph-xs);
+    color: var(--mds-text-danger);
+}
+.mds-radio[class]
+.mds-radio-input-wrapper:has(:disabled) ~ .mds-radio-feedback {
+    opacity: 0.5;
+}
+
+/* radio/index.css */
+/* RadioGroup component
+  Form field that wraps Radio options with a group label, optional required
+  marker and info button, and a supporting/error text row. Radio styling
+  itself lives in radio/radio.css. */
+
+.mds-radio-group[class] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mds-spacing-xxs);
+
+    font-family: var(--mds-font-family-base);
+    letter-spacing: var(--mds-letter-spacing-default);
+}
+
+.mds-radio-group[class] .mds-radio-group-label-row {
+    display: flex;
+    align-items: center;
+    min-height: 16px; /* Figma defines the Label frame as fixed 16px tall. */
+    gap: var(--mds-spacing-xxs);
+}
+
+.mds-radio-group[class] .mds-radio-group-label {
+    display: flex;
+    align-items: center;
+    gap: var(--mds-spacing-xxs);
+
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    /* The token (12px) sits inside the Figma-fixed 16px label row. Raising the
+     floor to that 16px keeps one line identical and stops a wrapped label
+     (long translations, narrow containers) from overlapping itself. */
+    line-height: max(var(--mds-line-height-paragraph-xs), 16px);
+    color: var(--mds-text-subtle);
+}
+
+/* The label and asterisk keep their default colours in every state. */
+.mds-radio-group[class] .mds-radio-group-required {
+    color: var(--mds-text-danger);
+}
+
+.mds-radio-group[class] .mds-radio-group-options {
+    display: flex;
+    padding-block: var(--mds-spacing-xs);
+}
+
+/* Reset Bootstrap's .form-check margin-bottom so the gap token alone spaces
+   the options, matching Figma's 8px (vertical) / 16px (horizontal). */
+.mds-radio-group[class] .mds-radio-group-options > .mds-radio {
+    margin: 0;
+}
+
+.mds-radio-group[class] .mds-radio-group-options--vertical {
+    flex-direction: column;
+    gap: var(--mds-spacing-xs);
+}
+
+/* Horizontal never shows wrapped (per Figma/ZeroHeight): RadioGroup measures
+   the row and switches to the vertical layout before a wrapped row is painted.
+   flex-wrap lets the group shrink in a container sized to its content, which
+   is how it finds out the row no longer fits. Without JavaScript a wrapped row
+   can show, so row-gap matches the vertical spacing. */
+.mds-radio-group[class] .mds-radio-group-options--horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: var(--mds-spacing-md);
+    row-gap: var(--mds-spacing-xs);
+}
+
+.mds-radio-group[class] .mds-radio-group-supporting-text {
+    margin: 0;
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-small);
+    color: var(--mds-text-subtle);
+}
+
+.mds-radio-group[class] .mds-radio-group-supporting-text--invalid {
+    color: var(--mds-text-danger);
+}
+
+/* Placed after --invalid so disabled wins by cascade order if both apply. */
+.mds-radio-group[class] .mds-radio-group-supporting-text--disabled {
+    color: var(--mds-text-muted);
+}
+
+/* select/index.css */
+/* ==========================================================================
+   Select component
+   Native <select> built on Bootstrap's .form-select. Field chrome lives on the
+   <select> itself (like Textarea) so the entire box is the native hit target;
+   the chevron and invalid icon are decorative overlays with
+   pointer-events: none. All values use --mds-* tokens bound in Figma
+   (Select, node 15857:3800) unless commented as Figma-fixed.
+   ========================================================================== */
+
+/* --- Wrapper ---------------------------------------------------------------- */
+
+.mds-select[class] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mds-spacing-xxs);
+
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+}
+
+/* --- Label ------------------------------------------------------------------ */
+
+.mds-select[class] .mds-select-label-row {
+    display: flex;
+    align-items: center;
+    min-block-size: 16px; /* Figma defines the label row min height as fixed 16px. */
+    gap: var(--mds-spacing-xxs);
+}
+
+.mds-select[class] .mds-select-label {
+    /* Reset Bootstrap's form-label bottom margin — the wrapper gap owns spacing. */
+    margin-block-end: 0;
+
+    display: flex;
+    align-items: center;
+    gap: var(--mds-spacing-xxs);
+
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-paragraph-xs);
+    letter-spacing: var(--mds-letter-spacing-default);
+    color: var(--mds-text-subtle);
+}
+
+.mds-select[class] .mds-select-required {
+    color: var(--mds-text-danger);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+}
+
+/* --- Field ------------------------------------------------------------------ */
+
+/* Positioning context for the decorative icon overlay. */
+.mds-select[class] .mds-select-field-wrapper {
+    position: relative;
+    inline-size: 100%;
+}
+
+/* [class] outranks Bootstrap's single-class .form-select rules. Padding lives
+   in its own rule below. */
+.mds-select[class] .mds-select-field[class] {
+    display: block;
+    inline-size: 100%;
+    block-size: 42px; /* Figma defines the field height as fixed 42px. */
+
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-default);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-default);
+    letter-spacing: var(--mds-letter-spacing-default);
+    color: var(--mds-text-default);
+
+    /* Long option labels truncate in the closed field (ZeroHeight: Layout). */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* Default fill is transparent; hover/active/focus switch to surface. */
+    background-color: transparent;
+    /* Drop Bootstrap's background-image chevron — MDS renders Figma's chevron
+     as a masked element so its colour follows the text-subtle token. */
+    background-image: none;
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
+    border-radius: var(--mds-border-radius-sm);
+    cursor: pointer;
+
+    transition: background-color 150ms ease;
+}
+
+/* Hover */
+.mds-select[class] .mds-select-field[class]:hover:not(:disabled):not(:focus) {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-default);
+}
+
+/* Active (mouse-down) — primary accent border. Invalid fields keep danger. */
+.mds-select[class] .mds-select-field[class]:active:not(:disabled, .is-invalid) {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-interactive-primary-default);
+}
+
+/* Focus — reset Bootstrap's :focus box-shadow and border colour. */
+.mds-select[class] .mds-select-field[class]:focus {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-default);
+    box-shadow: none;
+    outline: none;
+}
+
+/* Focus ring is outline-based (components.instructions.md: Focus ring
+   pattern) — Figma's 2px border is rendered as border colour + outline,
+   matching Input/Textarea. */
+.mds-select[class] .mds-select-field[class]:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: 0;
+    border-color: var(--mds-focus-default);
+    box-shadow: none;
+}
+
+/* Pointer-initiated focus (mouse/touch): Chromium matches :focus-visible on a
+   clicked <select>, so suppress the ring and show the primary border instead.
+   The ring is reserved for keyboard navigation, matching Input/Textarea. */
+.mds-select[class] .mds-select-field--pointer-focus[class]:focus-visible {
+    outline: none;
+    border-color: var(--mds-border-interactive-primary-default);
+}
+
+/* --- Invalid ---------------------------------------------------------------- */
+
+/* Bootstrap's .form-select.is-invalid adds its own icon via background-image
+   and widens padding-right; both are replaced by the MDS overlay icon and the
+   logical padding in the Padding section. */
+.mds-select[class] .mds-select-field.is-invalid[class] {
+    background-image: none;
+    border-color: var(--mds-border-interactive-danger-default);
+}
+
+.mds-select[class]
+.mds-select-field.is-invalid[class]:hover:not(:disabled):not(:focus) {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-interactive-danger-hover);
+}
+
+.mds-select[class] .mds-select-field.is-invalid[class]:active:not(:disabled) {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-interactive-danger-default);
+}
+
+.mds-select[class] .mds-select-field.is-invalid[class]:focus {
+    border-color: var(--mds-border-interactive-danger-default);
+    box-shadow: none;
+}
+
+/* Lighter danger tone keeps the ring legible against the red border. */
+.mds-select[class] .mds-select-field.is-invalid[class]:focus-visible {
+    outline-color: var(--mds-focus-danger);
+    border-color: var(--mds-focus-danger);
+}
+
+/* Pointer-initiated focus on an invalid field: keep the strong danger border
+   (no ring) rather than the pale focus-danger tone reserved for keyboard focus. */
+.mds-select[class]
+.mds-select-field--pointer-focus.is-invalid[class]:focus-visible {
+    outline: none;
+    border-color: var(--mds-border-interactive-danger-default);
+}
+
+/* --- Padding ---------------------------------------------------------------- */
+
+/* Logical padding on all four sides so the reserved icon space mirrors under
+   RTL. Bootstrap's client-side validation rules
+   (.was-validated .form-select:valid / :invalid:not([multiple]):not([size]),
+   specificity 0,5,0) set a physical padding-right that would otherwise win,
+   widening the end padding in LTR and padding both sides in RTL. Matching their
+   :not([multiple]):not([size]) raises these rules to 0,6,0 / 0,7,0; Select
+   always strips multiple and size, so they always match. */
+.mds-select[class] .mds-select-field[class]:not([multiple]):not([size]) {
+    padding-block: var(--mds-spacing-xs);
+    padding-inline-start: var(--mds-spacing-sm);
+    /* Reserve room for the chevron: edge padding + chevron + gap before value. */
+    padding-inline-end:
+        calc(
+            var(--mds-spacing-sm) + var(--mds-icons-lg) + var(--mds-spacing-xs)
+        );
+}
+
+.mds-select[class]
+.mds-select-field.is-invalid[class]:not([multiple]):not([size]) {
+    /* Edge padding + chevron + gap + invalid icon + gap before value. */
+    padding-inline-end:
+        calc(
+            var(--mds-spacing-sm) + var(--mds-icons-lg) + var(--mds-spacing-xs) +
+            var(--mds-icons-xs) + var(--mds-spacing-xs)
+        );
+}
+
+/* --- Disabled --------------------------------------------------------------- */
+
+.mds-select[class] .mds-select-field[class]:disabled {
+    background-color: var(--mds-bg-surface-strong);
+    border-color: var(--mds-border-interactive-secondary-default);
+    color: var(--mds-text-muted);
+    cursor: not-allowed;
+}
+
+/* --- Icons ------------------------------------------------------------------ */
+
+.mds-select[class] .mds-select-icons {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--mds-spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--mds-spacing-xs);
+    pointer-events: none;
+}
+
+.mds-select[class] .mds-select-invalid-icon {
+    color: var(--mds-text-danger);
+    font-size: var(--mds-icons-xs);
+    line-height: 1;
+}
+
+/* Figma's 24×24 chevron asset, masked so its colour comes from the
+   text-subtle token Figma binds to it. */
+.mds-select[class] .mds-select-chevron {
+    display: block;
+    flex-shrink: 0;
+    inline-size: var(--mds-icons-lg);
+    block-size: var(--mds-icons-lg);
+    background-color: var(--mds-text-subtle);
+    mask-image: url([[pix:theme_lmslabs|mds/mds-c76e15d4b5]]);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-c76e15d4b5]]);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+/* --- Supporting text / feedback --------------------------------------------- */
+
+.mds-select[class] .mds-select-supporting-text,
+.mds-select[class] .mds-select-invalid-feedback {
+    margin: 0;
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-small);
+    letter-spacing: var(--mds-letter-spacing-default);
+}
+
+/* Figma binds text-subtle here (Input/Textarea use text-muted). */
+.mds-select[class] .mds-select-supporting-text {
+    color: var(--mds-text-subtle);
+}
+
+/* Supporting text stays visible when invalid without invalidFeedback, so it
+   takes the danger colour to reinforce the state. */
+.mds-select[class]:has(.mds-select-field.is-invalid:not(:disabled))
+.mds-select-supporting-text {
+    color: var(--mds-text-danger);
+}
+
+.mds-select[class]:has(.mds-select-field:disabled) .mds-select-supporting-text {
+    color: var(--mds-text-muted);
+}
+
+.mds-select[class] .mds-select-invalid-feedback {
+    color: var(--mds-text-danger);
+}
+
+/* --- Forced colors (Windows High Contrast) ---------------------------------- */
+
+/* The chevron is a mask over background-color, which forced colors repaints
+   to Canvas — the same colour as the field — so it would vanish. Bootstrap's
+   native arrow is removed above, leaving no open indicator. Opt the chevron
+   out and paint it with system colour keywords instead. */
+@media (forced-colors: active) {
+    .mds-select[class] .mds-select-chevron {
+        forced-color-adjust: none;
+        // stylelint-disable-next-line csstree/validator
+        background-color: CanvasText;
+    }
+
+    .mds-select[class]
+    .mds-select-field:disabled + .mds-select-icons
+    .mds-select-chevron {
+        // stylelint-disable-next-line csstree/validator
+        background-color: GrayText;
+    }
+}
+
+/* switch/index.css */
+.mds-switch {
+    display: flex;
+    align-self: start;
+}
+
+.mds-switch-control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mds-spacing-xs);
+    padding-block: var(--mds-spacing-none);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.mds-switch--label-start .mds-switch-control {
+    flex-direction: row-reverse;
+}
+
+.mds-switch-label {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 18px; /* Intentional Figma fixed min-height size. */
+    color: var(--mds-text-subtle);
+    user-select: none;
+    white-space: nowrap;
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-paragraph-xs);
+    letter-spacing: var(--mds-letter-spacing-default);
+}
+
+.mds-switch-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.mds-switch-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 32px; /* Intentional Figma fixed size (no switch geometry token). */
+    block-size: 18px; /* Intentional Figma fixed size (no switch geometry token). */
+    flex-shrink: 0;
+}
+
+.mds-switch-focus-ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    border-radius: var(--mds-border-radius-pill);
+}
+
+.mds-switch-track {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: var(--mds-switch-track-padding);
+    border-radius: var(--mds-border-radius-pill);
+    background-color: var(--mds-bg-switch-track-default);
+    color: var(--mds-bg-switch-track-default);
+    transition:
+        background-color 0.15s linear,
+        color 0.15s linear;
+}
+
+.mds-switch-thumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 14px; /* Intentional Figma fixed size (no switch geometry token). */
+    block-size: 14px; /* Intentional Figma fixed size (no switch geometry token). */
+    border-radius: var(--mds-border-radius-pill);
+    background-color: var(--mds-bg-switch-thumb-default);
+    transform: translateX(0);
+    transition:
+        background-color 0.15s linear,
+        transform 0.15s cubic-bezier(0.5, 0, 0.5, 1);
+}
+
+.mds-switch-icon {
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.mds-switch-icon-item {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: block;
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    /* auto uses the SVG's declared width/height rather than scaling to fill */
+    mask-size: auto;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: auto;
+    transition: opacity 0.15s linear;
+}
+
+.mds-switch-icon-item--checked {
+    opacity: 0;
+}
+
+.mds-switch--variant-enable .mds-switch-icon-item--unchecked {
+    inline-size: 6px; /* Figma fixed SVG bounds. */
+    block-size: 6px; /* Figma fixed SVG bounds. */
+    mask-image: url([[pix:theme_lmslabs|mds/mds-2504a58757]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-2504a58757]]);
+}
+
+.mds-switch--variant-enable .mds-switch-icon-item--checked {
+    inline-size: 9px; /* Figma fixed SVG bounds. */
+    block-size: 6px; /* Figma fixed SVG bounds. */
+    mask-image: url([[pix:theme_lmslabs|mds/mds-b2e95d44ad]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-b2e95d44ad]]);
+}
+
+.mds-switch--variant-visibility .mds-switch-icon-item--unchecked {
+    inline-size: 10px; /* Figma fixed SVG bounds. */
+    block-size: 8px; /* Figma fixed SVG bounds. */
+    mask-image: url([[pix:theme_lmslabs|mds/mds-f927b6f6da]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-f927b6f6da]]);
+}
+
+.mds-switch--variant-visibility .mds-switch-icon-item--checked {
+    inline-size: 9px; /* Figma fixed SVG bounds. */
+    block-size: 7px; /* Figma fixed SVG bounds. */
+    mask-image: url([[pix:theme_lmslabs|mds/mds-b7fe91d0ba]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-b7fe91d0ba]]);
+}
+
+.mds-switch--variant-lock .mds-switch-icon-item--unchecked {
+    inline-size: 9px; /* Figma fixed SVG bounds. */
+    block-size: 8px; /* Figma fixed SVG bounds. */
+    mask-image: url([[pix:theme_lmslabs|mds/mds-3f3b24e861]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-3f3b24e861]]);
+}
+
+.mds-switch--variant-lock .mds-switch-icon-item--checked {
+    inline-size: 7px; /* Figma fixed SVG bounds. */
+    block-size: 8px; /* Figma fixed SVG bounds. */
+    mask-image: url([[pix:theme_lmslabs|mds/mds-6dcf844f44]]);
+    -webkit-mask-image: url([[pix:theme_lmslabs|mds/mds-6dcf844f44]]);
+}
+
+.mds-switch-input:not(:disabled) + .mds-switch-control:hover .mds-switch-track {
+    background-color: var(--mds-bg-switch-track-hover);
+    color: var(--mds-bg-switch-track-hover);
+}
+
+.mds-switch-input:not(:disabled) + .mds-switch-control:hover .mds-switch-thumb {
+    background-color: var(--mds-bg-switch-thumb-hover);
+}
+
+.mds-switch-input:checked + .mds-switch-control .mds-switch-track {
+    background-color: var(--mds-bg-interactive-primary-default);
+    color: var(--mds-bg-interactive-primary-default);
+}
+
+.mds-switch-input:checked + .mds-switch-control .mds-switch-thumb {
+    transform:
+        translateX(
+            14px
+        ); /* Intentional Figma fixed travel (following the thumb size, no switch geometry token). */
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+/* RTL: checked state still moves toward inline-end, which is left in RTL contexts. */
+[dir='rtl'] .mds-switch-input:checked + .mds-switch-control .mds-switch-thumb,
+:dir(rtl) .mds-switch-input:checked + .mds-switch-control .mds-switch-thumb {
+    transform:
+        translateX(
+            -14px
+        ); /* RTL mirror of the same intentional Figma fixed travel. */
+}
+
+.mds-switch-input:checked + .mds-switch-control:hover .mds-switch-track {
+    background-color: var(--mds-bg-interactive-primary-hover);
+    color: var(--mds-bg-interactive-primary-hover);
+}
+
+/* Override the generic hover thumb rule — checked+hover thumb stays light blue */
+.mds-switch-input:checked:not(:disabled) + .mds-switch-control:hover
+.mds-switch-thumb {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+.mds-switch-input:checked + .mds-switch-control
+.mds-switch-icon-item--unchecked {
+    opacity: 0;
+}
+
+.mds-switch-input:checked + .mds-switch-control .mds-switch-icon-item--checked {
+    opacity: 1;
+}
+
+.mds-switch-input:disabled + .mds-switch-control {
+    cursor: not-allowed;
+}
+
+.mds-switch-input:disabled + .mds-switch-control .mds-switch-label {
+    color: var(--mds-text-muted);
+}
+
+.mds-switch-input:disabled + .mds-switch-control .mds-switch-track {
+    background-color: var(--mds-bg-switch-track-disabled);
+    color: var(--mds-bg-switch-track-disabled);
+}
+
+.mds-switch-input:disabled + .mds-switch-control .mds-switch-thumb {
+    background-color: var(--mds-bg-switch-thumb-disabled);
+}
+
+.mds-switch-input:checked:disabled + .mds-switch-control .mds-switch-track {
+    background-color: var(--mds-bg-interactive-primary-disabled);
+    color: var(--mds-bg-interactive-primary-disabled);
+}
+
+.mds-switch-input:checked:disabled + .mds-switch-control .mds-switch-thumb {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+}
+
+.mds-switch-input:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.mds-switch-input:focus-visible + .mds-switch-control .mds-switch-focus-ring {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mds-switch-track,
+    .mds-switch-thumb,
+    .mds-switch-icon-item {
+        transition: none;
+    }
+}
+
+/* tag/index.css */
+.mds-tag[class] {
+    display: inline-flex;
+    align-items: center;
+    /* Holds its own intrinsic height regardless of taller flex siblings —
+     without this, a parent flex container's default align-items: stretch
+     would stretch the tag to match the tallest sibling in the row. */
+    align-self: flex-start;
+    gap: var(--mds-spacing-xs);
+    max-inline-size: 18.75rem;
+    padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
+    border-radius: var(--mds-border-radius-sm);
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-feedback-secondary);
+    background-color: var(--mds-bg-surface-default);
+
+    font-family: var(--mds-font-family-base);
+    font-weight: var(--mds-font-weight-medium);
+    font-size: var(--mds-font-size-paragraph-small);
+    /* -small, not -xs — -xs (0.75rem) is shorter than the 0.875rem font
+     size itself, which clips descenders (y/g/q tails) on the text lines
+     below, since each line also sets overflow: hidden for truncation. */
+    line-height: var(--mds-line-height-paragraph-small);
+    letter-spacing: var(--mds-letter-spacing-default);
+    color: var(--mds-text-emphasis);
+    text-decoration: none;
+    vertical-align: baseline;
+    box-sizing: border-box;
+}
+
+/* Link mode is pill-shaped and tinted primary by default, matching the
+   Figma default instance — there is no untinted "neutral link" state. */
+.mds-tag[class].mds-tag--link {
+    border-radius: var(--mds-border-radius-pill);
+    background-color: var(--mds-bg-feedback-primary-light);
+    border-color: var(--mds-border-feedback-primary);
+    color: var(--mds-text-feedback-secondary);
+    cursor: pointer;
+}
+
+.mds-tag[class].mds-tag--link:hover {
+    background-color: var(--mds-bg-feedback-primary-subtle);
+}
+
+.mds-tag[class].mds-tag--link:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.mds-tag[class].mds-tag--link:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+    box-shadow: none;
+}
+
+.mds-tag[class].mds-tag--link:active {
+    background-color: var(--mds-bg-feedback-primary-subtle);
+}
+
+/* Colour variant modifier — link mode only. Removable mode has no colour
+   axis and always renders its neutral surface (see `.mds-tag--removable`
+   base rule above); `variant` isn't even an accepted prop there.
+   `Default` needs no modifier class — the base `.mds-tag--link` rule above
+   already renders it. `Danger` is the only other variant Figma/ZeroHeight
+   have actually designed for Tag; see the components.instructions.md MSE
+   note for why the rest of Badge's variant axis isn't offered here. */
+.mds-tag[class].mds-tag--link.mds-tag--danger {
+    background-color: var(--mds-bg-feedback-danger-light);
+    border-color: var(--mds-border-feedback-danger);
+    color: var(--mds-text-feedback-danger);
+}
+
+/* Danger's interactive states repeat the Default rules above with danger
+   tokens. The extra :pseudo lifts specificity above the resting danger rule. */
+.mds-tag[class].mds-tag--link.mds-tag--danger:hover,
+.mds-tag[class].mds-tag--link.mds-tag--danger:active {
+    background-color: var(--mds-bg-feedback-danger-subtle);
+}
+
+.mds-tag[class].mds-tag--link.mds-tag--danger:focus-visible {
+    outline-color: var(--mds-focus-danger);
+}
+
+.mds-tag[class].mds-tag--removable {
+    cursor: default;
+}
+
+/* Content-density scaling for removable mode — radius, gap and padding grow
+   as more identity lines are populated, matching the Figma/ZeroHeight spec.
+   The base rule above already matches the label-only (sm) tier; these two
+   modifiers cover the md (one supporting line) and lg (institution present)
+   tiers. Link mode is unaffected — it's always pill-shaped. */
+.mds-tag[class].mds-tag--removable.mds-tag--density-md {
+    gap: var(--mds-spacing-sm);
+    border-radius: var(--mds-border-radius-md);
+}
+
+.mds-tag[class].mds-tag--removable.mds-tag--density-lg {
+    gap: var(--mds-spacing-sm);
+    padding: var(--mds-spacing-xs);
+    border-radius: var(--mds-border-radius-lg);
+}
+
+.mds-tag[class].mds-tag--disabled {
+    color: var(--mds-text-subtle);
+    background-color: var(--mds-bg-surface-subtle);
+    border-color: var(--mds-border-subtle);
+}
+
+.mds-tag[class].mds-tag--link.mds-tag--disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* .mds-tag--link.mds-tag--danger (below) outranks the plain .mds-tag--disabled
+   rule above on specificity alone, so disabling a danger link needs its own
+   override here or it would keep its red tint instead of dimming. */
+.mds-tag[class].mds-tag--link.mds-tag--danger.mds-tag--disabled {
+    color: var(--mds-text-subtle);
+    background-color: var(--mds-bg-surface-subtle);
+    border-color: var(--mds-border-subtle);
+}
+
+/* Disabled steps each line down one level: the name inherits text-subtle
+   from the root rule, so the supporting rows drop to text-muted. */
+.mds-tag[class].mds-tag--disabled .mds-tag__supporting-text,
+.mds-tag[class].mds-tag--disabled .mds-tag__institution {
+    color: var(--mds-text-muted);
+}
+
+.mds-tag__remove[class] {
+    flex-shrink: 0;
+}
+
+/* textarea/index.css */
+/* ==========================================================================
+   Textarea component
+   Builds on Bootstrap .form-control base; all visual overrides use --mds-*
+   tokens so they remain consistent with the Moodle Design System token set.
+   ========================================================================== */
+
+/* --- Wrapper ---------------------------------------------------------------- */
+
+.mds-textarea[class] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mds-spacing-xxs);
+
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+}
+
+/* --- Label ------------------------------------------------------------------ */
+
+/* Flex row that holds the <label> and the optional info icon-button side by side. */
+.mds-textarea[class] .mds-textarea-label-row {
+    display: flex;
+    align-items: center;
+    min-height: 16px; /* hardcoded as per Figma Fixed spec */
+    gap: var(--mds-spacing-xxs);
+}
+
+.mds-textarea[class] .mds-textarea-label {
+    /* Reset Bootstrap's form-label bottom-margin — gap on the wrapper handles spacing. */
+    margin-bottom: 0;
+
+    display: flex;
+    align-items: center;
+    gap: var(--mds-spacing-xxs);
+
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    line-height: var(--mds-line-height-paragraph-xs);
+    color: var(--mds-text-subtle);
+}
+
+.mds-textarea[class] .mds-textarea-required {
+    color: var(--mds-text-danger);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+}
+
+/* --- Textarea field --------------------------------------------------------- */
+
+/* Wrapper provides position context for the absolutely-placed invalid icon. */
+.mds-textarea[class] .mds-textarea-field-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Use [class] to outrank Bootstrap's .form-control specificity */
+.mds-textarea[class] .mds-textarea-field[class] {
+    display: block;
+    width: 100%;
+    padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+    resize: vertical;
+
+    font-family: var(--mds-font-family-base);
+    font-size: var(--mds-font-size-paragraph-default);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-default);
+    letter-spacing: var(--mds-letter-spacing-default);
+    color: var(--mds-text-default);
+
+    /* Default container fill is transparent (design spec: hover transitions to
+     bg.surface.default to signal interactivity without changing the border). */
+    background-color: transparent;
+    border:
+        var(--mds-stroke-weight-sm) solid
+        var(--mds-border-interactive-secondary-default);
+    border-radius: var(--mds-border-radius-sm);
+
+    /* Animate default -> hover fill; border state changes remain immediate. */
+    transition: background-color 150ms ease;
+}
+
+.mds-textarea[class] .mds-textarea-field--no-resize[class] {
+    resize: none;
+}
+
+/* Placeholder text */
+.mds-textarea[class] .mds-textarea-field[class]::placeholder {
+    color: var(--mds-text-muted);
+    opacity: 1; /* Firefox reduces opacity by default */
+}
+
+/* Hover — fill transitions from transparent to surface; border stays unchanged
+   (design spec: hover is a subtle interactive cue, not a state indicator). */
+.mds-textarea[class]
+.mds-textarea-field[class]:hover:not(:disabled):not(:focus) {
+    background-color: var(--mds-bg-surface-default);
+}
+
+/* Active / pressed — primary accent border marks the field being edited.
+   Invalid and read-only fields are excluded so pressing them keeps their own
+   border instead of switching to the primary accent. */
+.mds-textarea[class]
+.mds-textarea-field[class]:active:not(
+    :disabled,
+    .mds-textarea-field--readonly,
+    .is-invalid) {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-interactive-primary-default);
+}
+
+.mds-textarea[class]
+.mds-textarea-field.is-invalid[class]:active:not(
+    :disabled,
+    .mds-textarea-field--readonly) {
+    background-color: var(--mds-bg-surface-default);
+}
+
+/* Focus — reset Bootstrap's box-shadow; apply MDS focus ring on focus-visible only */
+.mds-textarea[class] .mds-textarea-field[class]:focus {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-interactive-secondary-default);
+    box-shadow: none;
+    outline: none;
+}
+
+.mds-textarea[class] .mds-textarea-field[class]:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: 0;
+    border-color: var(--mds-focus-default);
+}
+
+/* Pointer-initiated focus (mouse/touch): suppress the ring — the primary border
+   signals the selected/typing state. The ring is reserved for keyboard navigation. */
+.mds-textarea[class] .mds-textarea-field--pointer-focus[class]:focus-visible {
+    outline: none;
+    border-color: var(--mds-border-interactive-primary-default);
+}
+
+/* Invalid */
+.mds-textarea[class] .mds-textarea-field.is-invalid[class] {
+    border-color: var(--mds-border-interactive-danger-default);
+    /* Extra right padding prevents entered text from sliding under the
+     circle-exclamation icon that is absolutely positioned inside the wrapper. */
+    padding-inline-end:
+        calc(
+            var(--mds-icons-xs) + var(--mds-spacing-sm) + var(--mds-spacing-xxs)
+        );
+    /* Suppress Bootstrap's background validation icon on textareas — MDS renders
+     the circle-exclamation icon as a positioned element instead. */
+    background-image: none;
+}
+
+/* Absolutely-positioned circle-exclamation icon within .mds-textarea-field-wrapper. */
+.mds-textarea[class] .mds-textarea-invalid-icon {
+    position: absolute;
+    top: var(--mds-spacing-xs);
+    inset-inline-end: var(--mds-spacing-sm);
+    color: var(--mds-text-danger);
+    font-size: var(--mds-icons-xs);
+    line-height: 1;
+    pointer-events: none;
+}
+
+.mds-textarea[class] .mds-textarea-field.is-invalid[class]:focus-visible {
+    outline-color: var(--mds-focus-danger);
+    border-color: var(--mds-focus-danger);
+}
+
+/* Pointer-initiated focus on an invalid field: keep the strong danger border
+   (no ring) rather than the pale focus-danger tone reserved for keyboard focus. */
+.mds-textarea[class]
+.mds-textarea-field--pointer-focus.is-invalid[class]:focus-visible {
+    outline: none;
+    border-color: var(--mds-border-interactive-danger-default);
+}
+
+/* Disabled */
+.mds-textarea[class] .mds-textarea-field[class]:disabled {
+    background-color: var(--mds-bg-surface-strong);
+    border-color: var(--mds-border-interactive-secondary-default);
+    color: var(--mds-text-muted);
+    resize: none;
+    cursor: not-allowed;
+}
+
+/* Read-only */
+.mds-textarea[class] .mds-textarea-field--readonly[class] {
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-interactive-secondary-default);
+    color: var(--mds-text-muted);
+}
+
+/* --- Footer row (supporting text + counter) --------------------------------- */
+
+.mds-textarea[class] .mds-textarea-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--mds-spacing-xs);
+
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-regular);
+    line-height: var(--mds-line-height-paragraph-small);
+    letter-spacing: var(--mds-letter-spacing-default);
+}
+
+.mds-textarea[class] .mds-textarea-footer-spacer {
+    flex: 1 0 0;
+}
+
+.mds-textarea[class] .mds-textarea-supporting-text {
+    flex: 1 0 0;
+    color: var(--mds-text-muted);
+}
+
+/* Supporting text is danger-coloured when invalid (not disabled), matching the border and label. */
+.mds-textarea[class]:has(.mds-textarea-field.is-invalid:not(:disabled))
+.mds-textarea-supporting-text {
+    color: var(--mds-text-danger);
+}
+
+/* Not using Bootstrap's invalid-feedback class: its display: none + block
+   toggle relies on a sibling selector off .is-invalid, but .is-invalid sits
+   on the textarea inside .mds-textarea-field-wrapper while this element is a
+   sibling of that wrapper, so the selector never matches. We control
+   visibility ourselves by conditionally rendering the element instead. */
+.mds-textarea[class] .mds-textarea-invalid-feedback {
+    display: block;
+    flex: 1 0 0;
+    margin-top: 0;
+    font-size: var(--mds-font-size-paragraph-small);
+    color: var(--mds-text-danger);
+}
+
+.mds-textarea[class] .mds-textarea-counter {
+    flex-shrink: 0;
+    color: var(--mds-text-subtle);
+    text-align: end;
+    unicode-bidi: isolate;
+    min-width: 65px; /* Intentional Figma fixed size. */
+}
+
+/* tooltip/index.css */
+/* ─── Host wrapper ─────────────────────────────────────────────────────────── */
+
+.mds-tooltip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ─── Bubble ───────────────────────────────────────────────────────────────── */
+
+/*
+ * The bubble is rendered with FloatingPortal into document.body. This avoids
+ * clipping from overflow/transform ancestors while Floating UI controls
+ * placement via inline top/left styles.
+ */
+.mds-tooltip__bubble {
+    z-index: 1080;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.1s ease,
+        visibility 0.1s ease;
+
+    white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mds-tooltip__bubble {
+        transition: none;
+    }
+}
+
+/*
+ * data-positioned appears once Floating UI computes a final position, preventing
+ * a top-left flash before the first measurement pass completes.
+ *
+ * data-forced-open is an internal story/test hook that bypasses interaction timing.
+ */
+.mds-tooltip__bubble[data-positioned],
+.mds-tooltip__bubble[data-forced-open] {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ─── Content box ───────────────────────────────────────────────────────────── */
+
+.mds-tooltip__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: max-content;
+    max-width: 200px;
+    min-inline-size: 0;
+    padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
+    border-radius: var(--mds-border-radius-sm);
+    background-color: var(--mds-bg-feedback-secondary-dark);
+}
+
+.mds-tooltip__bubble--light .mds-tooltip__content {
+    background-color: var(--mds-bg-feedback-secondary-default);
+}
+
+/* ─── Text ──────────────────────────────────────────────────────────────────── */
+
+.mds-tooltip__text {
+    display: block;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    font-family: var(--mds-font-family-base);
+    font-weight: var(--mds-font-weight-regular);
+    font-size: var(--mds-font-size-paragraph-small);
+    line-height: var(--mds-line-height-paragraph-small);
+    letter-spacing: var(--mds-letter-spacing-default);
+    /*
+   * Keep natural word boundaries for readable text, but still force wrapping
+   * for long unbroken tokens (for example URLs) so the bubble never overflows.
+   */
+    word-break: normal;
+    overflow-wrap: anywhere;
+
+    color: var(--mds-text-inverse);
+    text-align: center;
+}
+
+.mds-tooltip__bubble--light .mds-tooltip__text {
+    color: var(--mds-text-default);
+}
+
+/* ─── Arrow ─────────────────────────────────────────────────────────────────── */
+
+/* FloatingArrow writes an SVG path; fill must target the path nodes directly. */
+.mds-tooltip__arrow path {
+    fill: var(--mds-bg-feedback-secondary-dark);
+}
+
+.mds-tooltip__bubble--light .mds-tooltip__arrow path {
+    fill: var(--mds-bg-feedback-secondary-default);
+}

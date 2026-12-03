@@ -85,7 +85,7 @@
                     {{^haschildren}}
                     <li>
                         <a class="ll-link{{#active}} is-active{{/active}}{{#addon}} is-addon{{/addon}}" href="{{url}}" data-key="{{key}}" title="{{#hint}}{{hint}}{{/hint}}{{^hint}}{{name}}{{/hint}}"{{#active}} aria-current="page"{{/active}}>
-                            {{{icon}}}<span class="ll-link-text">{{name}}</span>{{#tag}}<em class="ll-tag">{{tag}}</em>{{/tag}}
+                            {{{icon}}}<span class="ll-link-text">{{name}}</span>{{{aibadge}}}{{#tag}}<em class="ll-tag">{{tag}}</em>{{/tag}}
                         </a>
                     </li>
                     {{/haschildren}}
@@ -272,7 +272,7 @@
                     {{#classicback}}
                     <div class="ll-classicbar" role="note">
                         <span>{{#str}}classicbar, theme_lmslabs{{/str}}</span>
-                        <a class="btn btn-primary ll-btn-icon" href="{{url}}">{{{icon}}}<span>{{#str}}returntolmslabs, theme_lmslabs{{/str}}</span></a>
+                        <a class="mds-btn btn btn-primary ll-btn-icon" href="{{url}}">{{{icon}}}<span>{{#str}}returntolmslabs, theme_lmslabs{{/str}}</span></a>
                     </div>
                     {{/classicback}}
                     {{{ output.full_header }}}

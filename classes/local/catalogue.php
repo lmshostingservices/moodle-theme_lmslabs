@@ -41,7 +41,10 @@ class catalogue {
         global $DB;
         $cats = core_course_category::make_categories_list('moodle/category:viewcourselist');
         $courses = $DB->get_records_select(
-            'course', 'id <> :site', ['site' => SITEID], 'category, sortorder',
+            'course',
+            'id <> :site',
+            ['site' => SITEID],
+            'category, sortorder',
             'id, category, fullname, shortname, visible, sortorder, summary, summaryformat, startdate'
         );
         $learners = self::learner_counts(array_keys($courses));
@@ -206,9 +209,10 @@ class catalogue {
         }
         [$in, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
         $names = implode(
-            ', ', array_map(function ($f) {
-            return 'u.' . $f;
-        }, \core_user\fields::get_name_fields())
+            ', ',
+            array_map(function ($f) {
+                return 'u.' . $f;
+            }, \core_user\fields::get_name_fields())
         );
         $sql = "SELECT ra.id, ctx.instanceid AS courseid, u.id AS userid, $names
                   FROM {role_assignments} ra
@@ -223,7 +227,8 @@ class catalogue {
                 continue;
             }
             $out[$r->courseid][$r->userid] = [
-                'initials' => \core_text::strtoupper(\core_text::substr($r->firstname, 0, 1) . \core_text::substr($r->lastname, 0, 1)),
+                'initials' => \core_text::strtoupper(\core_text::substr($r->firstname, 0, 1)
+                    . \core_text::substr($r->lastname, 0, 1)),
                 'name' => fullname($r),
                 'tint' => $r->userid % self::TINTS,
             ];

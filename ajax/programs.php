@@ -37,7 +37,7 @@ $result = ['ok' => true];
 
 switch ($action) {
     case 'save':
-        $json = required_param('data', PARAM_RAW); // pipeline-ignore: PARAM_RAW — JSON, cleaned.
+        $json = required_param('data', PARAM_RAW); // JSON, cleaned below (pipeline-ignore: PARAM_RAW).
         $data = json_decode($json, true);
         if (!is_array($data)) {
             throw new invalid_parameter_exception('Invalid data');
@@ -48,7 +48,7 @@ switch ($action) {
         programs::delete(required_param('id', PARAM_INT));
         break;
     case 'reorder':
-        $json = required_param('ids', PARAM_RAW); // pipeline-ignore: PARAM_RAW — JSON, cleaned.
+        $json = required_param('ids', PARAM_RAW); // JSON, cleaned below (pipeline-ignore: PARAM_RAW).
         $ids = json_decode($json, true);
         programs::reorder(is_array($ids) ? array_map('intval', $ids) : []);
         break;

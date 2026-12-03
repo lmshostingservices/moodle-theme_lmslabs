@@ -91,7 +91,9 @@ if ($iid && data_submitted() && confirm_sesskey() && optional_param('run', 0, PA
     $processor = new \tool_uploadcourse_processor($cir, $options, $defaults);
     if ($errs = $processor->get_errors()) {
         redirect(
-            new moodle_url($url, ['iid' => $iid]), implode(' ', array_map('strip_tags', $errs)), null,
+            new moodle_url($url, ['iid' => $iid]),
+            implode(' ', array_map('strip_tags', $errs)),
+            null,
             \core\output\notification::NOTIFY_ERROR
         );
     }
@@ -100,10 +102,11 @@ if ($iid && data_submitted() && confirm_sesskey() && optional_param('run', 0, PA
     $rows = array_values($tracker->rows);
     $failed = count(
         array_filter(
-        $rows, function ($r) {
-        return $r['bad'];
-    }
-    )
+            $rows,
+            function ($r) {
+                return $r['bad'];
+            }
+        )
     );
     $cir->cleanup(true);
     $data += [
@@ -159,9 +162,10 @@ if ($iid && data_submitted() && confirm_sesskey() && optional_param('run', 0, PA
     $data += [
         'review' => true, 'iid' => $iid, 'cols' => $cols, 'missing' => $missing, 'hasmissing' => (bool)$missing,
         'hasunknown' => (bool)array_filter(
-            $cols, function ($c) {
-            return !$c['known'];
-        }
+            $cols,
+            function ($c) {
+                return !$c['known'];
+            }
         ),
         'headers' => array_map(function ($c) {
             return ['name' => $c];

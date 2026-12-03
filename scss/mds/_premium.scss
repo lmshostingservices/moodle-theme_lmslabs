@@ -1,0 +1,552 @@
+// stylelint-disable max-line-length, declaration-no-important
+// mds-premium.css: LMS Labs premium layer for the Moodle Design System (from the moodle-design-system-premium skill, verified against MDS 5.5.0/5.6.0).
+/* MDS Premium: LMS Labs premium SaaS layer for the Moodle Design System.
+   Load AFTER @moodlehq/design-system CSS. Opt in with class="mds-premium".
+   Dark: data-bs-theme="dark" (Bootstrap / Moodle 5.3 Boost) or class "mds-dark". */
+
+/* 1. Foundation tokens (light) */
+.mds-premium {
+    --mds-bg-surface-default: #fff;
+    --mds-bg-surface-subtle: #f7f8fa;
+    --mds-bg-surface-strong: #eef0f3;
+    --mds-border-subtle: #eceef1;
+    --mds-border-default: #e1e4e8;
+    --mds-border-interactive-secondary-default: #d5d9de;
+    --mds-border-interactive-secondary-hover: #b9bfc6;
+    --mds-text-default: var(--mds-color-gray-900);
+    --mds-text-subtle: #3f464d;
+    --mds-text-muted: var(--mds-color-gray-600);
+    --mds-bg-interactive-primary-default: var(--mds-color-blue-500);
+    --mds-bg-interactive-primary-hover: var(--mds-color-blue-600);
+    --mds-bg-interactive-primary-active: var(--mds-color-blue-700);
+    --lx-page: #f7f8fa;
+    --lx-ring: 0 0 0 3px rgba(15, 108, 191, 0.22);
+    --lx-ring-danger: 0 0 0 3px rgba(202, 49, 32, 0.2);
+    --lx-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --lx-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+    --lx-shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.05);
+    --lx-shadow-lg: 0 12px 24px -6px rgba(16, 24, 40, 0.14), 0 4px 8px -4px rgba(16, 24, 40, 0.06);
+    --lx-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --lx-ease: cubic-bezier(0.2, 0, 0, 1);
+    --lx-fast: 150ms;
+    --lx-base: 200ms;
+    --lx-radius-control: var(--mds-border-radius-md);
+    --lx-radius-card: var(--mds-border-radius-lg);
+    --lx-radius-overlay: var(--mds-border-radius-xl);
+    font-family: var(--mds-font-family-base), 'Noto Sans', system-ui, sans-serif;
+    color: var(--mds-text-default);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* 2. Dark mode (MDS has no dark tokens yet: remap semantics) */
+.mds-premium[data-bs-theme='dark'],
+[data-bs-theme='dark'] .mds-premium,
+.mds-premium.mds-dark {
+    --lx-page: #0e1115;
+    --mds-bg-surface-default: #161a1f;
+    --mds-bg-surface-subtle: #1c2127;
+    --mds-bg-surface-strong: #252b32;
+    --mds-border-subtle: #22282e;
+    --mds-border-default: #2c333a;
+    --mds-border-interactive-secondary-default: #3a424a;
+    --mds-border-interactive-secondary-hover: #4b545d;
+    --mds-border-interactive-secondary-active: #5c666f;
+    --mds-border-interactive-secondary-disabled: #2c333a;
+    --mds-text-default: #e8eaed;
+    --mds-text-emphasis: #fff;
+    --mds-text-subtle: #c4c9cf;
+    --mds-text-muted: #8f959e;
+    --mds-text-inverse: #fff;
+    --mds-text-danger: #e7837a;
+    --mds-bg-interactive-primary-default: #3f89cc;
+    --mds-bg-interactive-primary-hover: #5b9bd5;
+    --mds-bg-interactive-primary-active: #2f78ba;
+    --mds-bg-interactive-primary-disabled: #1f3a55;
+    --mds-bg-interactive-primary-default-light: rgba(63, 137, 204, 0.16);
+    --mds-bg-interactive-secondary-default: #252b32;
+    --mds-bg-interactive-secondary-hover: #2c333a;
+    --mds-bg-interactive-secondary-active: #343b43;
+    --mds-bg-interactive-secondary-disabled: #1c2127;
+    --mds-bg-interactive-danger-default-light: rgba(202, 49, 32, 0.16);
+    --mds-text-link-primary-default: #6fa7d9;
+    --mds-text-link-primary-hover: #9fc4e5;
+    --mds-border-interactive-primary-default: #3f89cc;
+    --mds-focus-default: #6fa7d9;
+    --mds-bg-nav-pill-hover: #22282e;
+    --mds-bg-nav-pill-selected: #2c333a;
+    --mds-bg-nav-pill-pressed: #343b43;
+    --mds-bg-switch-track-default: #3a424a;
+    --mds-bg-switch-track-hover: #4b545d;
+    --mds-bg-switch-thumb-default: #e8eaed;
+    --mds-bg-switch-thumb-hover: #fff;
+    --mds-bg-feedback-secondary-default: #2c333a;
+    --mds-bg-feedback-secondary-subtle: #1c2127;
+    --mds-bg-feedback-secondary-dark: #e8eaed;
+    --mds-text-feedback-secondary: #c4c9cf;
+    --mds-border-feedback-secondary: #2c333a;
+    --mds-bg-feedback-primary-light: rgba(63, 137, 204, 0.12);
+    --mds-border-feedback-primary: rgba(63, 137, 204, 0.35);
+    --mds-text-feedback-primary: #9fc4e5;
+    --mds-bg-feedback-primary-subtle: rgba(63, 137, 204, 0.2);
+    --mds-bg-feedback-success-light: rgba(93, 149, 91, 0.14);
+    --mds-border-feedback-success: rgba(93, 149, 91, 0.4);
+    --mds-text-feedback-success: #aecaad;
+    --mds-bg-feedback-success-subtle: rgba(93, 149, 91, 0.22);
+    --mds-bg-feedback-warning-light: rgba(240, 173, 78, 0.12);
+    --mds-border-feedback-warning: rgba(240, 173, 78, 0.38);
+    --mds-text-feedback-warning: #f6ce95;
+    --mds-bg-feedback-warning-subtle: rgba(240, 173, 78, 0.2);
+    --mds-bg-feedback-danger-light: rgba(202, 49, 32, 0.14);
+    --mds-border-feedback-danger: rgba(223, 131, 121, 0.4);
+    --mds-text-feedback-danger: #eaada6;
+    --mds-bg-feedback-danger-subtle: rgba(202, 49, 32, 0.22);
+    --mds-bg-feedback-info-light: rgba(51, 154, 171, 0.14);
+    --mds-border-feedback-info: rgba(102, 179, 192, 0.4);
+    --mds-text-feedback-info: #99cdd5;
+    --mds-bg-feedback-info-subtle: rgba(51, 154, 171, 0.22);
+    --lx-ring: 0 0 0 3px rgba(111, 167, 217, 0.3);
+    --lx-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --lx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.03);
+    --lx-shadow-md: 0 8px 16px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --lx-shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --lx-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
+}
+
+/* 3. Type */
+.mds-premium :is(h1, h2, h3, .h1, .h2, .h3) {
+    font-weight: var(--mds-font-weight-semibold);
+    letter-spacing: -0.02em;
+}
+.mds-premium :is(h4, h5, h6, .h4, .h5, .h6) {
+    font-weight: var(--mds-font-weight-semibold);
+    letter-spacing: -0.01em;
+}
+
+/* 4. Focus: MDS outline kept, plus a soft halo */
+.mds-premium :is(.mds-btn.btn, .mds-nav-pill, .mds-pagination__page, .mds-pagination__button,
+.mds-favourite-button, .mds-tag--link, .mds-dropdown-item):focus-visible {
+    box-shadow: var(--lx-ring);
+}
+
+/* 5. Buttons */
+.mds-premium .mds-btn.btn {
+    border-radius: var(--lx-radius-control);
+    font-weight: var(--mds-font-weight-medium);
+    transition:
+        background-color var(--lx-fast) var(--lx-ease),
+        border-color var(--lx-fast) var(--lx-ease),
+        color var(--lx-fast) var(--lx-ease),
+        box-shadow var(--lx-fast) var(--lx-ease),
+        transform var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-btn.btn:active:not(:disabled) {
+    transform: translateY(0.5px);
+}
+.mds-premium .mds-btn.mds-btn--size-sm {
+    border-radius: var(--mds-border-radius-sm);
+}
+.mds-premium .mds-btn.mds-btn--icon-only:not(.mds-btn--size-lg) {
+    border-radius: var(--mds-border-radius-pill);
+}
+.mds-premium .mds-btn.btn:not(.btn-secondary, .btn-ghost, .btn-outline-primary, .btn-outline-secondary, .btn-outline-danger):not(:disabled) {
+    box-shadow: var(--lx-shadow-xs), var(--lx-highlight), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.mds-premium .mds-btn.btn.btn-secondary {
+    background-color: var(--mds-bg-surface-default);
+    color: var(--mds-text-default);
+    box-shadow: var(--lx-shadow-xs), inset 0 0 0 1px var(--mds-border-interactive-secondary-default);
+}
+.mds-premium .mds-btn.btn.btn-secondary:hover {
+    background-color: var(--mds-bg-surface-subtle);
+    box-shadow: var(--lx-shadow-xs), inset 0 0 0 1px var(--mds-border-interactive-secondary-hover);
+}
+.mds-premium .mds-btn.btn.btn-secondary:active {
+    background-color: var(--mds-bg-surface-strong);
+}
+.mds-premium .mds-btn.btn.btn-secondary:disabled {
+    background-color: var(--mds-bg-surface-subtle);
+    color: var(--mds-text-muted);
+    box-shadow: inset 0 0 0 1px var(--mds-border-subtle);
+}
+.mds-premium .mds-btn.btn.btn-ghost {
+    color: var(--mds-text-subtle);
+}
+.mds-premium .mds-btn.btn.btn-ghost:hover {
+    background-color: var(--mds-bg-surface-strong);
+    color: var(--mds-text-default);
+}
+.mds-premium .mds-btn.btn.btn-ghost:active {
+    background-color: var(--mds-border-default);
+}
+.mds-premium .mds-btn.btn.btn-outline-primary:hover {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+    color: var(--mds-text-link-primary-default);
+    border-color: var(--mds-bg-interactive-primary-default);
+}
+.mds-premium .mds-btn.btn.btn-outline-primary:active {
+    background-color: var(--mds-bg-feedback-primary-subtle);
+    color: var(--mds-text-link-primary-default);
+}
+.mds-premium .mds-btn.btn.btn-outline-secondary {
+    color: var(--mds-text-default);
+}
+.mds-premium .mds-btn.btn.btn-outline-secondary:hover {
+    background-color: var(--mds-bg-surface-subtle);
+    color: var(--mds-text-default);
+    border-color: var(--mds-border-interactive-secondary-hover);
+}
+.mds-premium .mds-btn.btn.btn-outline-secondary:active {
+    background-color: var(--mds-bg-surface-strong);
+    color: var(--mds-text-default);
+}
+.mds-premium .mds-btn.btn.btn-outline-danger:hover {
+    background-color: var(--mds-bg-interactive-danger-default-light);
+    color: var(--mds-text-danger);
+    border-color: var(--mds-bg-interactive-danger-default);
+}
+.mds-premium .mds-btn.btn.btn-outline-danger:active {
+    background-color: var(--mds-bg-feedback-danger-subtle);
+    color: var(--mds-text-danger);
+}
+.mds-premium .mds-btn.btn.btn-danger:focus-visible,
+.mds-premium .mds-btn.btn.btn-outline-danger:focus-visible {
+    box-shadow: var(--lx-ring-danger);
+}
+
+/* 6. Fields (42px kept) */
+.mds-premium .mds-input .mds-input-field-wrapper,
+.mds-premium .mds-select .mds-select-field,
+.mds-premium .mds-textarea .mds-textarea-field {
+    border-radius: var(--lx-radius-control);
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-interactive-secondary-default);
+    box-shadow: var(--lx-shadow-xs);
+    transition: border-color var(--lx-fast) var(--lx-ease), box-shadow var(--lx-fast) var(--lx-ease), background-color var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-input .mds-input-field-wrapper:hover,
+.mds-premium .mds-select .mds-select-field:hover:not(:disabled):not(:focus),
+.mds-premium .mds-textarea .mds-textarea-field:hover:not(:disabled):not(:focus) {
+    border-color: var(--mds-border-interactive-secondary-hover);
+}
+.mds-premium .mds-input .mds-input-field-wrapper:focus-within,
+.mds-premium .mds-select .mds-select-field:focus,
+.mds-premium .mds-textarea .mds-textarea-field:focus {
+    outline: none;
+    border-color: var(--mds-border-interactive-primary-default);
+    box-shadow: var(--lx-ring);
+}
+.mds-premium .mds-input .mds-input-field-wrapper:has(.is-invalid),
+.mds-premium .mds-select .mds-select-field.is-invalid,
+.mds-premium .mds-textarea .mds-textarea-field.is-invalid {
+    border-color: var(--mds-border-interactive-danger-default);
+}
+.mds-premium .mds-input .mds-input-field-wrapper:has(.is-invalid):focus-within,
+.mds-premium .mds-select .mds-select-field.is-invalid:focus,
+.mds-premium .mds-textarea .mds-textarea-field.is-invalid:focus {
+    box-shadow: var(--lx-ring-danger);
+}
+.mds-premium .mds-input .mds-input-field-wrapper:has(:disabled),
+.mds-premium .mds-select .mds-select-field:disabled,
+.mds-premium .mds-textarea .mds-textarea-field:disabled {
+    background-color: var(--mds-bg-surface-subtle);
+    box-shadow: none;
+    border-color: var(--mds-border-default);
+}
+.mds-premium :is(.mds-input-label, .mds-select-label, .mds-textarea-label) {
+    color: var(--mds-text-default);
+}
+.mds-premium .mds-input .mds-input-field,
+.mds-premium .mds-select .mds-select-field,
+.mds-premium .mds-textarea .mds-textarea-field {
+    color: var(--mds-text-default);
+}
+
+/* 7. Checkbox, radio, switch, choicebox */
+.mds-premium :is(.mds-checkbox .mds-checkbox-input, .mds-radio .mds-radio-input) {
+    border-color: var(--mds-border-interactive-secondary-default);
+    box-shadow: var(--lx-shadow-xs);
+    transition: background-color var(--lx-fast) var(--lx-ease), border-color var(--lx-fast) var(--lx-ease), box-shadow var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-checkbox .mds-checkbox-input {
+    border-radius: 5px;
+}
+.mds-premium :is(.mds-checkbox .mds-checkbox-input, .mds-radio .mds-radio-input):hover:not(:disabled) {
+    border-color: var(--mds-bg-interactive-primary-default);
+}
+.mds-premium :is(.mds-checkbox .mds-checkbox-input, .mds-radio .mds-radio-input):focus-visible {
+    box-shadow: var(--lx-ring);
+}
+.mds-premium :is(.mds-checkbox .mds-checkbox-input, .mds-radio .mds-radio-input).is-invalid:focus-visible {
+    box-shadow: var(--lx-ring-danger);
+}
+.mds-premium .mds-switch-track {
+    box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.12);
+}
+.mds-premium .mds-switch-thumb {
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.25);
+}
+.mds-premium .mds-switch-input:not(:disabled) + .mds-switch-control .mds-switch-track,
+.mds-premium .mds-switch-input:not(:disabled) + .mds-switch-control .mds-switch-thumb {
+    transition: background-color var(--lx-base) var(--lx-ease), transform var(--lx-base) var(--lx-ease);
+}
+.mds-premium .mds-switch-input:focus-visible + .mds-switch-control .mds-switch-focus-ring {
+    box-shadow: var(--lx-ring);
+}
+.mds-premium .mds-switch-label {
+    color: var(--mds-text-default);
+}
+.mds-premium .mds-choicebox {
+    border-radius: var(--lx-radius-card);
+    background-color: var(--mds-bg-surface-default);
+    border-color: var(--mds-border-default);
+    box-shadow: var(--lx-shadow-xs);
+    padding: var(--mds-spacing-sm) var(--mds-spacing-md);
+    transition: border-color var(--lx-fast) var(--lx-ease), box-shadow var(--lx-fast) var(--lx-ease), background-color var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-choicebox-input:not(:disabled):not(:checked) + .mds-choicebox:hover {
+    border-color: var(--mds-border-interactive-secondary-hover);
+    box-shadow: var(--lx-shadow-sm);
+}
+.mds-premium .mds-choicebox-input:checked + .mds-choicebox {
+    background-color: var(--mds-bg-interactive-primary-default-light);
+    border-color: var(--mds-bg-interactive-primary-default);
+    box-shadow: 0 0 0 1px var(--mds-bg-interactive-primary-default);
+}
+.mds-premium .mds-choicebox-input:focus-visible + .mds-choicebox {
+    box-shadow: var(--lx-ring);
+}
+
+/* 8. Feedback */
+.mds-premium .mds-alert {
+    border-radius: var(--lx-radius-card);
+    box-shadow: var(--lx-shadow-xs);
+}
+.mds-premium .mds-alert-title {
+    font-weight: var(--mds-font-weight-semibold);
+}
+.mds-premium .mds-badge[class] {
+    border-radius: var(--mds-border-radius-sm);
+    letter-spacing: 0.01em;
+}
+.mds-premium .mds-badge[class].mds-badge--pill {
+    border-radius: var(--mds-border-radius-pill);
+}
+.mds-premium .mds-badge[class]:not(.mds-badge--subtle) {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.mds-premium .mds-badge[class].mds-badge--warning:not(.mds-badge--subtle) {
+    color: var(--mds-color-yellow-800);
+}
+.mds-premium .mds-progress-bar-track.progress {
+    background-color: var(--mds-bg-surface-strong);
+}
+.mds-premium .mds-progress-bar-fill.progress-bar {
+    border-radius: var(--mds-border-radius-pill);
+    transition: width 400ms var(--lx-ease);
+}
+.mds-premium .mds-progress-bar-title {
+    color: var(--mds-text-default);
+}
+.mds-premium .mds-tooltip__content {
+    border-radius: var(--mds-border-radius-sm);
+    box-shadow: var(--lx-shadow-md);
+    padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
+}
+.mds-premium .mds-tooltip__bubble {
+    transition: opacity var(--lx-fast) var(--lx-ease);
+}
+
+/* 9. Navigation */
+.mds-premium .mds-nav-pill {
+    transition: background-color var(--lx-fast) var(--lx-ease), color var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-nav-pill--selected {
+    background-color: var(--mds-bg-surface-default);
+    box-shadow: var(--lx-shadow-sm), inset 0 0 0 1px var(--mds-border-subtle);
+}
+.mds-premium .mds-pagination__page,
+.mds-premium .mds-pagination__button {
+    border-radius: var(--mds-border-radius-sm);
+    color: var(--mds-text-subtle);
+    transition: background-color var(--lx-fast) var(--lx-ease), color var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-pagination__page:hover:not(:disabled),
+.mds-premium .mds-pagination__button:hover:not(:disabled) {
+    background-color: var(--mds-bg-surface-strong);
+    color: var(--mds-text-default);
+}
+.mds-premium .mds-pagination__page[data-current='true'] {
+    color: var(--mds-text-inverse);
+    box-shadow: var(--lx-shadow-xs), var(--lx-highlight);
+    font-weight: var(--mds-font-weight-medium);
+}
+.mds-premium .mds-pagination--grouped .mds-pagination__button {
+    box-shadow: var(--lx-shadow-xs);
+    border-color: var(--mds-border-interactive-secondary-default);
+    background: var(--mds-bg-surface-default);
+}
+.mds-premium .mds-link[class] {
+    text-underline-offset: 3px;
+    transition: color var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-link[class]:hover .mds-link__icon {
+    transform: translateX(2px);
+}
+
+/* 10. Overlays */
+.mds-premium .mds-dropdown-menu {
+    border-radius: var(--lx-radius-card);
+    border-color: var(--mds-border-default);
+    box-shadow: var(--lx-shadow-lg);
+    padding: var(--mds-spacing-xxs);
+    animation: lx-pop var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-dropdown-menu:focus,
+.mds-premium .mds-dropdown-menu:focus-visible {
+    outline: none;
+}
+.mds-premium .mds-dropdown-item {
+    border-radius: var(--mds-border-radius-sm);
+    transition: background-color 100ms var(--lx-ease);
+}
+.mds-premium .mds-dropdown-item--action:hover:not(:disabled):not([aria-disabled='true']),
+.mds-premium .mds-dropdown-item--select:hover:not(:disabled):not([aria-disabled='true']),
+.mds-premium .mds-dropdown-item--expandable:hover:not(:disabled):not([aria-disabled='true']),
+.mds-premium .mds-dropdown-item--multiselect:hover:not([aria-disabled='true']) {
+    background-color: var(--mds-bg-surface-strong);
+    color: var(--mds-text-default);
+}
+.mds-premium .mds-dropdown-item--action.mds-dropdown-item--danger:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--mds-bg-interactive-danger-default-light);
+    color: var(--mds-text-danger);
+}
+.mds-premium .mds-dropdown-trigger--open.btn.btn:is(.btn-secondary, .btn-ghost, .btn-outline-secondary) {
+    background-color: var(--mds-bg-surface-strong);
+    color: var(--mds-text-default);
+    border-color: var(--mds-border-interactive-secondary-hover);
+    box-shadow: var(--lx-shadow-xs), inset 0 0 0 1px var(--mds-border-interactive-secondary-hover);
+}
+
+@keyframes lx-pop {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 11. Identity */
+.mds-premium .mds-avatar {
+    box-shadow: 0 0 0 2px var(--mds-bg-surface-default);
+}
+.mds-premium .mds-avatar:not(:has(img)) {
+    background: linear-gradient(135deg, var(--mds-color-blue-100), var(--mds-color-indigo-100));
+    color: var(--mds-color-blue-800);
+    font-weight: var(--mds-font-weight-semibold);
+}
+.mds-premium .mds-tag[class] {
+    box-shadow: var(--lx-shadow-xs);
+}
+.mds-premium .mds-tag[class].mds-tag--link {
+    transition: background-color var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-favourite-button {
+    box-shadow: var(--lx-shadow-xs), inset 0 0 0 1px var(--mds-border-subtle);
+}
+.mds-premium .mds-favourite-button--selected {
+    color: var(--mds-color-yellow-500);
+}
+.mds-premium .mds-activity-icon--default,
+.mds-premium .mds-activity-icon--large {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+.mds-premium .mds-close-button.btn-close {
+    border-radius: var(--mds-border-radius-sm);
+    transition: background-color var(--lx-fast) var(--lx-ease), color var(--lx-fast) var(--lx-ease);
+}
+.mds-premium .mds-close-button.btn-close:hover {
+    background-color: var(--mds-bg-surface-strong);
+}
+
+/* 12. Page shell (LMS Labs patterns, not MDS components) */
+.mds-premium .lx-page {
+    background: var(--lx-page);
+    min-height: 100vh;
+}
+.mds-premium .lx-card {
+    background: var(--mds-bg-surface-default);
+    border: 1px solid var(--mds-border-default);
+    border-radius: var(--lx-radius-card);
+    box-shadow: var(--lx-shadow-sm);
+    padding: var(--mds-spacing-lg);
+}
+.mds-premium .lx-card--interactive {
+    transition: box-shadow var(--lx-base) var(--lx-ease), transform var(--lx-base) var(--lx-ease), border-color var(--lx-base) var(--lx-ease);
+}
+.mds-premium .lx-card--interactive:hover {
+    box-shadow: var(--lx-shadow-md);
+    transform: translateY(-1px);
+    border-color: var(--mds-border-interactive-secondary-default);
+}
+.mds-premium .lx-eyebrow {
+    font-size: 0.75rem;
+    font-weight: var(--mds-font-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mds-text-muted);
+}
+.mds-premium .lx-stat {
+    font-size: var(--mds-font-size-headings-2);
+    font-weight: var(--mds-font-weight-semibold);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.mds-premium .lx-divider {
+    height: 1px;
+    background: var(--mds-border-subtle);
+    border: 0;
+    margin: var(--mds-spacing-lg) 0;
+}
+.mds-premium .lx-skeleton {
+    background: linear-gradient(90deg, var(--mds-bg-surface-strong) 25%, var(--mds-bg-surface-subtle) 50%, var(--mds-bg-surface-strong) 75%);
+    background-size: 200% 100%;
+    animation: lx-shimmer 1.4s linear infinite;
+    border-radius: var(--mds-border-radius-sm);
+}
+
+@keyframes lx-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* 13. Fixes for MDS defaults */
+.mds-premium :is(.mds-checkbox, .mds-radio) .form-check-label,
+.mds-premium :is(.mds-checkbox-label, .mds-radio-label) {
+    text-align: start;
+    justify-self: start;
+}
+.mds-premium[data-bs-theme='dark'] .mds-switch-input:checked + .mds-switch-control .mds-switch-thumb,
+[data-bs-theme='dark'] .mds-premium .mds-switch-input:checked + .mds-switch-control .mds-switch-thumb,
+.mds-premium.mds-dark .mds-switch-input:checked + .mds-switch-control .mds-switch-thumb {
+    background-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mds-premium *,
+    .mds-premium *::before,
+    .mds-premium *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

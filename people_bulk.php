@@ -34,15 +34,18 @@ $context = context_system::instance();
 $action = required_param('action', PARAM_ALPHA);
 $userids = array_filter(array_map('intval', optional_param_array('users', [], PARAM_INT)));
 $return = new moodle_url(required_param('returnurl', PARAM_LOCALURL));
-// "Select all matching": rebuild the People filters from the page and take every match.
+// The "Select all matching" action: rebuild the People filters from the page and take every match.
 if (optional_param('allmatching', 0, PARAM_BOOL)) {
     parse_str(optional_param('filterquery', '', PARAM_TEXT), $filters);
     \theme_lmslabs\local\filterbar::$inject = $filters;
     $courses = array_map('intval', (array)($filters['f_course'] ?? []));
     $fb = new \theme_lmslabs\local\filterbar(
-        'people', new moodle_url('/theme/lmslabs/bulk.php'),
-        \theme_lmslabs\local\people::pills($courses), \theme_lmslabs\local\people::quick_cards(),
-        \theme_lmslabs\local\people::sorts(), true
+        'people',
+        new moodle_url('/theme/lmslabs/bulk.php'),
+        \theme_lmslabs\local\people::pills($courses),
+        \theme_lmslabs\local\people::quick_cards(),
+        \theme_lmslabs\local\people::sorts(),
+        true
     );
     $userids = \theme_lmslabs\local\people::ids($fb);
     \theme_lmslabs\local\filterbar::$inject = null;
@@ -52,9 +55,10 @@ if (!$userids) {
 }
 // Never act on the guest user, a site admin (unless you are one), or yourself for suspension.
 $userids = array_filter(
-    $userids, function ($id) use ($USER, $CFG) {
-    return $id != $CFG->siteguest && (is_siteadmin() || !is_siteadmin($id));
-}
+    $userids,
+    function ($id) use ($USER, $CFG) {
+        return $id != $CFG->siteguest && (is_siteadmin() || !is_siteadmin($id));
+    }
 );
 
 $done = 0;
@@ -164,8 +168,15 @@ switch ($action) {
         fputcsv($out, $fields);
         foreach (array_chunk($userids, 500) as $chunk) {
             [$in, $p] = $DB->get_in_or_equal($chunk);
-            foreach ($DB->get_records_select('user', "id $in AND deleted = 0", $p, 'lastname, firstname',
-                    implode(',', array_merge(['id'], $fields))) as $u) {
+            foreach (
+                $DB->get_records_select(
+                    'user',
+                    "id $in AND deleted = 0",
+                    $p,
+                    'lastname, firstname',
+                    implode(',', array_merge(['id'], $fields))
+                ) as $u
+            ) {
                 $row = [];
                 foreach ($fields as $f) {
                     $row[] = $f === 'lastaccess' ? ($u->lastaccess ? date('Y-m-d H:i', $u->lastaccess) : '') : $u->$f;
@@ -179,7 +190,9 @@ switch ($action) {
         require_capability('moodle/user:delete', $context);
         if (optional_param('confirm', '', PARAM_TEXT) !== 'DELETE') {
             redirect(
-                $return, get_string('bk_delete_confirm', 'theme_lmslabs'), null,
+                $return,
+                get_string('bk_delete_confirm', 'theme_lmslabs'),
+                null,
                 \core\output\notification::NOTIFY_WARNING
             );
         }
@@ -195,7 +208,7 @@ switch ($action) {
         $message = get_string('bk_deleted', 'theme_lmslabs', $done);
         break;
     case 'moodle':
-        // "More actions" from People: open Bulk user actions with the same filters and these people ticked.
+        // The "More actions" menu in People: open Bulk user actions with the same filters and these people ticked.
         require_capability('moodle/user:update', $context);
         $SESSION->theme_lmslabs_bulksel = array_values($userids);
         $target = new moodle_url('/theme/lmslabs/bulk.php', $return->params());

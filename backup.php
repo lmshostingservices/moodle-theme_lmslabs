@@ -50,7 +50,8 @@ $prefs += ['kind' => 'course', 'questionbank' => 1, 'badges' => 1, 'calendar_eve
 // Delete one of the listed backups.
 if (($del = optional_param('delete', '', PARAM_ALPHANUM)) && confirm_sesskey()) {
     $file = $fs->get_file_by_hash($del);
-    $mine = $file && $file->get_contextid() == $userctx->id && $file->get_component() === 'user' && $file->get_filearea() === 'backup';
+    $mine = $file && $file->get_contextid() == $userctx->id && $file->get_component() === 'user'
+        && $file->get_filearea() === 'backup';
     $coursefile = $file && $file->get_contextid() == $ctx->id && $file->get_component() === 'backup' && $canmanage;
     if ($mine || $coursefile) {
         $file->delete();
@@ -65,8 +66,12 @@ if (data_submitted() && confirm_sesskey() && optional_param('make', 0, PARAM_BOO
     $kind = optional_param('kind', 'course', PARAM_ALPHA) === 'all' && $canusers ? 'all' : 'course';
     $prefs = ['kind' => $kind];
     $bc = new backup_controller(
-        backup::TYPE_1COURSE, $course->id, backup::FORMAT_MOODLE, backup::INTERACTIVE_NO,
-        backup::MODE_GENERAL, $USER->id
+        backup::TYPE_1COURSE,
+        $course->id,
+        backup::FORMAT_MOODLE,
+        backup::INTERACTIVE_NO,
+        backup::MODE_GENERAL,
+        $USER->id
     );
     $plan = $bc->get_plan();
     $set = function ($name, $value) use ($plan) {
@@ -84,8 +89,11 @@ if (data_submitted() && confirm_sesskey() && optional_param('make', 0, PARAM_BOO
         $set($opt, $prefs[$opt]);
     }
     $filename = backup_plan_dbops::get_default_backup_filename(
-        backup::FORMAT_MOODLE, backup::TYPE_1COURSE, $course->id,
-        $kind === 'all', false
+        backup::FORMAT_MOODLE,
+        backup::TYPE_1COURSE,
+        $course->id,
+        $kind === 'all',
+        false
     );
     $set('filename', $filename);
     $bc->execute_plan();
@@ -95,7 +103,9 @@ if (data_submitted() && confirm_sesskey() && optional_param('make', 0, PARAM_BOO
     $made = $results['backup_destination'] ?? null;
     redirect(
         new moodle_url($url, $made ? ['made' => $made->get_pathnamehash()] : []),
-        get_string('bk_made', 'theme_lmslabs'), null, \core\output\notification::NOTIFY_SUCCESS
+        get_string('bk_made', 'theme_lmslabs'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
     );
 }
 
@@ -125,7 +135,12 @@ foreach ($areas as [$cid, $component, $area, $kind, $deletable]) {
             'kindclass' => $kind,
             'isnew' => $hash === $made,
             'download' => moodle_url::make_pluginfile_url(
-                $cid, $component, $area, null, $f->get_filepath(), $f->get_filename(),
+                $cid,
+                $component,
+                $area,
+                null,
+                $f->get_filepath(),
+                $f->get_filename(),
                 true
             )->out(false),
             'restore' => (new moodle_url('/theme/lmslabs/restore.php', ['id' => $course->id, 'file' => $hash]))->out(false),
@@ -134,9 +149,10 @@ foreach ($areas as [$cid, $component, $area, $kind, $deletable]) {
     }
 }
 usort(
-    $files, function ($a, $b) {
-    return $b['ts'] <=> $a['ts'];
-}
+    $files,
+    function ($a, $b) {
+        return $b['ts'] <=> $a['ts'];
+    }
 );
 
 $auto = get_config('backup');

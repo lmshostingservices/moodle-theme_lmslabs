@@ -27,7 +27,7 @@
         <div><h2>{{#str}}cb_heading, theme_lmslabs{{/str}}</h2><p class="ll-muted">{{summary}}</p></div>
         <div class="ll-cb-headact">
             <a class="ll-pill" href="{{mybadgesurl}}">{{{i.trophy}}}<span>{{#str}}cb_mine, theme_lmslabs{{/str}}</span></a>
-            {{#cancreate}}<button type="button" class="btn btn-primary ll-btn-icon" data-cb="opennew" data-ll-tip="{{#str}}cb_new_tip, theme_lmslabs{{/str}}">{{{i.plus}}}<span>{{#str}}cb_new, theme_lmslabs{{/str}}</span></button>{{/cancreate}}
+            {{#cancreate}}<button type="button" class="mds-btn btn btn-primary ll-btn-icon" data-cb="opennew" data-ll-tip="{{#str}}cb_new_tip, theme_lmslabs{{/str}}">{{{i.plus}}}<span>{{#str}}cb_new, theme_lmslabs{{/str}}</span></button>{{/cancreate}}
         </div>
     </section>
 
@@ -52,7 +52,7 @@
             <div class="ll-cb-foot">
                 <span class="ll-cb-count" data-ll-tip="{{#str}}cb_awarded_tip, theme_lmslabs{{/str}}">{{{i.users}}}{{#str}}cb_awarded_n, theme_lmslabs, {{awarded}}{{/str}}</span>
                 <span class="ll-cb-links">
-                    {{#canaward}}<button type="button" class="btn btn-secondary btn-sm" data-cb="openaward" data-badge="{{id}}" data-name="{{name}}">{{#str}}cb_award, theme_lmslabs{{/str}}</button>{{/canaward}}
+                    {{#canaward}}<button type="button" class="mds-btn btn btn-secondary btn-sm mds-btn--size-sm" data-cb="openaward" data-badge="{{id}}" data-name="{{name}}">{{#str}}cb_award, theme_lmslabs{{/str}}</button>{{/canaward}}
                     <a class="ll-iconbtn" href="{{editurl}}" title="{{#str}}cb_edit, theme_lmslabs{{/str}}" aria-label="{{#str}}cb_edit, theme_lmslabs{{/str}}">{{{i.settings}}}</a>
                 </span>
             </div>
@@ -62,7 +62,7 @@
     {{/hascards}}
     {{^hascards}}
     <div class="ll-empty ll-empty-flat"><div class="ll-empty-ico">{{{i.award}}}</div><h2>{{#str}}cb_none, theme_lmslabs{{/str}}</h2><p>{{#str}}cb_none_desc, theme_lmslabs{{/str}}</p>
-        {{#cancreate}}<button type="button" class="btn btn-primary ll-btn-icon" data-cb="opennew">{{{i.plus}}}<span>{{#str}}cb_new, theme_lmslabs{{/str}}</span></button>{{/cancreate}}</div>
+        {{#cancreate}}<button type="button" class="mds-btn btn btn-primary ll-btn-icon" data-cb="opennew">{{{i.plus}}}<span>{{#str}}cb_new, theme_lmslabs{{/str}}</span></button>{{/cancreate}}</div>
     {{/hascards}}
 
     {{#cancreate}}
@@ -78,7 +78,7 @@
             <label class="ll-f"><span data-ll-tip="{{#str}}cb_image_tip, theme_lmslabs{{/str}}">{{#str}}cb_image, theme_lmslabs{{/str}}</span><input type="file" class="form-control" name="image" accept="image/png,image/jpeg,image/gif"></label>
             <label class="ll-chipcheck"><input type="checkbox" name="live" value="1" checked><span data-ll-tip="{{#str}}cb_live_tip, theme_lmslabs{{/str}}">{{#str}}cb_live_now, theme_lmslabs{{/str}}</span></label>
             <p class="ll-cb-error" data-cb-error hidden></p>
-            <div class="ll-ib-modalfoot"><button type="submit" class="btn btn-primary">{{#str}}cb_create, theme_lmslabs{{/str}}</button></div>
+            <div class="ll-ib-modalfoot"><button type="submit" class="mds-btn btn btn-primary">{{#str}}cb_create, theme_lmslabs{{/str}}</button></div>
         </form>
     </div>
     {{/cancreate}}
@@ -88,7 +88,7 @@
             <header><h3 data-cb-awardtitle>{{#str}}cb_award, theme_lmslabs{{/str}}</h3><button type="button" class="ll-iconbtn" data-cb="close" aria-label="{{#str}}closebuttontitle{{/str}}">{{{i.x}}}</button></header>
             <div class="ll-ib-search">{{{i.search}}}<input type="search" placeholder="{{#str}}pt_findperson, theme_lmslabs{{/str}}" aria-label="{{#str}}pt_findperson, theme_lmslabs{{/str}}" data-cb-find></div>
             <ul class="ll-ib-people" data-cb-people></ul>
-            <div class="ll-ib-modalfoot"><button type="button" class="btn btn-primary" data-cb="doaward">{{#str}}cb_award_sel, theme_lmslabs{{/str}}</button></div>
+            <div class="ll-ib-modalfoot"><button type="button" class="mds-btn btn btn-primary" data-cb="doaward">{{#str}}cb_award_sel, theme_lmslabs{{/str}}</button></div>
         </div>
     </div>
     {{/canaward}}

@@ -51,7 +51,8 @@ $PAGE->set_heading(fullname($user));
 $PAGE->add_body_class('ll-profilepage');
 
 $details = compat::user_details(
-    $user, ['email', 'city', 'country', 'description', 'firstaccess', 'lastaccess',
+    $user,
+    ['email', 'city', 'country', 'description', 'firstaccess', 'lastaccess',
     'institution', 'department', 'phone1', 'phone2', 'customfields', 'interests', 'profileimageurl']
 ) ?? [];
 
@@ -72,7 +73,8 @@ foreach (enrol_get_all_users_courses($user->id, true, 'id, fullname, shortname, 
         'role' => $roles ? role_get_name(reset($roles), $ctx) : '',
         'progress' => $pct === null ? null : (int)round($pct),
         'gradesurl' => ($isme || $teaches) ? (new moodle_url(
-            '/grade/report/user/index.php', ['id' => $c->id,
+            '/grade/report/user/index.php',
+            ['id' => $c->id,
             'userid' => $user->id]
         ))->out(false) : null,
         'image' => \theme_lmslabs\local\courseimage::url($c),
@@ -101,13 +103,15 @@ $add('phone', get_string('phone1'), $details['phone1'] ?? '', !empty($details['p
 $add('phone', get_string('phone2'), $details['phone2'] ?? '', !empty($details['phone2']) ? 'tel:' . $details['phone2'] : null);
 $add('briefcase', get_string('institution'), $details['institution'] ?? '');
 $add('users-round', get_string('department'), $details['department'] ?? '');
-$place = trim(($details['city'] ?? '') . (!empty($details['country']) ? ', ' . get_string($details['country'], 'countries') : ''), ', ');
+$place = trim(($details['city'] ?? '') . (!empty($details['country']) ? ', ' . get_string($details['country'], 'countries')
+    : ''), ', ');
 $add('map-pin', get_string('pf_location', 'theme_lmslabs'), $place);
 foreach ($details['customfields'] ?? [] as $cf) {
     $add('list', format_string($cf['name']), trim(strip_tags((string)($cf['displayvalue'] ?? $cf['value'] ?? ''))));
 }
 
-$canedit = ($isme && has_capability('moodle/user:editownprofile', $usercontext)) || (!$isme && has_capability('moodle/user:update', $sys));
+$canedit = ($isme && has_capability('moodle/user:editownprofile', $usercontext)) || (!$isme
+    && has_capability('moodle/user:update', $sys));
 $actions = [];
 if (!$isme && !empty($CFG->messaging)) {
     $actions[] = ['label' => get_string('message', 'message'), 'icon' => icons::svg('send'), 'primary' => true,
@@ -116,7 +120,8 @@ if (!$isme && !empty($CFG->messaging)) {
 if ($canedit) {
     $actions[] = ['label' => get_string('editmyprofile'), 'icon' => icons::svg('pencil'),
         'url' => ($isme ? new moodle_url('/user/edit.php') : new moodle_url(
-            '/user/editadvanced.php', ['id' => $user->id,
+            '/user/editadvanced.php',
+            ['id' => $user->id,
             'course' => SITEID]
         ))->out(false)];
 }
@@ -126,7 +131,8 @@ if ($isme) {
 }
 if (!$isme && has_capability('moodle/user:loginas', $sys) && !is_siteadmin($user)) {
     $actions[] = ['label' => get_string('loginas'), 'icon' => icons::svg('log-in'),
-        'url' => (new moodle_url('/course/loginas.php', ['id' => SITEID, 'user' => $user->id, 'sesskey' => sesskey()]))->out(false)];
+        'url' => (new moodle_url('/course/loginas.php', ['id' => SITEID, 'user' => $user->id,
+            'sesskey' => sesskey()]))->out(false)];
 }
 
 $data = [
@@ -136,14 +142,17 @@ $data = [
     'isme' => $isme,
     'online' => $user->lastaccess > time() - 300,
     'lastaccess' => $user->lastaccess ? get_string(
-        'pr_lastseen', 'theme_lmslabs',
+        'pr_lastseen',
+        'theme_lmslabs',
         implode(' ', array_slice(explode(' ', format_time(time() - $user->lastaccess)), 0, 2))
     ) : get_string('never'),
     'since' => $user->firstaccess ? get_string(
-        'pr_since', 'theme_lmslabs', userdate(
-        $user->firstaccess,
-        get_string('strftimemonthyear', 'langconfig')
-    )
+        'pr_since',
+        'theme_lmslabs',
+        userdate(
+            $user->firstaccess,
+            get_string('strftimemonthyear', 'langconfig')
+        )
     ) : '',
     'description' => !empty($details['description']) ? format_text($details['description'], FORMAT_HTML) : '',
     'interests' => array_map(function ($t) {

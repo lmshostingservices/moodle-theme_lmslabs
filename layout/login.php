@@ -39,7 +39,7 @@ $templatecontext = [
     'output' => $OUTPUT,
     'accentcss' => theme_lmslabs_accent_css(),
     'fontcss' => theme_lmslabs_font()[1],
-    'bodyattributes' => $OUTPUT->body_attributes(['ll-login']),
+    'bodyattributes' => $OUTPUT->body_attributes(['ll-login', 'mds-premium']),
     'year' => userdate(time(), '%Y'),
 ];
 

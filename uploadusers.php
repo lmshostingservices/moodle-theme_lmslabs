@@ -131,12 +131,15 @@ if ($iid && data_submitted() && confirm_sesskey() && optional_param('run', 0, PA
     if (!$columns) {
         redirect($url, get_string('uu_expired', 'theme_lmslabs'), null, \core\output\notification::NOTIFY_ERROR);
     }
-    $known = array_merge(['username', 'password', 'firstname', 'lastname', 'email', 'auth', 'suspended', 'city', 'country',
+    $known = array_merge(
+        ['username', 'password', 'firstname', 'lastname', 'email', 'auth', 'suspended', 'city', 'country',
         'lang', 'timezone', 'idnumber', 'institution', 'department', 'phone1', 'phone2', 'address', 'description',
         'deleted', 'oldusername', 'theme', 'maildisplay', 'mailformat', 'emailstop', 'autosubscribe', 'maildigest'],
         array_map(function ($f) {
             return 'profile_field_' . $f->shortname;
-        }, $DB->get_records('user_info_field', null, '', 'id, shortname')));
+        },
+        $DB->get_records('user_info_field', null, '', 'id, shortname'))
+    );
     $isknown = function ($c) use ($known) {
         $c = core_text::strtolower($c);
         return in_array($c, $known) || preg_match('/^(course|group|type|role|enrolperiod|enrolstatus|cohort|sysrole)\d+$/', $c) ||
@@ -172,9 +175,10 @@ if ($iid && data_submitted() && confirm_sesskey() && optional_param('run', 0, PA
         'missing' => $missing,
         'hasmissing' => (bool)$missing,
         'hasunknown' => (bool)array_filter(
-            $cols, function ($c) {
-            return !$c['known'];
-        }
+            $cols,
+            function ($c) {
+                return !$c['known'];
+            }
         ),
         'headers' => array_map(function ($c) {
             return ['name' => $c];

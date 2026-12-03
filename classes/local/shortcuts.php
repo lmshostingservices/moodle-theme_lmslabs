@@ -267,7 +267,8 @@ class shortcuts {
             'hasdefault' => self::defaults($audience) ? 1 : 0,
             'ownset' => self::own() !== null ? 1 : 0,
             'canmanage' => $canmanage ? 1 : 0,
-            'defaults' => $canmanage ? ['teacher' => $mark(self::defaults('teacher')), 'student' => $mark(self::defaults('student'))] : null,
+            'defaults' => $canmanage ? ['teacher' => $mark(self::defaults('teacher')),
+                'student' => $mark(self::defaults('student'))] : null,
             'bar' => self::bar($page, $catalogue),
         ];
     }

@@ -85,7 +85,8 @@ class calendar {
             $done = false;
             if ($isdue && !empty($e->modulename) && !empty($cm)) {
                 $done = (bool)$DB->get_field(
-                    'course_modules_completion', 'completionstate',
+                    'course_modules_completion',
+                    'completionstate',
                     ['coursemoduleid' => $cm->id, 'userid' => $user->id]
                 );
             }
@@ -108,9 +109,10 @@ class calendar {
             ];
         }
         usort(
-            $out, function ($a, $b) {
-            return $a['start'] <=> $b['start'];
-        }
+            $out,
+            function ($a, $b) {
+                return $a['start'] <=> $b['start'];
+            }
         );
         return $out;
     }
@@ -124,12 +126,13 @@ class calendar {
         global $USER, $CFG;
         require_once($CFG->dirroot . '/calendar/lib.php');
         $ics = new moodle_url(
-            '/calendar/export_execute.php', [
+            '/calendar/export_execute.php',
+            [
             'userid' => $USER->id,
             'authtoken' => calendar_get_export_token($USER),
             'preset_what' => 'all',
             'preset_time' => 'recentupcoming',
-        ]
+            ]
         );
         $url = $ics->out(false);
         $webcal = preg_replace('#^https?://#', 'webcal://', $url);

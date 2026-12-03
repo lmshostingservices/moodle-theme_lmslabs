@@ -34,16 +34,19 @@ require_capability('theme/lmslabs:manageprograms', context_system::instance());
 $cat = core_course_category::get(required_param('category', PARAM_INT));
 $courses = $DB->get_records('course', ['category' => $cat->id], 'sortorder ASC', 'id');
 $id = programs::save(
-    0, [
+    0,
+    [
     'name' => $cat->get_formatted_name(),
     'description' => '',
     'audience' => ['everyone' => false, 'match' => 'any', 'categories' => [$cat->id]],
     'default' => array_map(function ($c) {
         return ['id' => $c->id];
     }, array_values($courses)),
-]
+    ]
 );
 redirect(
     new moodle_url('/theme/lmslabs/program.php', ['id' => $id]),
-    get_string('cm_programmade', 'theme_lmslabs', $cat->get_formatted_name()), null, \core\output\notification::NOTIFY_SUCCESS
+    get_string('cm_programmade', 'theme_lmslabs', $cat->get_formatted_name()),
+    null,
+    \core\output\notification::NOTIFY_SUCCESS
 );

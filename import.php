@@ -48,8 +48,12 @@ if (data_submitted() && confirm_sesskey() && ($from = optional_param('from', 0, 
     raise_memory_limit(MEMORY_EXTRA);
     $replace = optional_param('replace', 0, PARAM_BOOL);
     $bc = new backup_controller(
-        backup::TYPE_1COURSE, $source->id, backup::FORMAT_MOODLE, backup::INTERACTIVE_NO,
-        backup::MODE_IMPORT, $USER->id
+        backup::TYPE_1COURSE,
+        $source->id,
+        backup::FORMAT_MOODLE,
+        backup::INTERACTIVE_NO,
+        backup::MODE_IMPORT,
+        $USER->id
     );
     $bc->execute_plan();
     $backupid = $bc->get_backupid();
@@ -60,7 +64,9 @@ if (data_submitted() && confirm_sesskey() && ($from = optional_param('from', 0, 
         $errors = $rc->get_precheck_results()['errors'] ?? [];
         $rc->destroy();
         redirect(
-            $url, implode(' ', $errors) ?: get_string('im_failed', 'theme_lmslabs'), null,
+            $url,
+            implode(' ', $errors) ?: get_string('im_failed', 'theme_lmslabs'),
+            null,
             \core\output\notification::NOTIFY_ERROR
         );
     }
@@ -72,15 +78,20 @@ if (data_submitted() && confirm_sesskey() && ($from = optional_param('from', 0, 
     fulldelete(make_backup_temp_directory($backupid, false));
     redirect(
         new moodle_url('/course/view.php', ['id' => $course->id]),
-        get_string('im_done', 'theme_lmslabs', format_string($source->fullname)), null, \core\output\notification::NOTIFY_SUCCESS
+        get_string('im_done', 'theme_lmslabs', format_string($source->fullname)),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
     );
 }
 
 // Every course the person can copy from.
 $cards = [];
 $courses = get_user_capability_course(
-    'moodle/backup:backuptargetimport', null, true,
-    'fullname, shortname, category, visible', 'fullname ASC'
+    'moodle/backup:backuptargetimport',
+    null,
+    true,
+    'fullname, shortname, category, visible',
+    'fullname ASC'
 ) ?: [];
 $courses = array_column($courses, null, 'id');
 $ids = array_diff(array_keys($courses), [$course->id, SITEID]);
@@ -89,7 +100,8 @@ if ($ids) {
     [$in, $p] = $DB->get_in_or_equal($ids);
     $counts = $DB->get_records_sql_menu(
         "SELECT course, COUNT(1) FROM {course_modules} WHERE course $in AND deletioninprogress = 0
-                                     GROUP BY course", $p
+                                     GROUP BY course",
+        $p
     );
 }
 $catnames = core_course_category::make_categories_list();

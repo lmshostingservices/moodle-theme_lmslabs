@@ -117,9 +117,10 @@ class members {
         global $DB;
         [$search, $params] = self::search_sql($q);
         $fields = 'u.id, u.firstname, u.lastname, u.email, ' . implode(
-            ', ', array_map(function ($f) {
-            return 'u.' . $f;
-        }, \core_user\fields::get_name_fields())
+            ', ',
+            array_map(function ($f) {
+                return 'u.' . $f;
+            }, \core_user\fields::get_name_fields())
         );
         $fields = implode(', ', array_unique(array_map('trim', explode(',', $fields))));
         if ($this->type === 'group') {
@@ -144,11 +145,12 @@ class members {
         [$search, $params] = self::search_sql($q);
         $namefields = \core_user\fields::get_name_fields();
         $fields = implode(
-            ', ', array_unique(
-            array_merge(['u.id', 'u.email'], array_map(function ($f) {
-            return 'u.' . $f;
-        }, $namefields))
-        )
+            ', ',
+            array_unique(
+                array_merge(['u.id', 'u.email'], array_map(function ($f) {
+                    return 'u.' . $f;
+                }, $namefields))
+            )
         );
         if ($this->type === 'group') {
             [$esql, $eparams] = get_enrolled_sql($this->context, '', 0, true);

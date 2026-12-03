@@ -135,7 +135,7 @@
                     '</span></' + tag + '>';
             });
             if (!state.done) {
-                html += '<button type="button" class="btn btn-secondary ll-nt-more" data-nt="more">' + esc(S.more) + '</button>';
+                html += '<button type="button" class="mds-btn btn btn-secondary ll-nt-more" data-nt="more">' + esc(S.more) + '</button>';
             }
             q('list').innerHTML = html;
         };

@@ -14,14 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace theme_lmslabs\local;
 
 use cm_info;
 use context;
 use moodle_url;
-
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Question bank data: the banks in a course, their categories and questions.
@@ -76,7 +73,8 @@ class qbank {
         $rows = $DB->get_records_sql(
             "SELECT qc.id, qc.name, qc.parent, qc.sortorder,
                        (SELECT COUNT(1) FROM {question_bank_entries} e WHERE e.questioncategoryid = qc.id) AS n
-                  FROM {question_categories} qc WHERE qc.contextid = :c ORDER BY qc.sortorder, qc.name", ['c' => $ctx->id]
+                  FROM {question_categories} qc WHERE qc.contextid = :c ORDER BY qc.sortorder, qc.name",
+            ['c' => $ctx->id]
         );
         $byparent = [];
         foreach ($rows as $r) {
@@ -120,7 +118,10 @@ class qbank {
                  WHERE v.version = (SELECT MAX(v2.version) FROM {question_versions} v2
                                      WHERE v2.questionbankentryid = e.id AND v2.status <> :hidden)
                        AND v.status <> :hidden2
-              ORDER BY q.timemodified DESC", ['c' => $ctx->id, 'hidden' => 'hidden', 'hidden2' => 'hidden'], 0, $limit
+              ORDER BY q.timemodified DESC",
+            ['c' => $ctx->id, 'hidden' => 'hidden', 'hidden2' => 'hidden'],
+            0,
+            $limit
         );
         $out = [];
         foreach ($rs as $q) {

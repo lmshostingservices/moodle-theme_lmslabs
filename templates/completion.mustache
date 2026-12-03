@@ -28,7 +28,7 @@
             <span class="ll-ib-blank-ico">{{{i.toggle}}}</span>
             <h2>{{#str}}cp_off, theme_lmslabs{{/str}}</h2>
             <p>{{#str}}cp_off_desc, theme_lmslabs{{/str}}</p>
-            <form method="post" action="{{action}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="enable" value="1"><button type="submit" class="btn btn-primary">{{#str}}cp_turnon, theme_lmslabs{{/str}}</button></form>
+            <form method="post" action="{{action}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="enable" value="1"><button type="submit" class="mds-btn btn btn-primary">{{#str}}cp_turnon, theme_lmslabs{{/str}}</button></form>
         </div>
     </section>
     {{/enabled}}
@@ -42,7 +42,7 @@
     {{#locked}}
     <div class="ll-fnotice is-warn ll-cp-locked">
         {{{i.lock}}}<span>{{#str}}cp_locked, theme_lmslabs{{/str}}</span>
-        <form method="post" action="{{action}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="unlock" value="1"><button type="submit" class="btn btn-secondary btn-sm" data-cp-unlock data-confirm="{{#str}}ch_delete_again, theme_lmslabs{{/str}}">{{#str}}cp_unlock, theme_lmslabs{{/str}}</button></form>
+        <form method="post" action="{{action}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="unlock" value="1"><button type="submit" class="mds-btn btn btn-secondary btn-sm mds-btn--size-sm" data-cp-unlock data-confirm="{{#str}}ch_delete_again, theme_lmslabs{{/str}}">{{#str}}cp_unlock, theme_lmslabs{{/str}}</button></form>
     </div>
     {{/locked}}
 
@@ -81,7 +81,7 @@
                 </div>
             </div>
         </fieldset>
-        {{^locked}}<div class="ll-savebar ll-savebar-plain"><button type="submit" class="btn btn-primary ll-btn-icon">{{{i.check}}}<span>{{#str}}savechanges{{/str}}</span></button></div>{{/locked}}
+        {{^locked}}<div class="ll-savebar ll-savebar-plain"><button type="submit" class="mds-btn btn btn-primary ll-btn-icon">{{{i.check}}}<span>{{#str}}savechanges{{/str}}</span></button></div>{{/locked}}
     </form>
     {{/enabled}}
     <p class="ll-classic"><a href="{{classicurl}}">{{#str}}classicview, theme_lmslabs{{/str}}</a></p>

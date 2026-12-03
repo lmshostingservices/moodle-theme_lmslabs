@@ -82,8 +82,8 @@ if (data_submitted() && confirm_sesskey()) {
         set_config('font', $font, 'theme_lmslabs');
         set_config('fontcustom', '', 'theme_lmslabs');
     }
-    $size = optional_param('fontsize', 15, PARAM_INT);
-    set_config('fontsize', in_array($size, [14, 15, 16, 17, 18]) ? $size : 15, 'theme_lmslabs');
+    $size = optional_param('fontsize', 16, PARAM_INT);
+    set_config('fontsize', in_array($size, [14, 15, 16, 17, 18]) ? $size : 16, 'theme_lmslabs');
     set_config('contactemail', clean_param(optional_param('contactemail', '', PARAM_TEXT), PARAM_EMAIL), 'theme_lmslabs');
     set_config('contactphone', clean_param(optional_param('contactphone', '', PARAM_TEXT), PARAM_NOTAGS), 'theme_lmslabs');
     // Site description, shown to visitors and counted by the Get started guide.
@@ -100,7 +100,7 @@ if (data_submitted() && confirm_sesskey()) {
         $auth = optional_param('smtpauthtype', 'LOGIN', PARAM_TEXT);
         set_config('smtpauthtype', in_array($auth, ['LOGIN', 'PLAIN', 'NTLM', 'CRAM-MD5']) ? $auth : 'LOGIN');
         set_config('smtpuser', trim(optional_param('smtpuser', '', PARAM_TEXT)));
-        $pass = optional_param('smtppass', '', PARAM_RAW); // pipeline-ignore: PARAM_RAW — password, stored as typed.
+        $pass = optional_param('smtppass', '', PARAM_RAW); // Password, stored as typed (pipeline-ignore: PARAM_RAW).
         if ($pass !== '') {
             set_config('smtppass', $pass);
         }
@@ -120,11 +120,15 @@ if (data_submitted() && confirm_sesskey()) {
         $DB->set_field('course', 'timemodified', time(), ['id' => SITEID]);
     }
     theme_lmslabs_appearance_file(
-        'logo', $_FILES['logo'] ?? null, optional_param('removelogo', 0, PARAM_BOOL),
+        'logo',
+        $_FILES['logo'] ?? null,
+        optional_param('removelogo', 0, PARAM_BOOL),
         ['png', 'jpg', 'jpeg', 'svg', 'webp']
     );
     theme_lmslabs_appearance_file(
-        'loginimage', $_FILES['loginimage'] ?? null, optional_param('removelogin', 0, PARAM_BOOL),
+        'loginimage',
+        $_FILES['loginimage'] ?? null,
+        optional_param('removelogin', 0, PARAM_BOOL),
         ['png', 'jpg', 'jpeg', 'webp']
     );
     theme_reset_all_caches();

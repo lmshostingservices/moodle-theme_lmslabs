@@ -57,7 +57,8 @@ if ($type === 'group') {
     $members = new \theme_lmslabs\local\members('cohort', $id);
     $name = format_string($cohort->name, true, ['context' => $context]);
     $backurl = new moodle_url(
-        '/cohort/index.php', $context->contextlevel == CONTEXT_COURSECAT ?
+        '/cohort/index.php',
+        $context->contextlevel == CONTEXT_COURSECAT ?
         ['contextid' => $context->id] : []
     );
     $PAGE->navbar->add(get_string('cohorts', 'cohort'), $backurl);
@@ -93,7 +94,8 @@ $data = [
     'i' => [
         'search' => icons::svg('search'), 'back' => icons::svg('arrow-left'), 'plus' => icons::svg('plus'),
         'x' => icons::svg('x'), 'pencil' => icons::svg('pencil'), 'users' => icons::svg('users'),
-        'userplus' => icons::svg('user-plus'), 'group' => $type === 'group' ? icons::svg('users-round') : icons::svg('contact-round'),
+        'userplus' => icons::svg('user-plus'), 'group' => $type === 'group' ? icons::svg('users-round')
+            : icons::svg('contact-round'),
     ],
 ];
 echo $OUTPUT->header();

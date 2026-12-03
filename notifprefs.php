@@ -87,9 +87,10 @@ foreach ($list['components'] ?? [] as $c) {
     $groups[] = ['label' => $c['displayname'], 'rows' => $rows, 'count' => count($rows)];
 }
 usort(
-    $groups, function ($a, $b) {
-    return strcasecmp($a['label'], $b['label']);
-}
+    $groups,
+    function ($a, $b) {
+        return strcasecmp($a['label'], $b['label']);
+    }
 );
 
 $data = [

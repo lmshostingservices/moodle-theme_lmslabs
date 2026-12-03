@@ -99,8 +99,12 @@ if ($editcourse) {
 // AI course format options, shown to teachers when the course uses that format.
 $aifopts = [];
 $aifkeys = ['showherobanner', 'shownavchevrons', 'showcourseindex', 'displayascards', 'showactivitiesoncards', 'herosticky'];
-if ($editcourse && $editcourse->format === \theme_lmslabs\local\aiformat::FORMAT && has_capability('moodle/course:update',
-        context_course::instance($editcourse->id))) {
+if (
+    $editcourse && $editcourse->format === \theme_lmslabs\local\aiformat::FORMAT && has_capability(
+        'moodle/course:update',
+        context_course::instance($editcourse->id)
+    )
+) {
     $fmt = course_get_format($editcourse);
     $defs = $fmt->course_format_options(true);
     $cur = $fmt->get_format_options();
@@ -145,8 +149,13 @@ if (data_submitted() && confirm_sesskey()) {
     } else if ($DB->record_exists_select('course', 'shortname = ? AND id <> ?', [$posted['shortname'], $editid])) {
         $errors['shortname'] = get_string('ac_shortnametaken', 'theme_lmslabs');
     }
-    if ($posted['idnumber'] !== '' && $DB->record_exists_select('course', 'idnumber = ? AND id <> ?',
-            [$posted['idnumber'], $editid])) {
+    if (
+        $posted['idnumber'] !== '' && $DB->record_exists_select(
+            'course',
+            'idnumber = ? AND id <> ?',
+            [$posted['idnumber'], $editid]
+        )
+    ) {
         $errors['idnumber'] = get_string('courseidnumbertaken', 'error', s($posted['idnumber']));
     }
     if (!isset($creatable[$posted['category']])) {
@@ -203,7 +212,9 @@ if (data_submitted() && confirm_sesskey()) {
             }
         }
         redirect(
-            new moodle_url('/course/view.php', ['id' => $editcourse->id]), get_string('changessaved'), null,
+            new moodle_url('/course/view.php', ['id' => $editcourse->id]),
+            get_string('changessaved'),
+            null,
             \core\output\notification::NOTIFY_SUCCESS
         );
     }
@@ -266,20 +277,23 @@ if (data_submitted() && confirm_sesskey()) {
 
         // Remember everything except the names for next time.
         set_user_preference(
-            'theme_lmslabs_addcourse', json_encode(
-            $switches + [
-            'category' => $posted['category'],
-            'duration' => $posted['duration'],
-            'lang' => $posted['lang'],
-        ]
-        )
+            'theme_lmslabs_addcourse',
+            json_encode(
+                $switches + [
+                'category' => $posted['category'],
+                'duration' => $posted['duration'],
+                'lang' => $posted['lang'],
+                ]
+            )
         );
 
         $next = optional_param('next', 'open', PARAM_ALPHA);
         $target = $next === 'another' ? new moodle_url('/theme/lmslabs/addcourse.php', ['category' => $posted['category']])
             : new moodle_url('/course/view.php', ['id' => $course->id]);
         redirect(
-            $target, get_string('ac_created', 'theme_lmslabs', format_string($course->fullname)), null,
+            $target,
+            get_string('ac_created', 'theme_lmslabs', format_string($course->fullname)),
+            null,
             \core\output\notification::NOTIFY_SUCCESS
         );
     }
@@ -329,7 +343,8 @@ $data = [
     'shortname' => $posted['shortname'] ?? ($editcourse->shortname ?? ''),
     'idnumber' => $posted['idnumber'] ?? ($editcourse->idnumber ?? ''),
     'summary' => $posted['summary'] ?? ($editcourse ? trim(html_to_text($editcourse->summary, 0, false)) : ''),
-    'startdate' => $posted['startdate'] ?? date('Y-m-d', !empty($editcourse->startdate) ? $editcourse->startdate : usergetmidnight(time())),
+    'startdate' => $posted['startdate'] ?? date('Y-m-d', !empty($editcourse->startdate) ? $editcourse->startdate
+        : usergetmidnight(time())),
     'enddate' => $posted['enddate'] ?? (!empty($editcourse->enddate) ? date('Y-m-d', $editcourse->enddate) : ''),
     'editing' => (bool)$editcourse,
     'currentimage' => $editcourse ? \theme_lmslabs\local\courseimage::url($editcourse) : null,

@@ -1,3 +1,7 @@
+
+// The theme overrides Moodle core and plugin styles (some set inline or with !important), so !important
+// is allowed throughout this file.
+// stylelint-disable declaration-no-important
 // =====================================================================
 // LMS Labs theme
 // A premium SaaS shell around Boost: soft grey chrome, a white working
@@ -5,48 +9,105 @@
 // =====================================================================
 
 @font-face {
-    font-family: "Geist";
+    font-family: "Noto Sans";
     font-style: normal;
     font-display: swap;
     font-weight: 100 900;
-    src: url([[font:theme|geist-latin.woff2]]) format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    src: url([[font:theme|noto-sans-latin.woff2]]) format("woff2");
+    unicode-range:
+        U+0000-00FF,
+        U+0131,
+        U+0152-0153,
+        U+02BB-02BC,
+        U+02C6,
+        U+02DA,
+        U+02DC,
+        U+0304,
+        U+0308,
+        U+0329,
+        U+2000-206F,
+        U+20AC,
+        U+2122,
+        U+2191,
+        U+2193,
+        U+2212,
+        U+2215,
+        U+FEFF,
+        U+FFFD;
 }
+
 @font-face {
-    font-family: "Geist";
+    font-family: "Noto Sans";
     font-style: normal;
     font-display: swap;
     font-weight: 100 900;
-    src: url([[font:theme|geist-latin-ext.woff2]]) format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    src: url([[font:theme|noto-sans-latin-ext.woff2]]) format("woff2");
+    unicode-range:
+        U+0100-02BA,
+        U+02BD-02C5,
+        U+02C7-02CC,
+        U+02CE-02D7,
+        U+02DD-02FF,
+        U+0304,
+        U+0308,
+        U+0329,
+        U+1D00-1DBF,
+        U+1E00-1E9F,
+        U+1EF2-1EFF,
+        U+2020,
+        U+20A0-20AB,
+        U+20AD-20C0,
+        U+2113,
+        U+2C60-2C7F,
+        U+A720-A7FF;
+}
+
+// Theme tokens are aliases of Moodle Design System 5.6.0 semantic tokens (scss/mds/_tokens.scss), so the
+// whole theme follows MDS. Declared on :root and again on the .mds-premium body, so they resolve against
+// the premium layer's surface values. The accent stays one click away: it drives the MDS primary tokens.
+@mixin ll-mds-aliases {
+    --ll-chrome: var(--lx-page, var(--lx-page, #f7f8fa));
+    --ll-surface: var(--mds-bg-surface-default);
+    --ll-subtle: var(--mds-bg-surface-subtle);
+    --ll-line: var(--mds-border-default);
+    --ll-line-strong: var(--mds-border-interactive-secondary-default);
+    --ll-ink: var(--mds-text-default);
+    --ll-ink-2: var(--mds-text-subtle);
+    --ll-muted: var(--mds-text-muted);
+    --ll-faint: var(--mds-color-gray-500);
+    --ll-hover: rgba(29, 33, 37, .05);
+    --ll-accent-soft: rgba(var(--ll-accent-rgb), .09);
+    --ll-accent-ring: rgba(var(--ll-accent-rgb), .22);
+    --ll-accent-strong: color-mix(in srgb, var(--ll-accent) 82%, #000);
+    --ll-radius: var(--mds-border-radius-lg);
+    --ll-shadow-xs: var(--lx-shadow-xs, 0 1px 2px rgba(16, 24, 40, .06));
+    --ll-shadow-frame: 0 0 0 1px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .06);
+    --ll-shadow-pop: 0 0 0 1px rgba(16, 24, 40, .06), 0 4px 8px -2px rgba(16, 24, 40, .06), 0 20px 40px -12px rgba(16, 24, 40, .22);
+
+    // MDS interactive primary = the site (or cohort) accent.
+    --mds-bg-interactive-primary-default: var(--ll-accent);
+    --mds-bg-interactive-primary-hover: var(--ll-accent-strong);
+    --mds-bg-interactive-primary-active: color-mix(in srgb, var(--ll-accent) 70%, #000);
+    --mds-bg-interactive-primary-default-light: var(--ll-accent-soft);
+    --mds-border-interactive-primary-default: var(--ll-accent);
+    --mds-text-link-primary-default: var(--ll-accent);
+    --mds-text-link-primary-hover: var(--ll-accent-strong);
+    --mds-focus-default: var(--ll-accent);
+    --mds-bg-feedback-primary-default: var(--ll-accent);
+    --mds-bg-feedback-primary-light: var(--ll-accent-soft);
+    --mds-border-feedback-primary: rgba(var(--ll-accent-rgb), .35);
+    --mds-text-feedback-primary: var(--ll-accent-strong);
+    --lx-ring: 0 0 0 3px var(--ll-accent-ring);
 }
 
 :root {
     --ll-accent: #{$primary};
     --ll-accent-rgb: #{red($primary)}, #{green($primary)}, #{blue($primary)};
-    --ll-chrome: #f3f4f6;
-    --ll-surface: #fff;
-    --ll-subtle: #f8f9fa;
-    --ll-line: #e6e8ec;
-    --ll-line-strong: #d9dde3;
-    --ll-ink: #111827;
-    --ll-ink-2: #374151;
-    --ll-muted: #6b7280;
-    --ll-faint: #9aa1ad;
-    --ll-hover: rgba(17, 24, 39, .05);
-    --ll-accent-soft: rgba(var(--ll-accent-rgb), .09);
-    --ll-accent-ring: rgba(var(--ll-accent-rgb), .22);
-    --ll-accent-strong: color-mix(in srgb, var(--ll-accent) 86%, #000);
     --ll-sidebar-w: 264px;
     --ll-sidebar-wc: 68px;
     --ll-gap: 8px;
     --ll-topbar-h: 56px;
-    --ll-radius: 10px;
-    --ll-shadow-xs: 0 1px 2px rgba(16, 24, 40, .05);
-    --ll-shadow-frame: 0 0 0 1px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .06);
-    --ll-shadow-pop: 0 0 0 1px rgba(16, 24, 40, .06), 0 4px 8px -2px rgba(16, 24, 40, .06), 0 20px 40px -12px rgba(16, 24, 40, .22);
+    @include ll-mds-aliases;
 
     // Bootstrap 5 (Moodle 5.x) reads these at runtime.
     --bs-primary: var(--ll-accent);
@@ -60,7 +121,14 @@
     --bs-primary-bg-subtle: var(--ll-accent-soft);
     --bs-primary-border-subtle: rgba(var(--ll-accent-rgb), .3);
     --bs-body-font-family: var(--ll-font, #{$font-family-sans-serif});
-    --bs-body-font-size: var(--ll-size, 15px);
+    --bs-body-font-size: var(--ll-size, 16px);
+    --bs-body-color: var(--mds-text-default);
+    --bs-border-color: var(--mds-border-default);
+    --mds-font-family-base: var(--ll-font, #{$font-family-sans-serif});
+}
+
+body.mds-premium {
+    @include ll-mds-aliases;
 }
 
 html.ll-collapsed {
@@ -69,10 +137,9 @@ html.ll-collapsed {
 
 body {
     font-family: var(--ll-font, #{$font-family-sans-serif});
-    font-size: var(--ll-size, 15px);
+    font-size: var(--ll-size, 16px);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
 }
 
@@ -90,7 +157,6 @@ body.ll-app {
     overflow: hidden;
 
     #page-wrapper {
-        height: 100vh;
         height: 100dvh;
     }
     #page {
@@ -465,7 +531,6 @@ html.ll-collapsed .ll-brand-link.has-logo {
 // Collapsed (icon rail).
 html.ll-collapsed {
     .ll-brand {
-        padding: 0 0 0 18px;
         flex-direction: column;
         justify-content: center;
         height: auto;
@@ -724,7 +789,6 @@ body.ll-app #page-header .breadcrumb {
     }
     .form-check-input,
     .custom-control-input {
-        position: static !important;
         opacity: 1 !important;
         z-index: auto !important;
         margin: 0 !important;
@@ -746,7 +810,7 @@ body.ll-app #page-header .breadcrumb {
             width: 14px;
             height: 14px;
             border-radius: 50%;
-            background: #fff;
+            background: var(--mds-bg-surface-default);
             box-shadow: 0 1px 2px rgba(16, 24, 40, .25);
             transition: transform .15s ease;
         }
@@ -1180,124 +1244,32 @@ body.ll-app .secondary-navigation {
 
 body.ll-app,
 body.ll-login {
-    color: #1f2937;
+    color: var(--mds-text-default);
 
-    h2, .h2 { font-size: 1.3rem; letter-spacing: -.015em; }
-    h3, .h3 { font-size: 1.125rem; letter-spacing: -.01em; }
-    h4, .h4 { font-size: 1rem; }
 
-    .btn {
-        font-weight: 500;
-        font-size: 13.5px;
-        border-radius: 8px;
-        padding: .45rem .9rem;
-        transition: background-color .12s ease, border-color .12s ease, box-shadow .12s ease, color .12s ease;
-        &.btn-sm { font-size: 12.5px; padding: .3rem .65rem; }
-        &.btn-lg { font-size: 15px; padding: .6rem 1.15rem; }
-        &.btn-icon { padding: 0; }
+    // Buttons, fields, menus, alerts and badges follow the Moodle Design System: see scss/mds/_bridge.scss.
+
+    .text-primary {
+        color: var(--ll-accent) !important;
     }
-    .btn-primary,
-    .btn-primary:disabled,
-    .btn-primary.disabled {
+    .list-group-item.active {
         background-color: var(--ll-accent);
         border-color: var(--ll-accent);
         color: #fff;
-        box-shadow: 0 1px 2px rgba(16, 24, 40, .1), inset 0 1px 0 rgba(255, 255, 255, .12);
     }
-    .btn-primary:hover,
-    .btn-primary:active,
-    .btn-primary.active,
-    .btn-primary:not(:disabled):not(.disabled):active {
-        background-color: var(--ll-accent-strong);
-        border-color: var(--ll-accent-strong);
-        color: #fff;
-    }
-    .btn-secondary,
-    .btn-outline-secondary,
-    .btn-light {
-        background: var(--ll-surface);
-        border: 1px solid var(--ll-line-strong);
-        color: var(--ll-ink-2);
-        box-shadow: var(--ll-shadow-xs);
-        &:hover,
-        &:active,
-        &.active {
-            background: var(--ll-subtle);
-            border-color: var(--ll-line-strong);
-            color: var(--ll-ink);
-        }
-    }
-    .btn-outline-primary {
-        color: var(--ll-accent);
-        border-color: rgba(var(--ll-accent-rgb), .45);
-        &:hover,
-        &:active,
-        &.active {
-            background: var(--ll-accent);
-            border-color: var(--ll-accent);
-            color: #fff;
-        }
-    }
-    .btn-link {
-        color: var(--ll-accent);
-    }
-    .btn:focus,
-    .btn.focus,
-    .btn:focus-visible {
-        box-shadow: 0 0 0 3px var(--ll-accent-ring);
-    }
-
-    .text-primary { color: var(--ll-accent) !important; }
     .bg-primary,
     .badge-primary,
-    .text-bg-primary { background-color: var(--ll-accent) !important; color: #fff; }
-    .border-primary { border-color: var(--ll-accent) !important; }
-    .progress-bar { background-color: var(--ll-accent); }
-    .progress { background: var(--ll-chrome); border-radius: 999px; }
-    .page-link { color: var(--ll-accent); border-color: var(--ll-line); }
-    .page-item.active .page-link {
-        background-color: var(--ll-accent);
-        border-color: var(--ll-accent);
+    .text-bg-primary {
+        background-color: var(--ll-accent) !important;
         color: #fff;
     }
-    .list-group-item.active,
-    .dropdown-item.active,
-    .dropdown-item:active {
-        background-color: var(--ll-accent);
-        border-color: var(--ll-accent);
-        color: #fff;
+    .border-primary {
+        border-color: var(--ll-accent) !important;
     }
 
-    // Forms.
-    .form-control,
-    .custom-select,
-    .form-select {
-        border-color: var(--ll-line-strong);
-        border-radius: 8px;
-        font-size: 14px;
-        box-shadow: var(--ll-shadow-xs);
-        transition: border-color .12s ease, box-shadow .12s ease;
-        &:focus {
-            border-color: rgba(var(--ll-accent-rgb), .7);
-            box-shadow: 0 0 0 3px var(--ll-accent-ring);
-        }
-    }
-    .form-check-input:checked,
-    .custom-control-input:checked ~ .custom-control-label::before {
-        background-color: var(--ll-accent);
-        border-color: var(--ll-accent);
-    }
-    .form-check-input:focus,
-    .custom-control-input:focus ~ .custom-control-label::before {
-        box-shadow: 0 0 0 3px var(--ll-accent-ring);
-        border-color: rgba(var(--ll-accent-rgb), .7);
-    }
-    .col-form-label,
-    .form-label,
     #fitem_id_submitbutton label {
         font-weight: 500;
         color: var(--ll-ink-2);
-        font-size: 14px;
     }
     fieldset.collapsible,
     .mform fieldset {
@@ -1338,14 +1310,16 @@ body.ll-login {
             border-bottom: 1px solid var(--ll-line);
             border-top: 0;
             white-space: nowrap;
-            a { color: var(--ll-muted); }
+            a {
+                color: var(--ll-muted);
+            }
         }
         td {
-            border-color: #eef0f3;
+            border-color: var(--mds-bg-surface-strong);
             vertical-align: middle;
         }
         tbody tr:hover > * {
-            background-color: #fafbfc;
+            background-color: var(--mds-bg-surface-subtle);
         }
     }
     .table-dynamic,
@@ -1355,26 +1329,6 @@ body.ll-login {
     }
 
     // Dropdowns and modals.
-    .dropdown-menu {
-        border: 0;
-        border-radius: 12px;
-        padding: 6px;
-        box-shadow: var(--ll-shadow-pop);
-        font-size: 13.5px;
-    }
-    .dropdown-item {
-        border-radius: 7px;
-        padding: 7px 10px;
-        &:hover,
-        &:focus {
-            background: var(--ll-hover);
-            color: var(--ll-ink);
-        }
-    }
-    .dropdown-divider {
-        border-color: var(--ll-line);
-        margin: 6px -6px;
-    }
     .modal-content {
         border: 0;
         border-radius: 14px;
@@ -1390,19 +1344,8 @@ body.ll-login {
         letter-spacing: -.01em;
     }
 
-    .alert {
-        border-radius: 10px;
-        font-size: 14px;
-    }
-    .badge {
-        font-weight: 500;
-        border-radius: 6px;
-    }
     .nav-tabs .nav-link.active {
         border-bottom-color: transparent;
-    }
-    .nav-pills .nav-link.active {
-        background: var(--ll-accent);
     }
 }
 
@@ -1560,6 +1503,7 @@ body.ll-app #adminsettings {
         }
     }
 }
+
 @media (max-width: 767.98px) {
     body.ll-app #adminsettings .form-item {
         grid-template-columns: 1fr;
@@ -1671,7 +1615,7 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
     height: 32px;
     flex: 0 0 auto;
     border-radius: 9px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: 0 0 0 1px var(--ll-line);
     img {
         width: 22px;
@@ -1772,7 +1716,7 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
     width: 260px;
     padding: 9px 12px;
     border-radius: 10px;
-    background: #111827;
+    background: var(--mds-color-gray-900);
     color: #fff;
     font-size: 12.5px;
     font-weight: 400;
@@ -1792,7 +1736,7 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
         left: 50%;
         margin-left: -6px;
         border: 6px solid transparent;
-        border-top-color: #111827;
+        border-top-color: var(--mds-color-gray-900);
     }
 }
 .ll-promo-compact .ll-promo-deal code {
@@ -1819,6 +1763,7 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
 }
 .ll-palette-panel {
     position: relative;
+    // stylelint-disable-next-line csstree/validator
     width: min(640px, calc(100vw - 32px));
     margin: 12vh auto 0;
     border-radius: 14px;
@@ -1827,12 +1772,20 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
     overflow: hidden;
     animation: ll-rise .16s cubic-bezier(.2, .8, .2, 1);
 }
+
 @keyframes ll-fade {
-    from { opacity: 0; }
+    from {
+        opacity: 0;
+    }
 }
+
 @keyframes ll-rise {
-    from { opacity: 0; transform: translateY(6px) scale(.99); }
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(.99);
+    }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .ll-palette-backdrop,
     .ll-palette-panel {
@@ -1866,6 +1819,7 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
     list-style: none;
     margin: 0;
     padding: 6px;
+    // stylelint-disable-next-line csstree/validator
     max-height: min(420px, 56vh);
     overflow-y: auto;
 }
@@ -1939,6 +1893,7 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
 .ll-scrim {
     display: none;
 }
+
 @media (max-width: 991.98px) {
     .ll-sidebar,
     html.ll-collapsed .ll-sidebar {
@@ -2017,6 +1972,7 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
     .ll-blocks {
         position: absolute;
         inset: 0 0 0 auto;
+        // stylelint-disable-next-line csstree/validator
         width: min(340px, 100%);
         z-index: 20;
         box-shadow: var(--ll-shadow-pop);
@@ -2029,6 +1985,7 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
         border-radius: 0;
     }
 }
+
 @media (max-width: 575.98px) {
     .ll-lang,
     .ll-accent {
@@ -2101,7 +2058,7 @@ body.ll-login.pagelayout-login {
     align-self: flex-start;
     padding: 10px;
     border-radius: 14px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .3);
     img {
         display: block;
@@ -2122,12 +2079,14 @@ body.ll-login.pagelayout-login {
     max-width: 30rem;
 }
 .ll-auth-title {
+    // stylelint-disable-next-line csstree/validator
     font-size: clamp(2rem, 3.2vw, 2.9rem);
     line-height: 1.08;
     font-weight: 600;
     letter-spacing: -.035em;
     color: #fff;
     margin: 0 0 16px;
+    // stylelint-disable-next-line csstree/validator
     text-wrap: balance;
 }
 .ll-auth-summary {
@@ -2168,12 +2127,40 @@ body.ll-login.pagelayout-login {
         border: 1px solid rgba(255, 255, 255, .16);
         background: rgba(255, 255, 255, .05);
     }
-    span:nth-child(1) { inset: 0 0 auto auto; width: 220px; height: 220px; }
-    span:nth-child(2) { inset: 60px 60px auto auto; width: 220px; height: 220px; }
-    span:nth-child(3) { inset: 120px 120px auto auto; width: 220px; height: 220px; }
-    span:nth-child(4) { inset: 180px 180px auto auto; width: 120px; height: 120px; background: rgba(255, 255, 255, .1); }
-    span:nth-child(5) { inset: 180px 40px auto auto; width: 60px; height: 60px; border-radius: 50%; }
-    span:nth-child(6) { inset: 40px 220px auto auto; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+    span:nth-child(1) {
+        inset: 0 0 auto auto;
+        width: 220px;
+        height: 220px;
+    }
+    span:nth-child(2) {
+        inset: 60px 60px auto auto;
+        width: 220px;
+        height: 220px;
+    }
+    span:nth-child(3) {
+        inset: 120px 120px auto auto;
+        width: 220px;
+        height: 220px;
+    }
+    span:nth-child(4) {
+        inset: 180px 180px auto auto;
+        width: 120px;
+        height: 120px;
+        background: rgba(255, 255, 255, .1);
+    }
+    span:nth-child(5) {
+        inset: 180px 40px auto auto;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+    }
+    span:nth-child(6) {
+        inset: 40px 220px auto auto;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .18);
+    }
 }
 
 .ll-auth-main {
@@ -2381,6 +2368,7 @@ body.ll-login.pagelayout-login {
         height: 28px;
     }
 }
+
 @media (max-width: 991.98px) {
     .ll-auth {
         grid-template-columns: 1fr;
@@ -2411,6 +2399,8 @@ body.ll-login.pagelayout-login {
 // ---------------------------------------------------------------------
 :root {
     --ll-green: #24c45f;
+    // Brand green for fills and outlines; AA-contrast shade for green text (MDS: text 4.5:1).
+    --ll-green-ink: #18803f;
     --ll-green-soft: #fff;
     --ll-amber: #b45309;
     --ll-amber-soft: #fff;
@@ -2528,11 +2518,21 @@ body.ll-login.pagelayout-login {
         rgba(var(--t), .08);
     transition: transform .4s ease;
 }
-.ll-tint-1 { --t: 124, 58, 237; }
-.ll-tint-2 { --t: 13, 148, 136; }
-.ll-tint-3 { --t: 217, 119, 6; }
-.ll-tint-4 { --t: 225, 29, 72; }
-.ll-tint-5 { --t: 2, 132, 199; }
+.ll-tint-1 {
+    --t: 124, 58, 237;
+}
+.ll-tint-2 {
+    --t: 13, 148, 136;
+}
+.ll-tint-3 {
+    --t: 217, 119, 6;
+}
+.ll-tint-4 {
+    --t: 225, 29, 72;
+}
+.ll-tint-5 {
+    --t: 2, 132, 199;
+}
 .ll-ccard-lock {
     position: absolute;
     inset: 0;
@@ -2547,7 +2547,7 @@ body.ll-login.pagelayout-login {
         padding: 12px;
         box-sizing: content-box;
         border-radius: 50%;
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: 0 4px 14px -4px rgba(16, 24, 40, .25);
     }
 }
@@ -2557,7 +2557,7 @@ body.ll-login.pagelayout-login {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: 0 0 0 4px #fff, 0 6px 16px -6px rgba(16, 24, 40, .3);
     display: grid;
     place-items: center;
@@ -2573,7 +2573,7 @@ body.ll-login.pagelayout-login {
         stroke-width: 4.5;
     }
     .ll-ring-track {
-        stroke: #eef0f3;
+        stroke: var(--mds-bg-surface-strong);
     }
     .ll-ring-bar {
         stroke: var(--ll-green);
@@ -2668,7 +2668,7 @@ body.ll-login.pagelayout-login {
     flex: 1;
     height: 6px;
     border-radius: 999px;
-    background: #eef0f3;
+    background: var(--mds-bg-surface-strong);
     overflow: hidden;
 }
 .ll-bar-fill {
@@ -2689,7 +2689,7 @@ body.ll-login.pagelayout-login {
     white-space: nowrap;
 }
 .ll-ccard.is-complete .ll-ccard-state {
-    color: var(--ll-green);
+    color: var(--ll-green-ink);
 }
 .ll-chip {
     display: inline-flex;
@@ -2707,7 +2707,7 @@ body.ll-login.pagelayout-login {
     }
 }
 .ll-chip-locked {
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
     color: var(--ll-amber);
 }
@@ -2946,7 +2946,7 @@ body.ll-login.pagelayout-login {
     gap: 2px;
     [aria-pressed="true"] {
         color: var(--ll-amber);
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
     }
 }
@@ -2969,6 +2969,7 @@ body.ll-login.pagelayout-login {
     color: #b42318;
     font-size: 13px;
 }
+
 @media (max-width: 1100px) {
     .ll-prow {
         grid-template-columns: auto minmax(0, 1fr) auto;
@@ -2983,6 +2984,7 @@ body.ll-login.pagelayout-login {
         max-width: 100%;
     }
 }
+
 @media (max-width: 991.98px) {
     .ll-savebar {
         margin: 24px -16px 0;
@@ -3526,7 +3528,9 @@ body.ll-login.pagelayout-login {
     position: relative;
     display: flex;
     flex-direction: column;
+    // stylelint-disable-next-line csstree/validator
     width: min(620px, calc(100vw - 32px));
+    // stylelint-disable-next-line csstree/validator
     max-height: min(640px, calc(100vh - 80px));
     margin: 8vh auto 0;
     border-radius: 16px;
@@ -3597,7 +3601,7 @@ body.ll-login.pagelayout-login {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            color: var(--ll-green);
+            color: var(--ll-green-ink);
             .ll-ico {
                 width: 14px;
                 height: 14px;
@@ -3624,6 +3628,7 @@ body.ll-login.pagelayout-login {
         color: var(--ll-muted);
     }
 }
+
 @media (max-width: 991.98px) {
     .ll-form-grid,
     .ll-aud-grid {
@@ -3971,6 +3976,7 @@ body.ll-login.pagelayout-login {
     list-style: none;
     margin: 0;
     padding: 0 8px 10px;
+    // stylelint-disable-next-line csstree/validator
     height: min(480px, 56vh);
     overflow-y: auto;
 }
@@ -4022,6 +4028,7 @@ body.ll-login.pagelayout-login {
     color: var(--ll-faint);
     font-size: 13px;
 }
+
 @media (max-width: 991.98px) {
     .ll-mgrid {
         grid-template-columns: 1fr;
@@ -4089,7 +4096,8 @@ body.ll-app {
     .badge.bg-success,
     .badge-success,
     .badge.text-bg-success {
-        background: #24c45f !important;
+        // MDS Badge, success (white text needs the darker MDS green for AA contrast).
+        background: var(--mds-bg-feedback-success-default, #357a32) !important;
         color: #fff;
         font-weight: 500;
     }
@@ -4383,6 +4391,7 @@ html.ll-collapsed {
         display: none !important;
     }
 }
+
 @media (max-width: 991.98px) {
     html.ll-collapsed .ll-sidebar {
         .ll-has-sub.is-open > .ll-sub {
@@ -4495,7 +4504,7 @@ html.ll-collapsed .ll-setupcard {
         stroke-width: 5;
     }
     .ll-ring-track {
-        stroke: #eef0f3;
+        stroke: var(--mds-bg-surface-strong);
     }
     .ll-ring-bar {
         stroke: var(--ll-green);
@@ -4604,6 +4613,7 @@ html.ll-collapsed .ll-setupcard {
     flex: 0 0 auto;
     white-space: nowrap;
 }
+
 @media (max-width: 767.98px) {
     .ll-step {
         flex-wrap: wrap;
@@ -4775,7 +4785,6 @@ html.ll-collapsed .ll-setupcard {
 // The AI course format's player sidebar widens the drawer to 342px and offsets #page with a margin, as
 // Boost does with a fixed drawer. Here the drawer is a real column beside #page, so the margin would
 // double the gap: keep #page flush and let the drawer's inner parts follow whatever width it has.
-// stylelint-disable declaration-no-important
 body.ll-app.ll-formatsync #page-wrapper .ll-body > #page.drawers,
 body.ll-app.ll-formatsync #page-wrapper .ll-body > #page.drawers.show-drawer-left {
     margin-left: 0 !important;
@@ -4789,7 +4798,6 @@ body.ll-app.ll-formatsync.aicourse-player-on #page-wrapper .ll-body > #theme_boo
         width: 100%;
     }
 }
-// stylelint-disable declaration-no-important
 // A closed index takes no column at all. The format sets the drawer's width by id, which beats the
 // plain closed rule below, so a hidden drawer kept 342px of empty space and the banner and cards
 // stopped short of the right edge. Same id here, so the page fills the full width when it's closed.
@@ -4799,19 +4807,17 @@ body.ll-app.ll-formatsync #page-wrapper .ll-body > #theme_boost-drawers-coursein
     max-width: 0 !important;
     border-right-width: 0;
 }
-// stylelint-enable declaration-no-important
 // Pages other than the course home (grader report, participants...) sit under the format's hero bar:
 // give their heading room to breathe instead of touching the bar.
 body.ll-app.ll-formatsync:not(.path-course-view):not(.path-mod) #page .main-inner {
     padding-top: 20px !important;
 }
-// stylelint-enable declaration-no-important
 body.ll-app.ll-formatsync {
     // The format resets heights and overflow on #page so themes with fixed-height containers don't
     // clip the course. In this frame #page IS the scroller, so it has to keep scrolling.
     #page-wrapper .ll-body > #page {
-        overflow-y: auto !important; // stylelint-disable-line declaration-no-important
-        overflow-x: hidden !important; // stylelint-disable-line declaration-no-important
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
         margin-left: 0;
         margin-right: 0;
         padding-left: 0;
@@ -4820,7 +4826,6 @@ body.ll-app.ll-formatsync {
 
     // Boost 5.2+ anchors drawers beside a centred column with strong :has() selectors; in this
     // frame the drawer is a plain column, so the anchoring is switched off outright.
-    // stylelint-disable declaration-no-important
     .ll-body > .drawer.drawer-left {
         position: relative !important;
         inset: auto !important;
@@ -4845,7 +4850,6 @@ body.ll-app.ll-formatsync {
             width: 288px !important;
             visibility: visible;
         }
-        // stylelint-enable declaration-no-important
         .drawerheader {
             width: 288px;
             height: auto;
@@ -4975,19 +4979,18 @@ body.ll-app.ll-formatsync {
 
     // Phones and small tablets: the index slides over the page like any mobile drawer.
     @media (max-width: 991.98px) {
-        // stylelint-disable declaration-no-important
         .ll-body > .drawer.drawer-left {
             position: fixed !important;
             inset: 0 auto 0 0 !important;
             z-index: 1050;
             &.show {
+                // stylelint-disable-next-line csstree/validator
                 width: min(288px, 86vw) !important;
                 // Our frame is position:fixed (its own stacking context), so Boost's body-level
                 // backdrop would sit over the drawer. The frame is lifted instead and the drawer
                 // carries its own dimming.
                 box-shadow: 0 0 0 100vmax rgba(15, 23, 42, .42), var(--ll-shadow-pop);
             }
-            // stylelint-enable declaration-no-important
         }
         .drawer-toggles .drawer-toggler {
             left: -8px;
@@ -5243,6 +5246,7 @@ body.ll-app.ll-formatsync {
     gap: 10px;
     padding: 12px;
 }
+
 @keyframes ll-pop-in {
     from {
         opacity: 0;
@@ -5599,7 +5603,9 @@ body.ll-app.ll-formatsync {
         white-space: nowrap;
     }
 }
-.ll-tint-0 { --t: 37, 99, 235; }
+.ll-tint-0 {
+    --t: 37, 99, 235;
+}
 .ll-tags {
     display: flex;
     flex-wrap: wrap;
@@ -5655,7 +5661,7 @@ body.ll-app.ll-formatsync {
     margin: 14px auto 0;
     padding: 8px 8px 8px 16px;
     border-radius: 12px;
-    background: #111827;
+    background: var(--mds-color-gray-900);
     color: #fff;
     box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .45);
     animation: ll-pop-in .16s ease-out;
@@ -5717,6 +5723,7 @@ body.ll-app.ll-formatsync {
         display: none;
     }
 }
+
 @media (max-width: 575.98px) {
     .ll-hide-xs {
         display: none;
@@ -5783,7 +5790,7 @@ body.ll-app.ll-formatsync {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #9ca3af;
+    background: var(--mds-color-gray-500);
     &.is-on {
         background: #24c45f;
     }
@@ -5941,7 +5948,7 @@ body.ll-app.ll-formatsync {
     height: 22px;
     padding: 0 8px;
     border-radius: 11px;
-    background: #e5e7eb;
+    background: var(--mds-color-gray-300);
     color: var(--ll-ink-2);
     font-size: 12px;
     font-weight: 600;
@@ -6059,7 +6066,7 @@ body.ll-app.ll-formatsync {
         background: #f3f4f6;
         color: #4b5563;
         .ll-cm-sdot {
-            background: #9ca3af;
+            background: var(--mds-color-gray-500);
         }
         .ll-on {
             display: none;
@@ -6184,7 +6191,7 @@ body.ll-app.ll-formatsync {
         width: 14px;
         height: 14px;
         border-radius: 50%;
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
         transition: transform .18s ease;
     }
@@ -6256,7 +6263,7 @@ body.ll-app.ll-formatsync {
     transform: translateX(-50%);
     padding: 10px 16px;
     border-radius: 10px;
-    background: #111827;
+    background: var(--mds-color-gray-900);
     color: #fff;
     font-size: 13.5px;
     font-weight: 500;
@@ -6266,6 +6273,7 @@ body.ll-app.ll-formatsync {
         background: #b91c1c;
     }
 }
+
 @media (max-width: 767.98px) {
     .ll-depth-1,
     .ll-depth-2,
@@ -6354,7 +6362,7 @@ body.ll-app.ll-formatsync {
         font-size: 13.5px;
     }
     &.has-work .ll-gr-ico {
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         color: #b45309;
     }
@@ -6502,6 +6510,7 @@ body.ll-app.ll-formatsync {
     color: var(--ll-muted);
     font-size: 13px;
 }
+
 @media (max-width: 767.98px) {
     .ll-gr-row {
         grid-template-columns: 32px minmax(0, 1fr) auto;
@@ -6520,7 +6529,6 @@ body.ll-app.ll-formatsync {
 }
 
 // Fast Grade's floating button: inside our frame, and lifted above sticky Save bars on forms.
-// stylelint-disable declaration-no-important
 body.ll-app .fg-fab {
     right: calc(var(--ll-gap) + 20px) !important;
     bottom: calc(var(--ll-gap) + 20px) !important;
@@ -6528,7 +6536,6 @@ body.ll-app .fg-fab {
 body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="group"] .btn-primary[type="submit"]) .fg-fab {
     bottom: calc(var(--ll-gap) + 92px) !important;
 }
-// stylelint-enable declaration-no-important
 
 // ---------------------------------------------------------------------
 // My courses v2: summary, continue card, filters, Path / Cards / List.
@@ -6617,7 +6624,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
         background: var(--ll-accent);
     }
     &.is-new {
-        background: #cbd5e1;
+        background: var(--mds-color-gray-400);
     }
     &.is-done {
         background: #24c45f;
@@ -6760,14 +6767,17 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
 }
 .ll-mc-resume.is-live .ll-mc-act {
     animation: ll-act-in .35s ease forwards;
+    // stylelint-disable-next-line time-min-milliseconds
     animation-delay: calc(var(--i, 1) * 45ms + 300ms);
 }
+
 @keyframes ll-act-in {
     to {
         opacity: 1;
         transform: scale(1);
     }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .ll-mc-act {
         opacity: 1;
@@ -6805,6 +6815,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
         transform: translateY(-1px);
     }
 }
+
 @media (max-width: 600px) {
     .ll-mc-resume {
         flex-wrap: wrap;
@@ -6988,7 +6999,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
         color: #fff;
     }
     &.is-locked {
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         color: #92400e;
     }
@@ -6996,6 +7007,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
 .ll-mc [data-mc-item][hidden] {
     display: none !important;
 }
+
 @media (max-width: 767.98px) {
     .ll-mc-row {
         grid-template-columns: 48px minmax(0, 1fr) 90px;
@@ -7077,8 +7089,8 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
     max-width: 300px;
     padding: 9px 12px;
     border-radius: 10px;
-    background: #0f172a;
-    color: #f8fafc;
+    background: var(--mds-color-gray-900);
+    color: var(--mds-color-gray-100);
     font-size: 12.5px;
     font-weight: 500;
     line-height: 1.45;
@@ -7141,7 +7153,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
     width: 28px;
     height: 16px;
     border-radius: 8px;
-    background: var(--ll-line-strong, #cbd5e1);
+    background: var(--ll-line-strong, var(--mds-color-gray-400));
     transition: background-color .15s ease;
     span {
         position: absolute;
@@ -7150,7 +7162,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
         width: 12px;
         height: 12px;
         border-radius: 50%;
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: 0 1px 2px rgba(15, 23, 42, .25);
         transition: transform .15s ease;
     }
@@ -7190,7 +7202,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
     font-size: 14px;
     font-weight: 500;
     &.is-warn {
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         color: var(--ll-amber);
         border: 1px solid rgba(247, 142, 8, .55);
@@ -7735,6 +7747,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
 .ll-faside .ll-classic {
     text-align: center;
 }
+
 @media (max-width: 1199.98px) {
     .ll-fpage {
         grid-template-columns: minmax(0, 1fr);
@@ -7745,6 +7758,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
         display: none;
     }
 }
+
 @media (max-width: 575.98px) {
     .ll-frow {
         grid-template-columns: minmax(0, 1fr);
@@ -7838,8 +7852,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
         outline: 2px solid var(--ll-accent);
     }
     &.is-danger.is-on {
-        background: #fff;
-        box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1.5px #f97316;
         .ll-bact-ico {
             background: #f97316;
@@ -7908,6 +7921,7 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
     margin: 0;
     text-align: center;
 }
+
 @media (max-width: 1199.98px) {
     .ll-bulk-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -8180,7 +8194,7 @@ a.ll-way:hover {
     &.is-armed {
         padding: 6px 10px;
         border-radius: 8px;
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         font-weight: 600;
     }
@@ -8190,6 +8204,7 @@ a.ll-way:hover {
     text-align: center;
     color: var(--ll-muted);
 }
+
 @media (max-width: 991.98px) {
     .ll-ch-ways {
         grid-template-columns: 1fr;
@@ -8448,6 +8463,7 @@ a.ll-way:hover {
 .ll-classicbar {
     margin: 20px 32px 4px;
 }
+
 @media (max-width: 767.98px) {
     .ll-switchgrid {
         grid-template-columns: minmax(0, 1fr);
@@ -8455,7 +8471,7 @@ a.ll-way:hover {
 }
 .ll-tipsbtn[aria-pressed='true'] {
     color: #b45309;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
 }
 .ll-footer {
@@ -8499,6 +8515,7 @@ a.ll-way:hover {
 .ll-crumbs:not(:empty) + .ll-topcontact .ll-topcontact-label {
     display: none;
 }
+
 @media (max-width: 1199.98px) {
     .ll-topcontact {
         display: none;
@@ -8832,7 +8849,7 @@ body.ll-inboxpage {
     }
     span {
         font-size: 12.5px;
-        color: #24c45f;
+        color: var(--ll-green-ink);
     }
 }
 [data-ib='star'][aria-pressed='true'] {
@@ -8898,6 +8915,7 @@ body.ll-inboxpage {
 }
 .ll-ib-bubble {
     position: relative;
+    // stylelint-disable-next-line csstree/validator
     max-width: min(560px, 72%);
     padding: 9px 14px 8px;
     border-radius: 16px 16px 16px 6px;
@@ -8938,8 +8956,7 @@ body.ll-inboxpage {
     opacity: .7;
 }
 .ll-ib-msg.is-failed .ll-ib-bubble {
-    background: #fff;
-    box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
+    background: var(--mds-bg-surface-default);
     color: #9a3412;
     box-shadow: 0 0 0 1px #fdba74;
     time {
@@ -9104,6 +9121,7 @@ body.ll-inboxpage {
     background-size: 200% 100%;
     animation: ll-shimmer 1.2s infinite linear;
 }
+
 @keyframes ll-shimmer {
     to {
         background-position: -200% 0;
@@ -9125,6 +9143,7 @@ body.ll-inboxpage {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    // stylelint-disable-next-line csstree/validator
     width: min(520px, calc(100vw - 32px));
     padding: 18px;
     border-radius: 18px;
@@ -9193,11 +9212,13 @@ body.ll-inboxpage {
         height: 34px;
     }
 }
+
 @media (max-width: 1279.98px) {
     .ll-ib-side {
         display: none;
     }
 }
+
 @media (max-width: 991.98px) {
     .ll-inbox {
         grid-template-columns: minmax(0, 1fr);
@@ -9333,7 +9354,7 @@ body.ll-inboxpage {
     margin: 4px 6px 6px;
     padding: 8px 10px;
     border-radius: 10px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
     color: var(--ll-amber);
     font-size: 12.5px;
@@ -9423,6 +9444,7 @@ body.ll-inboxpage {
     justify-content: center;
     gap: 1px;
 }
+
 @media (max-width: 767.98px) {
     .ll-mc-bar {
         flex-wrap: wrap;
@@ -9470,6 +9492,7 @@ body.ll-inboxpage {
 .ll-adm-group {
     padding-bottom: 6px;
 }
+
 @media (max-width: 767.98px) {
     .ll-adm-btn span {
         display: none;
@@ -9541,6 +9564,7 @@ body.editing .ll-imgbtn {
     opacity: .5;
     animation: ll-pulse 1s ease-in-out infinite alternate;
 }
+
 @keyframes ll-pulse {
     to {
         opacity: .25;
@@ -9550,7 +9574,8 @@ body.editing .ll-imgbtn {
 // ---------------------------------------------------------------------
 // Calendar.
 // ---------------------------------------------------------------------
-$ll-cal-colours: (#2563eb, #24c45f, #9333ea, #ea580c, #0891b2, #db2777, #65a30d, #ca8a04, #64748b, #0f766e);
+$ll-cal-colours: (#0f6cbf, #24c45f, #9333ea, #ea580c, #0891b2, #db2777, #65a30d, #ca8a04, #64748b, #0f766e);
+
 @for $i from 0 through 9 {
     .ll-cal-c#{$i} {
         --cc: #{nth($ll-cal-colours, $i + 1)};
@@ -9604,7 +9629,7 @@ body.ll-calpage #page-header {
     &.is-overdue h4 {
         color: #c2410c;
         b {
-            background: #fff;
+            background: var(--mds-bg-surface-default);
             box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         }
     }
@@ -9711,7 +9736,7 @@ body.ll-calpage #page-header {
     height: 34px;
     flex: 0 0 auto;
     border-radius: 10px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
     color: #b45309;
     .ll-ico {
@@ -10158,7 +10183,7 @@ body.ll-calpage #page-header {
     font-weight: 600;
     white-space: nowrap;
     &.is-overdue {
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         color: #c2410c;
     }
@@ -10194,6 +10219,7 @@ body.ll-calpage #page-header {
     }
 }
 .ll-cal-drawercard {
+    // stylelint-disable-next-line csstree/validator
     width: min(420px, 100vw);
     height: 100%;
     overflow-y: auto;
@@ -10201,6 +10227,7 @@ body.ll-calpage #page-header {
     box-shadow: var(--ll-shadow-pop);
     animation: ll-slidein .18s ease-out;
 }
+
 @keyframes ll-slidein {
     from {
         transform: translateX(24px);
@@ -10270,6 +10297,7 @@ body.ll-calpage #page-header {
         font-weight: 600;
     }
 }
+
 @media (max-width: 1199.98px) {
     .ll-cal {
         grid-template-columns: minmax(0, 1fr);
@@ -10279,6 +10307,7 @@ body.ll-calpage #page-header {
         order: 2;
     }
 }
+
 @media (max-width: 767.98px) {
     .ll-cal-views span {
         display: none;
@@ -10312,7 +10341,9 @@ body.ll-calpage #page-header {
     font-weight: 700;
     color: #fff;
 }
-.ll-cal-dbody .ll-cal-tag { align-self: flex-start; }
+.ll-cal-dbody .ll-cal-tag {
+    align-self: flex-start;
+}
 
 // Grades overview.
 body.ll-gradespage #page-header {
@@ -10477,7 +10508,7 @@ body.ll-gradespage #page-header {
         color: var(--ll-accent-strong);
     }
     &.band-low {
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         color: #92400e;
     }
@@ -10596,6 +10627,7 @@ body.ll-gradespage #page-header {
         height: 14px;
     }
 }
+
 @media (max-width: 991.98px) {
     .ll-gr-hero {
         grid-template-columns: minmax(0, 1fr);
@@ -10698,7 +10730,7 @@ body.ll-badgespage #page-header {
     left: 12px;
     padding: 2px 9px;
     border-radius: 10px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
     color: #92400e;
     font-size: 11.5px;
@@ -11237,6 +11269,7 @@ body.ll-prefspage #page-header .header-button-group {
         height: 13px;
     }
 }
+
 @media (max-width: 767.98px) {
     .ll-np-head,
     .ll-np-row {
@@ -11269,7 +11302,8 @@ body.ll-profilepage #page-header {
 }
 .ll-pr-cover {
     height: 120px;
-    background: radial-gradient(circle at 20% 0, rgba(255, 255, 255, .35), transparent 40%),
+    background:
+        radial-gradient(circle at 20% 0, rgba(255, 255, 255, .35), transparent 40%),
         linear-gradient(120deg, var(--ll-accent), color-mix(in srgb, var(--ll-accent) 55%, #7f10f9));
 }
 .ll-pr-main {
@@ -11437,6 +11471,7 @@ body.ll-profilepage #page-header {
         max-width: 320px;
     }
 }
+
 @media (max-width: 991.98px) {
     .ll-pr-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -11796,6 +11831,7 @@ body.ll-app #region-main form.mform .fitem.row > .col-md-3 {
         }
     }
 }
+
 @media (max-width: 991.98px) {
     .ll-today-body {
         grid-template-columns: minmax(0, 1fr);
@@ -11856,7 +11892,7 @@ body.ll-app #region-main form.mform .fitem.row > .col-md-3 {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #cbd5e1;
+        background: var(--mds-color-gray-400);
         &.is-on {
             background: #24c45f;
         }
@@ -11864,7 +11900,7 @@ body.ll-app #region-main form.mform .fitem.row > .col-md-3 {
             background: #f59e0b;
         }
         &.is-off {
-            background: #94a3b8;
+            background: var(--mds-color-gray-500);
         }
     }
 }
@@ -11896,10 +11932,10 @@ body.ll-app #region-main form.mform .fitem.row > .col-md-3 {
         background: #f59e0b;
     }
     &.is-never .ll-dot {
-        background: #cbd5e1;
+        background: var(--mds-color-gray-400);
     }
     &.is-suspended .ll-dot {
-        background: #94a3b8;
+        background: var(--mds-color-gray-500);
     }
 }
 .ll-tag.is-soft {
@@ -11910,6 +11946,7 @@ body.ll-app #region-main form.mform .fitem.row > .col-md-3 {
     display: none;
 }
 .ll-pt-enrol {
+    // stylelint-disable-next-line csstree/validator
     width: min(600px, calc(100vw - 32px));
 }
 .ll-pt-paste summary {
@@ -11937,7 +11974,7 @@ body.ll-app #region-main form.mform .fitem.row > .col-md-3 {
     }
 }
 .ll-pill.ll-danger.is-armed {
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
     color: #c2410c;
     border-color: #fdba74;
@@ -12078,6 +12115,7 @@ body.ll-app #region-main form.mform .fitem.row > .col-md-3 {
         background: var(--ll-surface);
     }
 }
+
 @media (max-width: 991.98px) {
     .ll-rp-kpis {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -12244,18 +12282,19 @@ body.ll-app .toast {
     }
     &.alert-warning {
         --ll-notice-line: rgba(217, 119, 6, .4);
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         color: #92400e;
     }
+    // MDS Alert, success: light fill, thin brand-green outline, default text (AA contrast).
     &.alert-success {
-        --ll-notice-line: rgba(36, 196, 95, .4);
-        background: #24c45f;
-        color: #fff;
+        --ll-notice-line: rgba(36, 196, 95, .55);
+        background: var(--mds-bg-feedback-success-light, #ebf2eb);
+        color: var(--mds-text-default);
     }
     &.alert-danger {
         --ll-notice-line: rgba(234, 88, 12, .4);
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         color: #9a3412;
     }
@@ -12468,6 +12507,7 @@ body.ll-app .backup_progress {
     backdrop-filter: none;
     justify-content: flex-start;
 }
+
 @media (max-width: 767.98px) {
     .ll-cp-rules,
     .ll-cp-kpis {
@@ -12502,8 +12542,7 @@ body.ll-app #region-main > [role='main'] {
     gap: 12px;
     padding: 16px 18px;
     border-radius: 16px;
-    background: #fff;
-    box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
+    background: var(--mds-bg-surface-default);
     box-shadow: 0 0 0 1px #fed7aa;
     .ll-f {
         flex: 0 1 280px;
@@ -12550,7 +12589,7 @@ body.ll-app #region-main > [role='main'] {
         .ll-ico {
             width: 15px;
             height: 15px;
-            color: #24c45f;
+            color: var(--ll-green-ink);
             flex: 0 0 auto;
         }
         &.is-bad .ll-ico {
@@ -12576,10 +12615,10 @@ body.ll-app #region-main > [role='main'] {
         padding: 0 12px;
         border: 1px solid var(--ll-line);
         border-radius: 999px;
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         font-size: 13px;
         font-weight: 500;
-        color: var(--ll-ink-2, #475569);
+        color: var(--ll-ink-2, var(--mds-color-gray-700));
         transition: background .12s, border-color .12s;
     }
     .ll-ico {
@@ -12609,6 +12648,7 @@ body.ll-app #region-main > [role='main'] {
     border-radius: 50%;
     animation: ll-spin .8s linear infinite;
 }
+
 @keyframes ll-spin {
     to {
         transform: rotate(360deg);
@@ -12657,7 +12697,7 @@ body.ll-app #region-main > [role='main'] {
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: var(--ll-muted, #64748b);
+    color: var(--ll-muted, var(--mds-color-gray-600));
 }
 .ll-fcard-head .ll-bk-headlink {
     margin-left: auto;
@@ -12695,8 +12735,8 @@ body.ll-app #region-main > [role='main'] {
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: var(--ll-surface-2, #f1f5f9);
-    color: #64748b;
+    background: var(--ll-surface-2, var(--mds-color-gray-200));
+    color: var(--mds-color-gray-600);
     flex: 0 0 auto;
     .ll-ico {
         width: 18px;
@@ -12722,19 +12762,18 @@ body.ll-app #region-main > [role='main'] {
     }
     span {
         font-size: 12.5px;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
     }
 }
 .ll-bk-del.is-armed {
-    background: #fff;
-    box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
+    background: var(--mds-bg-surface-default);
     color: #ea580c;
     box-shadow: 0 0 0 1px #fdba74;
 }
 .ll-bk-empty {
     padding: 22px 0;
     text-align: center;
-    color: var(--ll-muted, #64748b);
+    color: var(--ll-muted, var(--mds-color-gray-600));
     font-size: 14px;
 }
 .ll-bk-auto {
@@ -12743,9 +12782,9 @@ body.ll-app #region-main > [role='main'] {
     gap: 8px;
     padding: 12px 16px;
     border-radius: 12px;
-    background: var(--ll-surface-2, #f1f5f9);
+    background: var(--ll-surface-2, var(--mds-color-gray-200));
     font-size: 13px;
-    color: #475569;
+    color: var(--mds-color-gray-700);
     .ll-ico {
         width: 16px;
         height: 16px;
@@ -12759,6 +12798,7 @@ body.ll-app #region-main > [role='main'] {
         color: #fff;
     }
 }
+
 @media (max-width: 640px) {
     .ll-bk-file {
         flex-wrap: wrap;
@@ -12804,7 +12844,7 @@ body.ll-app #region-main > [role='main'] {
     }
     > span:not(.ll-rt-dropico) {
         font-size: 13px;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
     }
     &:hover,
     &.is-over {
@@ -12832,7 +12872,7 @@ body.ll-app #region-main > [role='main'] {
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: var(--ll-muted, #64748b);
+    color: var(--ll-muted, var(--mds-color-gray-600));
 }
 .ll-rt-busy[hidden] {
     display: none;
@@ -12854,7 +12894,7 @@ body.ll-app #region-main > [role='main'] {
         transition: opacity .12s;
     }
     &:hover {
-        background: var(--ll-surface-2, #f1f5f9);
+        background: var(--ll-surface-2, var(--mds-color-gray-200));
         .ll-pill {
             opacity: 1;
         }
@@ -12881,7 +12921,7 @@ body.ll-app #region-main > [role='main'] {
     p {
         margin: 2px 0 10px;
         font-size: 13px;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
     }
 }
 .ll-rt-sumico {
@@ -12912,13 +12952,13 @@ body.ll-app #region-main > [role='main'] {
         gap: 5px;
         padding: 3px 10px;
         border-radius: 999px;
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: 0 0 0 1px var(--ll-line);
         font-size: 12.5px;
-        color: #475569;
+        color: var(--mds-color-gray-700);
     }
     b {
-        color: var(--ll-ink, #0f172a);
+        color: var(--ll-ink, var(--mds-color-gray-900));
     }
     .ll-ico {
         width: 13px;
@@ -12935,7 +12975,6 @@ body.ll-app #region-main > [role='main'] {
 .ll-rt-danger:has(input:checked) {
     border-color: #ea580c !important;
     background: #fff !important;
-    box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55) !important;
     box-shadow: 0 0 0 1px #ea580c !important;
     .ll-swcard-ico {
         background: #ea580c !important;
@@ -12978,7 +13017,6 @@ body.ll-app #region-main > [role='main'] {
 }
 
 // Theme pages inside a course keep the theme's spacing, whatever the course format sets.
-// stylelint-disable declaration-no-important
 body.ll-app.path-theme-lmslabs #page #topofscroll.main-inner {
     padding: 24px 32px 32px !important;
     max-width: none !important;
@@ -12988,12 +13026,12 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     margin: 0 !important;
     max-width: none !important;
 }
+
 @media (max-width: 767.98px) {
     body.ll-app.path-theme-lmslabs #page #topofscroll.main-inner {
         padding: 18px 16px 24px !important;
     }
 }
-// stylelint-enable declaration-no-important
 .ll-fnotice {
     display: flex;
     align-items: flex-start;
@@ -13033,7 +13071,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
         width: 16px;
         height: 16px;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: var(--mds-color-gray-500);
     }
     input {
         height: 40px;
@@ -13052,7 +13090,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     flex-direction: column;
     margin: 0;
     border-radius: 14px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: 0 0 0 1px var(--ll-line), 0 1px 2px rgba(15, 23, 42, .04);
     overflow: hidden;
     cursor: pointer;
@@ -13084,7 +13122,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     position: relative;
     display: block;
     aspect-ratio: 16 / 8;
-    background: var(--ll-surface-2, #f1f5f9);
+    background: var(--ll-surface-2, var(--mds-color-gray-200));
     img {
         width: 100%;
         height: 100%;
@@ -13130,7 +13168,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     }
     > span {
         font-size: 12.5px;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
     }
 }
 .ll-im-meta {
@@ -13160,7 +13198,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     margin-top: 18px;
     padding: 14px 16px 14px 20px;
     border-radius: 16px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: 0 0 0 1px var(--ll-line), 0 18px 40px rgba(15, 23, 42, .14);
     &[hidden] {
         display: none;
@@ -13186,13 +13224,14 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     }
     span {
         font-size: 12.5px;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
     }
 }
 .ll-im-replace {
-    margin: 0 !important; // stylelint-disable-line declaration-no-important
+    margin: 0 !important;
     max-width: 300px;
 }
+
 @media (max-width: 767.98px) {
     .ll-im-bar {
         flex-wrap: wrap;
@@ -13217,13 +13256,13 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
         flex-direction: column;
         padding: 10px 12px;
         border-radius: 10px;
-        background: var(--ll-surface-2, #f1f5f9);
+        background: var(--ll-surface-2, var(--mds-color-gray-200));
         font-size: 12.5px;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
         b {
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             font-size: 13px;
-            color: var(--ll-ink, #0f172a);
+            color: var(--ll-ink, var(--mds-color-gray-900));
         }
         &.is-need {
             background: color-mix(in srgb, var(--ll-accent) 8%, #fff);
@@ -13252,7 +13291,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
             height: 12px;
         }
         &.is-unknown {
-            background: #fff;
+            background: var(--mds-bg-surface-default);
             box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
             color: var(--ll-amber);
         }
@@ -13270,7 +13309,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
         text-align: left;
         font-size: 12px;
         font-weight: 700;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
         border-bottom: 1px solid var(--ll-line);
         white-space: nowrap;
     }
@@ -13297,7 +13336,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     padding: 0;
     list-style: none;
     font-size: 13px;
-    color: var(--ll-muted, #64748b);
+    color: var(--ll-muted, var(--mds-color-gray-600));
     text-align: center;
 }
 .ll-uu-actions {
@@ -13317,7 +13356,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     padding: 4px;
     margin-bottom: 16px;
     border-radius: 12px;
-    background: var(--ll-surface-2, #f1f5f9);
+    background: var(--ll-surface-2, var(--mds-color-gray-200));
     a {
         display: inline-flex;
         align-items: center;
@@ -13327,14 +13366,14 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
         border-radius: 9px;
         font-size: 13.5px;
         font-weight: 600;
-        color: #475569;
+        color: var(--mds-color-gray-700);
         text-decoration: none !important;
         .ll-ico {
             width: 16px;
             height: 16px;
         }
         &.is-on {
-            background: #fff;
+            background: var(--mds-bg-surface-default);
             color: var(--ll-accent);
             box-shadow: 0 1px 3px rgba(15, 23, 42, .12);
         }
@@ -13368,7 +13407,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     em {
         font-style: normal;
         font-weight: 600;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
     }
 }
 .ll-rl-msgs {
@@ -13380,7 +13419,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
 .ll-rl-msg {
     padding: 16px;
     border-radius: 14px;
-    background: var(--ll-surface-2, #f8fafc);
+    background: var(--ll-surface-2, var(--mds-color-gray-100));
     box-shadow: 0 0 0 1px var(--ll-line);
     h3 {
         margin: 0 0 10px;
@@ -13410,7 +13449,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     }
     span {
         font-size: 12.5px;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
     }
 }
 .ll-rl-due {
@@ -13427,12 +13466,12 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     font-weight: 700;
     text-align: center;
     &.is-soon {
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         color: var(--ll-amber);
     }
     &.is-due {
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         box-shadow: inset 0 0 0 1px rgba(247, 142, 8, .55);
         color: #c2410c;
     }
@@ -13521,7 +13560,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     gap: 14px;
     padding: 14px;
     border-radius: 14px;
-    background: var(--ll-surface-2, #f8fafc);
+    background: var(--ll-surface-2, var(--mds-color-gray-100));
     box-shadow: 0 0 0 1px var(--ll-line);
 }
 .ll-ap-thumb {
@@ -13530,10 +13569,10 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     flex: 0 0 72px;
     height: 72px;
     border-radius: 12px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: 0 0 0 1px var(--ll-line);
     overflow: hidden;
-    color: #94a3b8;
+    color: var(--mds-color-gray-500);
     img {
         width: 100%;
         height: 100%;
@@ -13562,7 +13601,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     }
     > span {
         font-size: 12.5px;
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
     }
 }
 .ll-ap-filebtns {
@@ -13585,11 +13624,11 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
 .ll-ap-prev {
     --pa: #2563eb;
     border-radius: 16px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     box-shadow: 0 0 0 1px var(--ll-line), 0 18px 40px rgba(15, 23, 42, .1);
     overflow: hidden;
     font-size: 12px;
-    color: #0f172a;
+    color: var(--mds-color-gray-900);
 }
 .ll-ap-prevtop {
     height: 30px;
@@ -13597,16 +13636,16 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    background: #fff;
-    border-bottom: 1px solid #e2e8f0;
-    color: #64748b;
+    background: var(--mds-bg-surface-default);
+    border-bottom: 1px solid var(--mds-color-gray-300);
+    color: var(--mds-color-gray-600);
     font-size: 11px;
 }
 .ll-ap-prevbody {
     display: grid;
     grid-template-columns: 112px 1fr;
     min-height: 250px;
-    background: #f1f5f9;
+    background: var(--mds-color-gray-200);
 }
 .ll-ap-prevnav {
     display: flex;
@@ -13619,13 +13658,13 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
         gap: 6px;
         padding: 6px 8px;
         border-radius: 7px;
-        color: #475569;
+        color: var(--mds-color-gray-700);
         .ll-ico {
             width: 13px;
             height: 13px;
         }
         &.is-on {
-            background: #fff;
+            background: var(--mds-bg-surface-default);
             color: var(--pa);
             font-weight: 600;
             box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
@@ -13650,8 +13689,8 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     flex: 0 0 24px;
     height: 24px;
     border-radius: 7px;
-    background: #fff;
-    box-shadow: 0 0 0 1px #e2e8f0;
+    background: var(--mds-bg-surface-default);
+    box-shadow: 0 0 0 1px var(--mds-color-gray-300);
     overflow: hidden;
     img {
         width: 100%;
@@ -13666,8 +13705,8 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     margin: 10px;
     padding: 14px;
     border-radius: 10px;
-    background: #fff;
-    box-shadow: 0 0 0 1px #e2e8f0;
+    background: var(--mds-bg-surface-default);
+    box-shadow: 0 0 0 1px var(--mds-color-gray-300);
     h4 {
         margin: 0 0 4px;
         font-size: 14px;
@@ -13675,7 +13714,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     }
     p {
         margin: 0 0 12px;
-        color: #64748b;
+        color: var(--mds-color-gray-600);
     }
 }
 .ll-ap-prevbtns {
@@ -13684,7 +13723,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     span {
         padding: 6px 12px;
         border-radius: 7px;
-        box-shadow: 0 0 0 1px #cbd5e1;
+        box-shadow: 0 0 0 1px var(--mds-color-gray-400);
         font-weight: 600;
         &.is-primary {
             background: var(--pa);
@@ -13697,7 +13736,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     height: 6px;
     margin-top: 14px;
     border-radius: 3px;
-    background: #e2e8f0;
+    background: var(--mds-color-gray-300);
     i {
         display: block;
         width: 62%;
@@ -13706,6 +13745,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
         background: var(--pa);
     }
 }
+
 @media (max-width: 1100px) {
     .ll-ap {
         grid-template-columns: 1fr;
@@ -13737,6 +13777,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     left: 0;
     min-width: 260px;
 }
+
 @media (max-width: 767.98px) {
     .ll-navicons {
         display: none;
@@ -13827,12 +13868,12 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     gap: 12px;
     padding: 18px;
     background: var(--ll-surface, #fff);
-    border: 1px solid var(--ll-line, #e5e7eb);
+    border: 1px solid var(--ll-line, var(--mds-color-gray-300));
     border-radius: 14px;
     transition: border-color .15s, box-shadow .15s;
 }
 .ll-cb-card.is-live {
-    border-color: color-mix(in srgb, var(--ll-accent, #2563eb) 35%, #e5e7eb);
+    border-color: color-mix(in srgb, var(--ll-accent, #0f6cbf) 35%, var(--mds-color-gray-300));
 }
 .ll-cb-card:hover {
     box-shadow: 0 6px 20px rgba(15, 23, 42, .06);
@@ -13859,14 +13900,14 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
 }
 .ll-cb-state {
     font-size: .78rem;
-    color: #64748b;
+    color: var(--mds-color-gray-600);
 }
 .ll-cb-card.is-live .ll-cb-state {
-    color: #24c45f;
+    color: var(--ll-green-ink);
 }
 .ll-cb-desc {
     margin: 0;
-    color: #475569;
+    color: var(--mds-color-gray-700);
     font-size: .88rem;
 }
 .ll-cb-rule {
@@ -13890,7 +13931,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     align-items: center;
     gap: 6px;
     font-size: .85rem;
-    color: #475569;
+    color: var(--mds-color-gray-700);
 }
 .ll-cb-count .ll-ico {
     width: 16px;
@@ -13906,8 +13947,8 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     margin: 0;
 }
 .ll-ib-people button.is-picked {
-    background: color-mix(in srgb, var(--ll-accent, #2563eb) 10%, #fff);
-    outline: 1px solid var(--ll-accent, #2563eb);
+    background: color-mix(in srgb, var(--ll-accent, #0f6cbf) 10%, #fff);
+    outline: 1px solid var(--ll-accent, #0f6cbf);
 }
 .ll-ib-people button:disabled {
     opacity: .5;
@@ -13935,20 +13976,20 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     flex-direction: column;
     gap: 6px;
     padding: 16px;
-    background: #fff;
-    border: 1px solid var(--ll-line, #e5e7eb);
+    background: var(--mds-bg-surface-default);
+    border: 1px solid var(--ll-line, var(--mds-color-gray-300));
     border-radius: 14px;
     text-decoration: none;
     color: inherit;
 }
 .ll-ov-card:hover {
-    border-color: var(--ll-accent, #2563eb);
+    border-color: var(--ll-accent, #0f6cbf);
     text-decoration: none;
 }
 .ll-ov-ico .ll-ico {
     width: 22px;
     height: 22px;
-    color: var(--ll-accent, #2563eb);
+    color: var(--ll-accent, #0f6cbf);
 }
 .ll-ov-main {
     display: grid;
@@ -13956,6 +13997,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     gap: 16px;
     align-items: start;
 }
+
 @media (max-width: 900px) {
     .ll-ov-main {
         grid-template-columns: 1fr;
@@ -13997,8 +14039,8 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    background: #fff;
-    border: 1px solid var(--ll-line, #e5e7eb);
+    background: var(--mds-bg-surface-default);
+    border: 1px solid var(--ll-line, var(--mds-color-gray-300));
     border-radius: 12px;
     margin-bottom: 8px;
 }
@@ -14015,7 +14057,7 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     gap: 6px;
 }
 .ll-ov-changes .ll-chip-tag small {
-    color: #94a3b8;
+    color: var(--mds-color-gray-500);
     margin-left: 6px;
 }
 
@@ -14096,14 +14138,15 @@ body.ll-login .ll-promo.ll-promo-compact {
     gap: 18px;
     align-items: start;
 }
+
 @media (max-width: 900px) {
     .ll-qb-main {
         grid-template-columns: 1fr;
     }
 }
 .ll-qb-cats {
-    background: #fff;
-    border: 1px solid var(--ll-line, #e5e7eb);
+    background: var(--mds-bg-surface-default);
+    border: 1px solid var(--ll-line, var(--mds-color-gray-300));
     border-radius: 14px;
     padding: 12px;
     display: flex;
@@ -14112,7 +14155,7 @@ body.ll-login .ll-promo.ll-promo-compact {
 }
 .ll-qb-cats h3 {
     font-size: .8rem;
-    color: #64748b;
+    color: var(--mds-color-gray-600);
     margin: 4px 8px 6px;
 }
 .ll-qb-cat {
@@ -14137,19 +14180,19 @@ body.ll-login .ll-promo.ll-promo-compact {
 .ll-qb-cat .ll-ico {
     width: 15px;
     height: 15px;
-    color: #94a3b8;
+    color: var(--mds-color-gray-500);
 }
 .ll-qb-cat b {
     font-weight: 500;
-    color: #64748b;
+    color: var(--mds-color-gray-600);
     font-size: .8rem;
 }
 .ll-qb-cat:hover {
-    background: #f1f5f9;
+    background: var(--mds-color-gray-200);
 }
 .ll-qb-cat.is-on {
-    background: color-mix(in srgb, var(--ll-accent, #2563eb) 10%, #fff);
-    color: var(--ll-accent, #2563eb);
+    background: color-mix(in srgb, var(--ll-accent, #0f6cbf) 10%, #fff);
+    color: var(--ll-accent, #0f6cbf);
 }
 .ll-qb-manage {
     margin: 8px 8px 2px;
@@ -14180,8 +14223,8 @@ body.ll-login .ll-promo.ll-promo-compact {
     align-items: center;
     gap: 12px;
     padding: 11px 14px;
-    background: #fff;
-    border: 1px solid var(--ll-line, #e5e7eb);
+    background: var(--mds-bg-surface-default);
+    border: 1px solid var(--ll-line, var(--mds-color-gray-300));
     border-radius: 12px;
     margin-bottom: 8px;
 }
@@ -14191,7 +14234,7 @@ body.ll-login .ll-promo.ll-promo-compact {
 .ll-qb-ico .ll-ico {
     width: 20px;
     height: 20px;
-    color: var(--ll-accent, #2563eb);
+    color: var(--ll-accent, #0f6cbf);
 }
 .ll-qb-name {
     flex: 1 1 auto;
@@ -14215,7 +14258,7 @@ body.ll-login .ll-promo.ll-promo-compact {
     flex: 1;
 }
 .ll-gb-scroll {
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     border: 1px solid var(--ll-line);
     border-radius: 14px;
     overflow: auto;
@@ -14235,7 +14278,7 @@ body.ll-login .ll-promo.ll-promo-compact {
 .ll-gb-table td {
     padding: 0;
     border-bottom: 1px solid var(--ll-line);
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     white-space: nowrap;
 }
 .ll-gb-table thead th {
@@ -14287,7 +14330,7 @@ body.ll-login .ll-promo.ll-promo-compact {
     min-width: 230px;
     padding: 8px 12px;
     text-align: left;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     border-right: 1px solid var(--ll-line);
 }
 .ll-gb-table thead .ll-gb-who {
@@ -14311,7 +14354,7 @@ body.ll-login .ll-promo.ll-promo-compact {
 }
 .ll-gb-table tbody tr:hover th,
 .ll-gb-table tbody tr:hover td {
-    background: #fafbfc;
+    background: var(--mds-bg-surface-subtle);
 }
 .ll-gb-cell {
     position: relative;
@@ -14373,7 +14416,7 @@ body.ll-login .ll-promo.ll-promo-compact {
         color: #fff;
     }
     &::after {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m8 12.5 2.8 2.8L16 9.5'/%3E%3C/svg%3E");
+        background-image: url([[pix:theme_lmslabs|mds/ll-6f6773b07a]]);
     }
 }
 .ll-gb-table tbody tr td.ll-gb-cell.band-fail,
@@ -14385,7 +14428,7 @@ body.ll-login .ll-promo.ll-promo-compact {
         color: #fff;
     }
     &::after {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 9 6 6M15 9l-6 6'/%3E%3C/svg%3E");
+        background-image: url([[pix:theme_lmslabs|mds/ll-9ddb9bd865]]);
     }
 }
 .ll-gb-table td.ll-gb-cell .ll-gb-input,
@@ -14687,8 +14730,9 @@ body.ll-login .ll-promo.ll-promo-compact {
 }
 .ll-gb-table tbody td.ll-gb-cell.is-waiting:not(.band-pass):not(.band-fail):hover,
 .ll-gb-table tbody td.ll-gb-cell:not(.band-pass):not(.band-fail):not(.is-total):focus-within {
-    background: #fff;
+    background: var(--mds-bg-surface-default);
 }
+
 @media (prefers-reduced-motion: reduce) {
     .ll-gb-table tbody td.ll-gb-cell {
         transition: none;
@@ -14727,7 +14771,6 @@ body.ll-app.ll-formatsync.aicourse-player-on #theme_boost-drawers-courseindex {
         padding-inline-end: 0;
     }
 }
-
 
 
 /* AI course format regions keep the format's own base size (16px / 1.5, as under Boost), so every
@@ -14851,6 +14894,7 @@ body.ll-mycourses-page #page-header {
         }
     }
 }
+
 @media (max-width: 820px) {
     .ll-mc-top {
         grid-template-columns: minmax(0, 1fr);
@@ -15158,6 +15202,7 @@ body.ll-mycourses-page #page-header {
         right: 0;
         bottom: 0;
         z-index: 1050;
+        // stylelint-disable-next-line csstree/validator
         width: min(560px, 100vw);
         overflow-y: auto;
         background: var(--ll-surface);
@@ -15321,18 +15366,23 @@ body.ll-help-open {
         box-shadow: 0 0 0 1.5px var(--ll-accent), 0 14px 26px -16px rgba(var(--ll-accent-rgb), .5);
     }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .ll-today-body .ll-mc-resume,
     .ll-today-due,
     .ll-mc-top .ll-mc-resume,
     .ll-mc-top .ll-mc-summary {
         transition: none;
-        &:hover { transform: none; }
+        &:hover {
+            transform: none;
+        }
     }
 }
 
 // A body heading that repeats the page title is hidden (see lmslabs.js).
-.ll-dupe-heading { display: none !important; }
+.ll-dupe-heading {
+    display: none !important;
+}
 
 // Thin progress bar shown the moment a view switch is clicked.
 .ll-switchbar {
@@ -15345,8 +15395,11 @@ body.ll-help-open {
     background: var(--ll-accent);
     animation: ll-switchbar 4s cubic-bezier(.1, .7, .3, 1) forwards;
 }
+
 @keyframes ll-switchbar {
-    to { width: 92%; }
+    to {
+        width: 92%;
+    }
 }
 
 // Help centre: guides open in a large centred popup, screenshot big on the left and the steps on the right.
@@ -15360,6 +15413,7 @@ body.ll-help-open {
         right: 50%;
         bottom: 4vh;
         left: auto;
+        // stylelint-disable-next-line csstree/validator
         width: min(1400px, 94vw);
         transform: translateX(50%);
         border: 0;
@@ -15441,6 +15495,7 @@ body.ll-help-open {
         aspect-ratio: 16 / 9;
     }
     .ll-help-panel {
+        // stylelint-disable-next-line csstree/validator
         width: min(1760px, 97vw);
         top: 2.5vh;
         bottom: 2.5vh;
@@ -15455,18 +15510,24 @@ body.ll-help-open {
 
 // Help popup: text on the left, screenshot on the right (reading order).
 .ll-help .ll-help-panel {
-    .ll-help-art-body { order: 1; }
+    .ll-help-art-body {
+        order: 1;
+    }
     .ll-help-fig {
         order: 2;
         border-right: 0;
         border-left: 1px solid var(--ll-line);
     }
 }
+
 @media (max-width: 900px) {
-    .ll-help .ll-help-panel .ll-help-fig { border-left: 0; }
+    .ll-help .ll-help-panel .ll-help-fig {
+        border-left: 0;
+    }
 }
 
 // Snappier page changes: the sidebar and top bar stay put while only the page area cross-fades.
+// stylelint-disable csstree/validator, property-no-unknown, selector-type-no-unknown
 @view-transition {
     navigation: auto;
 }
@@ -15484,6 +15545,7 @@ body.ll-navigating #region-main {
     opacity: .7;
     transition: opacity .15s ease .12s;
 }
+
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*),
     ::view-transition-old(*),
@@ -15491,9 +15553,11 @@ body.ll-navigating #region-main {
         animation: none !important;
     }
 }
+// stylelint-enable csstree/validator, property-no-unknown, selector-type-no-unknown
 
 // Help popup: wide screenshot column at full resolution, numbered pins that match the steps.
 .ll-help .ll-help-panel {
+    // stylelint-disable-next-line csstree/validator
     width: min(1880px, 98vw);
     .ll-help-article:not([hidden]) {
         grid-template-columns: minmax(380px, 440px) minmax(0, 1fr);
@@ -15514,7 +15578,7 @@ body.ll-navigating #region-main {
         margin: 0 auto;
         border: 1px solid var(--ll-line);
         border-top: 0;
-        background: #fff;
+        background: var(--mds-bg-surface-default);
         line-height: 0;
     }
     .ll-help-pin {
@@ -15586,7 +15650,7 @@ body.ll-navigating #region-main {
     border-radius: 999px;
     border: 1px solid var(--ll-line);
     background: transparent;
-    color: var(--ll-muted, #64748b);
+    color: var(--ll-muted, var(--mds-color-gray-600));
     font-size: .66rem;
     font-style: normal;
     font-weight: 600;
@@ -15611,7 +15675,7 @@ body.ll-navigating #region-main {
     gap: 20px;
     align-items: start;
     padding: 28px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     border: 1px solid var(--ll-line);
     border-radius: 14px;
 }
@@ -15624,12 +15688,12 @@ body.ll-navigating #region-main {
 }
 .ll-addon-hero p {
     margin: 0 0 10px;
-    color: #475569;
+    color: var(--mds-color-gray-700);
     max-width: 62ch;
 }
 .ll-addon-hero .ll-addon-where {
     font-size: .82rem;
-    color: var(--ll-muted, #64748b);
+    color: var(--ll-muted, var(--mds-color-gray-600));
 }
 .ll-addon-hero .ll-notice-actions {
     justify-content: flex-start;
@@ -15637,9 +15701,10 @@ body.ll-navigating #region-main {
 }
 .ll-addon-hint {
     font-size: .82rem;
-    color: var(--ll-muted, #64748b);
+    color: var(--ll-muted, var(--mds-color-gray-600));
     text-align: center;
 }
+
 @media (max-width: 640px) {
     .ll-addon-hero {
         grid-template-columns: 1fr;
@@ -15670,8 +15735,8 @@ body.ll-navigating #region-main {
 // and compact on the dashboard so they never push everything else down the page.
 // ---------------------------------------------------------------------
 .ll-main .tmx[data-tmx-root] {
-    --tmx-ink: #0f172a;
-    --tmx-muted: #64748b;
+    --tmx-ink: var(--mds-color-gray-900);
+    --tmx-muted: var(--mds-color-gray-600);
     --tmx-line: var(--ll-line);
     --tmx-green: var(--ll-accent);
     --tmx-green-deep: var(--ll-accent);
@@ -15681,14 +15746,14 @@ body.ll-navigating #region-main {
     --tmx-body-size: 14px;
     --tmx-secondary-size: 13px;
     --tmx-action-size: 14px;
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     border: 1px solid var(--ll-line);
     border-radius: 14px;
     box-shadow: none;
     font-family: inherit;
     line-height: 1.5;
     .tmx-kicker {
-        color: var(--ll-muted, #64748b);
+        color: var(--ll-muted, var(--mds-color-gray-600));
     }
     .tmx-kicker::before,
     .tmx-primary,
@@ -15732,7 +15797,7 @@ body.ll-app #region-main .table-responsive {
 }
 body.ll-app #region-main select[multiple],
 body.ll-app #region-main select[size]:not([size='1']) {
-    background: #fff;
+    background: var(--mds-bg-surface-default);
     border: 1px solid var(--ll-line);
     border-radius: 12px;
     min-height: 220px;
@@ -15744,7 +15809,9 @@ body.ll-app #region-main select[size]:not([size='1']) {
         padding: 7px 10px;
     }
     option:checked {
-        background: rgba(var(--ll-accent-rgb), .14) linear-gradient(0deg, rgba(var(--ll-accent-rgb), .14), rgba(var(--ll-accent-rgb), .14));
+        background:
+            rgba(var(--ll-accent-rgb), .14)
+            linear-gradient(0deg, rgba(var(--ll-accent-rgb), .14), rgba(var(--ll-accent-rgb), .14));
         color: var(--ll-accent);
         font-weight: 600;
     }
@@ -15889,8 +15956,8 @@ body.ll-app .ll-main .trainingmatrix-container .tm-header {
         z-index: 2200;
         padding: 6px 10px;
         border-radius: 8px;
-        background: #0f172a;
-        color: #f8fafc;
+        background: var(--mds-color-gray-900);
+        color: var(--mds-color-gray-100);
         font-size: 12px;
         font-weight: 500;
         line-height: 1.3;

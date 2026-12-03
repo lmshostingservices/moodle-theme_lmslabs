@@ -42,23 +42,26 @@ $PAGE->add_body_class('ll-reportspage');
 
 $rows = array_values(
     array_filter(
-    participants::rows($course), function ($r) {
-    return $r['learner'];
-}
-)
+        participants::rows($course),
+        function ($r) {
+            return $r['learner'];
+        }
+    )
 );
 $learners = count($rows);
 $active7 = count(
     array_filter(
-    $rows, function ($r) {
-    return $r['lastts'] > time() - 7 * DAYSECS;
-}
-)
+        $rows,
+        function ($r) {
+            return $r['lastts'] > time() - 7 * DAYSECS;
+        }
+    )
 );
 $prog = array_filter(
-    array_column($rows, 'progress'), function ($p) {
-    return $p !== null;
-}
+    array_column($rows, 'progress'),
+    function ($p) {
+        return $p !== null;
+    }
 );
 $avg = $prog ? (int)round(array_sum($prog) / count($prog)) : null;
 $completed = $DB->count_records_select('course_completions', 'course = ? AND timecompleted IS NOT NULL', [$course->id]);
@@ -89,15 +92,17 @@ for ($i = 0; $i < 14; $i++) {
 // Who needs a nudge: never started, then longest away.
 $attention = array_values(
     array_filter(
-    $rows, function ($r) {
-    return in_array($r['status'], ['never', 'idle']);
-}
-)
+        $rows,
+        function ($r) {
+            return in_array($r['status'], ['never', 'idle']);
+        }
+    )
 );
 usort(
-    $attention, function ($a, $b) {
-    return $a['lastts'] <=> $b['lastts'];
-}
+    $attention,
+    function ($a, $b) {
+        return $a['lastts'] <=> $b['lastts'];
+    }
 );
 $attention = array_slice($attention, 0, 6);
 
@@ -113,32 +118,60 @@ $add = function ($icon, $name, $desc, $path, $params, $cap) use (&$links, $ctx) 
         'url' => (new moodle_url($path, $params))->out(false)];
 };
 $add(
-    'circle-check-big', get_string('rp_progress', 'theme_lmslabs'), get_string('ph_progress', 'theme_lmslabs'),
-    '/report/progress/index.php', ['course' => $course->id], 'report/progress:view'
+    'circle-check-big',
+    get_string('rp_progress', 'theme_lmslabs'),
+    get_string('ph_progress', 'theme_lmslabs'),
+    '/report/progress/index.php',
+    ['course' => $course->id],
+    'report/progress:view'
 );
 $add(
-    'chart-column', get_string('grades', 'grades'), get_string('ph_grader', 'theme_lmslabs'),
-    '/grade/report/grader/index.php', ['id' => $course->id], 'gradereport/grader:view'
+    'chart-column',
+    get_string('grades', 'grades'),
+    get_string('ph_grader', 'theme_lmslabs'),
+    '/grade/report/grader/index.php',
+    ['id' => $course->id],
+    'gradereport/grader:view'
 );
 $add(
-    'scroll-text', get_string('rp_logs', 'theme_lmslabs'), get_string('ph_logs', 'theme_lmslabs'),
-    '/report/log/index.php', ['id' => $course->id], 'report/log:view'
+    'scroll-text',
+    get_string('rp_logs', 'theme_lmslabs'),
+    get_string('ph_logs', 'theme_lmslabs'),
+    '/report/log/index.php',
+    ['id' => $course->id],
+    'report/log:view'
 );
 $add(
-    'activity', get_string('rp_outline', 'theme_lmslabs'), get_string('ph_outline', 'theme_lmslabs'),
-    '/report/outline/index.php', ['id' => $course->id], 'report/outline:view'
+    'activity',
+    get_string('rp_outline', 'theme_lmslabs'),
+    get_string('ph_outline', 'theme_lmslabs'),
+    '/report/outline/index.php',
+    ['id' => $course->id],
+    'report/outline:view'
 );
 $add(
-    'users', get_string('rp_participation', 'theme_lmslabs'), get_string('ph_participation', 'theme_lmslabs'),
-    '/report/participation/index.php', ['id' => $course->id], 'report/participation:view'
+    'users',
+    get_string('rp_participation', 'theme_lmslabs'),
+    get_string('ph_participation', 'theme_lmslabs'),
+    '/report/participation/index.php',
+    ['id' => $course->id],
+    'report/participation:view'
 );
 $add(
-    'trophy', get_string('rp_completion', 'theme_lmslabs'), get_string('ph_coursecompletion', 'theme_lmslabs'),
-    '/report/completion/index.php', ['course' => $course->id], 'report/completion:view'
+    'trophy',
+    get_string('rp_completion', 'theme_lmslabs'),
+    get_string('ph_coursecompletion', 'theme_lmslabs'),
+    '/report/completion/index.php',
+    ['course' => $course->id],
+    'report/completion:view'
 );
 $add(
-    'clock', get_string('rp_live', 'theme_lmslabs'), get_string('rp_live_desc', 'theme_lmslabs'),
-    '/report/loglive/index.php', ['id' => $course->id], 'report/loglive:view'
+    'clock',
+    get_string('rp_live', 'theme_lmslabs'),
+    get_string('rp_live_desc', 'theme_lmslabs'),
+    '/report/loglive/index.php',
+    ['id' => $course->id],
+    'report/loglive:view'
 );
 
 $data = [

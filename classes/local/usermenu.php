@@ -61,19 +61,26 @@ class usermenu {
             $item('calendar', get_string('calendar', 'calendar'), '/theme/lmslabs/calendar.php', [], 'calendar'),
             $item('grades', get_string('grades', 'grades'), '/theme/lmslabs/mygrades.php', [], 'chart-column'),
             !empty($CFG->enablebadges) ? $item(
-                'badges', get_string('mybadges', 'theme_lmslabs'), '/theme/lmslabs/mybadges.php', [],
+                'badges',
+                get_string('mybadges', 'theme_lmslabs'),
+                '/theme/lmslabs/mybadges.php',
+                [],
                 'award'
             ) : null,
-        ])
+            ])
         );
         $inbox = array_values(
             array_filter([
             !empty($CFG->messaging) ? $item(
-                'messages', get_string('messages', 'message'), '/theme/lmslabs/messages.php', [],
-                'message-square', $unread
+                'messages',
+                get_string('messages', 'message'),
+                '/theme/lmslabs/messages.php',
+                [],
+                'message-square',
+                $unread
             ) : null,
             $item('notifications', get_string('notifications', 'message'), '/theme/lmslabs/notifications.php', [], 'bell'),
-        ])
+            ])
         );
         $account = [
             $item('profile', get_string('profile'), '/theme/lmslabs/profile.php', [], 'user-round'),
@@ -113,7 +120,7 @@ class usermenu {
                 ['title' => get_string('um_inbox', 'theme_lmslabs'), 'items' => $inbox],
                 ['title' => get_string('um_account', 'theme_lmslabs'), 'items' => $account],
                 $more ? ['title' => get_string('um_more', 'theme_lmslabs'), 'items' => $more] : null,
-            ])
+                ])
             ),
             'unread' => $unread ?: null,
             'logouturl' => $logout,

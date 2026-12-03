@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * Overrides: pick an assignment or quiz, pick people or a group, change dates, time or attempts, done.
  *
@@ -77,9 +76,13 @@ if ($cm) {
         $type = in_array($f, ['timelimit', 'attempts']) ? 'number' : ($f === 'password' ? 'text' : 'datetime-local');
         $val = $inst->$f ?? 0;
         $fields[] = [
-            'name' => $f, 'label' => get_string('ov_f_' . $f, 'theme_lmslabs'), 'tip' => get_string('ov_tip_' . $f, 'theme_lmslabs'),
+            'name' => $f, 'label' => get_string('ov_f_' . $f, 'theme_lmslabs'), 'tip' => get_string(
+                'ov_tip_' . $f,
+                'theme_lmslabs'
+            ),
             'date' => $type === 'datetime-local', 'number' => $type === 'number', 'text' => $type === 'text',
-            'base' => $type === 'datetime-local' ? overrides::input((int)$val) : ($f === 'timelimit' ? (int)round($val / 60) : $val),
+            'base' => $type === 'datetime-local' ? overrides::input((int)$val) : ($f === 'timelimit' ? (int)round($val / 60)
+                : $val),
             'hasbase' => (bool)$val,
             'shown' => $type === 'datetime-local' ? ($val ? overrides::show((int)$val) : get_string('ov_nodate', 'theme_lmslabs'))
                 : ($f === 'timelimit' ? ($val ? format_time($val) : get_string('cb_unlimited', 'theme_lmslabs'))
@@ -100,12 +103,13 @@ if ($cm) {
     // Only offer quick buttons that have something to build on.
     $quick = array_values(
         array_filter(
-        $quick, function ($q) use ($inst, $isquiz) {
-        $map = ['timelimit' => 'timelimit', 'timelimitpct' => 'timelimit', 'attempts' => 'attempts',
-            'timeclose' => 'timeclose', 'duedate' => 'duedate'];
-        return !empty($inst->{$map[$q['act']]});
-    }
-    )
+            $quick,
+            function ($q) use ($inst, $isquiz) {
+                $map = ['timelimit' => 'timelimit', 'timelimitpct' => 'timelimit', 'attempts' => 'attempts',
+                'timeclose' => 'timeclose', 'duedate' => 'duedate'];
+                return !empty($inst->{$map[$q['act']]});
+            }
+        )
     );
     $data += [
         'cmid' => $cm->id,

@@ -1,0 +1,963 @@
+// stylelint-disable declaration-no-important
+// =====================================================================
+// Moodle Design System bridge (Premium SaaS v1.6.0)
+//
+// Moodle core pages, plugin pages and the theme's own screens still emit
+// Bootstrap and theme (.ll-*) markup. This layer gives every one of those
+// standard controls the MDS 5.6.0 anatomy, sizes, tokens and states, with
+// the LMS Labs premium finish from scss/mds/_premium.scss. Loaded last.
+//
+// Rules: MDS token names only (new values live in --lx-* / --ll-*), MDS
+// sizes kept (input 42px, switch 32x18, pagination 34px, button 40px md /
+// 32px sm), focus = MDS 2px outline + premium 3px halo, WCAG 2.2 AA.
+// =====================================================================
+
+@keyframes lx-pop {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// ---------------------------------------------------------------------
+// 1. Type foundations
+// ---------------------------------------------------------------------
+:where(body.mds-premium) {
+    font-family: var(--ll-font, var(--mds-font-family-base)), "Noto Sans", system-ui, sans-serif;
+    color: var(--mds-text-default);
+    line-height: var(--mds-line-height-paragraph-default);
+
+    code,
+    kbd,
+    pre,
+    samp {
+        font-family: var(--mds-font-family-code), SFMono-Regular, Consolas, monospace;
+    }
+    small,
+    .small {
+        font-size: var(--mds-font-size-paragraph-small);
+    }
+    .lead {
+        font-size: var(--mds-font-size-paragraph-lead);
+    }
+    .text-muted {
+        color: var(--mds-text-muted) !important;
+    }
+}
+
+// ---------------------------------------------------------------------
+// 2. Buttons (Bootstrap .btn everywhere = MDS Button)
+// ---------------------------------------------------------------------
+:where(body.mds-premium) {
+    .btn:not(.btn-link):not(.btn-icon):not(.btn-close):not(.ll-gr-go) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--mds-spacing-xs);
+        min-height: 2.5rem;
+        padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+        border-radius: var(--mds-border-radius-md);
+        font-family: inherit;
+        font-size: var(--mds-font-size-paragraph-default);
+        font-weight: var(--mds-font-weight-medium);
+        line-height: var(--mds-line-height-paragraph-default);
+        letter-spacing: 0;
+        transition:
+            background-color var(--lx-fast, 150ms) var(--lx-ease, ease),
+            border-color var(--lx-fast, 150ms) var(--lx-ease, ease),
+            color var(--lx-fast, 150ms) var(--lx-ease, ease),
+            box-shadow var(--lx-fast, 150ms) var(--lx-ease, ease),
+            transform var(--lx-fast, 150ms) var(--lx-ease, ease);
+        &:active:not(:disabled) {
+            transform: translateY(.5px);
+        }
+        .ll-ico,
+        > i.icon,
+        > .icon {
+            width: var(--mds-icons-xs);
+            height: var(--mds-icons-xs);
+            font-size: var(--mds-icons-xs);
+            margin: 0;
+        }
+        &.btn-sm,
+        &.mds-btn--size-sm {
+            min-height: 2rem;
+            padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
+            border-radius: var(--mds-border-radius-sm);
+            font-size: var(--mds-font-size-paragraph-small);
+            line-height: var(--mds-line-height-paragraph-small);
+            .ll-ico,
+            > i.icon,
+            > .icon {
+                width: var(--mds-icons-xxs);
+                height: var(--mds-icons-xxs);
+                font-size: var(--mds-icons-xxs);
+            }
+        }
+        &.btn-lg,
+        &.mds-btn--size-lg {
+            min-height: 3rem;
+            padding: var(--mds-spacing-sm) var(--mds-spacing-md);
+        }
+        &:focus-visible {
+            outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+            outline-offset: var(--mds-spacing-offset);
+            box-shadow: var(--lx-ring);
+        }
+    }
+
+    // Primary.
+    .btn-primary,
+    .btn-primary:disabled,
+    .btn-primary.disabled {
+        background-color: var(--mds-bg-interactive-primary-default);
+        border: 0;
+        color: var(--mds-text-inverse);
+        box-shadow: var(--lx-shadow-xs), var(--lx-highlight), inset 0 0 0 1px rgba(0, 0, 0, .08);
+    }
+    .btn-primary:hover,
+    .btn-primary:not(:disabled):not(.disabled):active,
+    .btn-primary.active {
+        background-color: var(--mds-bg-interactive-primary-hover);
+        color: var(--mds-text-inverse);
+    }
+    .btn-primary:disabled,
+    .btn-primary.disabled {
+        opacity: .55;
+        box-shadow: none;
+    }
+
+    // Secondary: premium white surface button with a border (MDS secondary, premium finish).
+    .btn-secondary,
+    .btn-light,
+    .btn-default {
+        background-color: var(--mds-bg-surface-default);
+        border: 0;
+        color: var(--mds-text-default);
+        box-shadow: var(--lx-shadow-xs), inset 0 0 0 1px var(--mds-border-interactive-secondary-default);
+        &:hover,
+        &.active,
+        &:not(:disabled):not(.disabled):active {
+            background-color: var(--mds-bg-surface-subtle);
+            color: var(--mds-text-default);
+            box-shadow: var(--lx-shadow-xs), inset 0 0 0 1px var(--mds-border-interactive-secondary-hover);
+        }
+        &:disabled,
+        &.disabled {
+            background-color: var(--mds-bg-surface-subtle);
+            color: var(--mds-text-muted);
+            box-shadow: inset 0 0 0 1px var(--mds-border-subtle);
+        }
+    }
+
+    // Outlines tint on hover instead of flooding.
+    .btn-outline-primary {
+        background: transparent;
+        border: var(--mds-stroke-weight-sm) solid var(--mds-border-interactive-primary-default);
+        color: var(--mds-text-link-primary-default);
+        &:hover,
+        &.active,
+        &:not(:disabled):not(.disabled):active {
+            background-color: var(--mds-bg-interactive-primary-default-light);
+            border-color: var(--mds-bg-interactive-primary-default);
+            color: var(--mds-text-link-primary-default);
+        }
+    }
+    .btn-outline-secondary {
+        background: transparent;
+        border: var(--mds-stroke-weight-sm) solid var(--mds-border-interactive-secondary-default);
+        color: var(--mds-text-default);
+        box-shadow: none;
+        &:hover,
+        &.active,
+        &:not(:disabled):not(.disabled):active {
+            background-color: var(--mds-bg-surface-subtle);
+            border-color: var(--mds-border-interactive-secondary-hover);
+            color: var(--mds-text-default);
+        }
+    }
+    .btn-danger {
+        background-color: var(--mds-bg-interactive-danger-default);
+        border: 0;
+        color: var(--mds-text-inverse);
+        box-shadow: var(--lx-shadow-xs), var(--lx-highlight), inset 0 0 0 1px rgba(0, 0, 0, .08);
+        &:hover,
+        &:not(:disabled):not(.disabled):active {
+            background-color: var(--mds-bg-interactive-danger-hover);
+            color: var(--mds-text-inverse);
+        }
+        &:focus-visible {
+            outline-color: var(--mds-focus-danger);
+            box-shadow: var(--lx-ring-danger);
+        }
+    }
+    .btn-outline-danger {
+        background: transparent;
+        border: var(--mds-stroke-weight-sm) solid var(--mds-border-interactive-danger-default);
+        color: var(--mds-text-danger);
+        &:hover,
+        &:not(:disabled):not(.disabled):active {
+            background-color: var(--mds-bg-interactive-danger-default-light);
+            color: var(--mds-text-danger);
+        }
+    }
+    .btn-ghost {
+        background: transparent;
+        border: 0;
+        color: var(--mds-text-subtle);
+        &:hover {
+            background-color: var(--mds-bg-surface-strong);
+            color: var(--mds-text-default);
+        }
+    }
+
+    // Links: MDS Link (primary), underline offset, never a button look.
+    .btn-link {
+        color: var(--mds-text-link-primary-default);
+        text-underline-offset: 3px;
+        &:hover {
+            color: var(--mds-text-link-primary-hover);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// 3. Fields (MDS Input / Select / Text area: 42px, 8px radius)
+// ---------------------------------------------------------------------
+:where(body.mds-premium) {
+    .form-control,
+    .custom-select,
+    .form-select {
+        min-height: 2.625rem;
+        padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+        border: var(--mds-stroke-weight-sm) solid var(--mds-border-interactive-secondary-default);
+        border-radius: var(--lx-radius-control, var(--mds-border-radius-md));
+        background-color: var(--mds-bg-surface-default);
+        color: var(--mds-text-default);
+        font-size: var(--mds-font-size-paragraph-default);
+        line-height: var(--mds-line-height-paragraph-default);
+        box-shadow: var(--lx-shadow-xs);
+        transition: border-color var(--lx-fast, 150ms) var(--lx-ease, ease), box-shadow var(--lx-fast, 150ms) var(--lx-ease, ease);
+        &::placeholder {
+            color: var(--mds-text-muted);
+            opacity: 1;
+        }
+        &:hover:not(:disabled):not(:focus) {
+            border-color: var(--mds-border-interactive-secondary-hover);
+        }
+        &:focus {
+            outline: none;
+            border-color: var(--mds-border-interactive-primary-default);
+            box-shadow: var(--lx-ring);
+        }
+        &.is-invalid {
+            border-color: var(--mds-border-interactive-danger-default);
+            &:focus {
+                box-shadow: var(--lx-ring-danger);
+            }
+        }
+        &:disabled,
+        &[readonly] {
+            background-color: var(--mds-bg-surface-subtle);
+            border-color: var(--mds-border-default);
+            box-shadow: none;
+        }
+    }
+    textarea.form-control {
+        min-height: 5.5rem;
+    }
+    // Room for the select chevron (MDS Select: 12px start padding, chevron at the end).
+    .form-select,
+    .custom-select,
+    select.form-control {
+        padding-right: 2.25rem;
+        background-position: right .75rem center;
+    }
+    .form-control-sm,
+    .form-select-sm {
+        min-height: 2rem;
+        font-size: var(--mds-font-size-paragraph-small);
+        padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
+    }
+    .col-form-label,
+    .form-label,
+    label.ll-label {
+        color: var(--mds-text-default);
+        font-size: var(--mds-font-size-paragraph-default);
+        font-weight: var(--mds-font-weight-medium);
+    }
+    .form-text,
+    .form-control-feedback,
+    .ll-help-text {
+        font-size: var(--mds-font-size-paragraph-small);
+        color: var(--mds-text-muted);
+    }
+    .invalid-feedback,
+    .form-control-feedback.invalid-feedback {
+        color: var(--mds-text-danger);
+        font-size: var(--mds-font-size-paragraph-small);
+    }
+
+    // Checkbox and radio (MDS: 16px box, 4px radius, primary when checked).
+    .form-check-input:not([role="switch"]) {
+        width: 1rem;
+        height: 1rem;
+        margin-top: .25rem;
+        border: var(--mds-stroke-weight-sm) solid var(--mds-border-interactive-secondary-default);
+        background-color: var(--mds-bg-surface-default);
+        box-shadow: var(--lx-shadow-xs);
+        &[type="checkbox"] {
+            border-radius: var(--mds-border-radius-xs);
+        }
+        &:hover:not(:disabled) {
+            border-color: var(--mds-bg-interactive-primary-default);
+        }
+        &:checked,
+        &:indeterminate {
+            background-color: var(--mds-bg-interactive-primary-default);
+            border-color: var(--mds-bg-interactive-primary-default);
+        }
+        &:focus-visible {
+            outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+            outline-offset: var(--mds-spacing-offset);
+            box-shadow: var(--lx-ring);
+        }
+        &.is-invalid {
+            border-color: var(--mds-border-interactive-danger-default);
+        }
+    }
+    .form-check-label {
+        color: var(--mds-text-default);
+    }
+
+    // Bootstrap switches (MDS Switch geometry: 32x18 track, 12px thumb, 14px travel).
+    .form-switch .form-check-input,
+    .form-check-input[role="switch"] {
+        width: 2rem;
+        height: 1.125rem;
+        border: 0;
+        border-radius: var(--mds-border-radius-pill);
+        background-color: var(--mds-bg-switch-track-default);
+        box-shadow: inset 0 1px 2px rgba(16, 24, 40, .12);
+        &:checked {
+            background-color: var(--mds-bg-interactive-primary-default);
+        }
+        &:focus-visible {
+            box-shadow: var(--lx-ring);
+        }
+    }
+}
+
+// Theme switch (.ll-switch-track) = MDS Switch: 32x18 track, white 12px thumb, primary when on.
+body.mds-premium .ll-switch-track {
+    width: 2rem;
+    height: 1.125rem;
+    border-radius: var(--mds-border-radius-pill);
+    background: var(--mds-bg-switch-track-default);
+    box-shadow: inset 0 1px 2px rgba(16, 24, 40, .12);
+    transition: background-color var(--lx-base, 200ms) var(--lx-ease, ease);
+    &::after {
+        top: 3px;
+        left: 3px;
+        width: .75rem;
+        height: .75rem;
+        background: var(--mds-bg-switch-thumb-default);
+        box-shadow: 0 1px 2px rgba(16, 24, 40, .25);
+        transition:
+            transform var(--lx-base, 200ms) var(--lx-ease, ease),
+            background-color var(--lx-base, 200ms) var(--lx-ease, ease);
+    }
+}
+body.mds-premium input:checked + .ll-switch-track,
+body.mds-premium .ll-switch input:checked + .ll-switch-track,
+body.mds-premium .ll-toggle input:checked + .ll-switch-track,
+body.mds-premium .ll-toggle input:checked ~ .ll-switch-track,
+body.mds-premium label input:checked ~ .ll-switch-track {
+    background: var(--mds-bg-interactive-primary-default);
+    &::after {
+        transform: translateX(14px);
+        background: #fff;
+    }
+}
+body.mds-premium input:focus-visible + .ll-switch-track,
+body.mds-premium input:focus-visible ~ .ll-switch-track {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: 2px;
+    box-shadow: var(--lx-ring);
+}
+body.mds-premium .ll-switch-label,
+body.mds-premium .ll-toggle-text strong {
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    color: var(--mds-text-default);
+}
+
+// ---------------------------------------------------------------------
+// 4. Theme pills (.ll-pill) = MDS Button, small secondary (or primary)
+// ---------------------------------------------------------------------
+body.mds-premium .ll-pill {
+    height: 2rem;
+    gap: var(--mds-spacing-xs);
+    padding: 0 var(--mds-spacing-sm);
+    border: 0;
+    border-radius: var(--mds-border-radius-sm);
+    background: var(--mds-bg-surface-default);
+    color: var(--mds-text-default);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: var(--mds-font-weight-medium);
+    box-shadow: var(--lx-shadow-xs), inset 0 0 0 1px var(--mds-border-interactive-secondary-default);
+    .ll-ico {
+        width: var(--mds-icons-xxs);
+        height: var(--mds-icons-xxs);
+        color: var(--mds-text-muted);
+    }
+    &:hover {
+        background: var(--mds-bg-surface-subtle);
+        color: var(--mds-text-default);
+        box-shadow: var(--lx-shadow-xs), inset 0 0 0 1px var(--mds-border-interactive-secondary-hover);
+    }
+    &:focus-visible {
+        outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+        outline-offset: var(--mds-spacing-offset);
+        box-shadow: var(--lx-ring);
+    }
+    &.ll-pill-solid {
+        background: var(--mds-bg-interactive-primary-default);
+        color: var(--mds-text-inverse);
+        box-shadow: var(--lx-shadow-xs), var(--lx-highlight), inset 0 0 0 1px rgba(0, 0, 0, .08);
+        .ll-ico {
+            color: inherit;
+        }
+        &:hover {
+            background: var(--mds-bg-interactive-primary-hover);
+            color: var(--mds-text-inverse);
+        }
+    }
+    &.ll-pill-warn {
+        background: var(--mds-bg-feedback-warning-light);
+        color: var(--mds-text-feedback-warning);
+        box-shadow: inset 0 0 0 1px var(--mds-border-feedback-warning);
+        .ll-ico {
+            color: inherit;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// 5. Badges (MDS Badge: 14px medium, 4/8 padding, 6px radius, never an action)
+// ---------------------------------------------------------------------
+:where(body.mds-premium) {
+    .badge,
+    .ll-tag,
+    .ll-badge-new {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--mds-spacing-xxs);
+        padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
+        border-radius: var(--mds-border-radius-sm);
+        font-size: var(--mds-font-size-paragraph-small);
+        font-weight: var(--mds-font-weight-medium);
+        line-height: var(--mds-line-height-paragraph-xs);
+        letter-spacing: .01em;
+        white-space: nowrap;
+        vertical-align: baseline;
+    }
+    .badge:empty {
+        display: none;
+    }
+    .badge.rounded-pill,
+    .badge-pill {
+        border-radius: var(--mds-border-radius-pill);
+    }
+    // Subtle secondary badge for the theme's small labels (sidebar "Add-on", "New", counts).
+    .ll-tag {
+        padding: 2px var(--mds-spacing-xs);
+        border: var(--mds-stroke-weight-sm) solid var(--mds-border-feedback-secondary);
+        background: var(--mds-bg-feedback-secondary-subtle);
+        color: var(--mds-text-feedback-secondary);
+        font-size: .75rem;
+        font-style: normal;
+    }
+    .badge.bg-primary,
+    .badge.text-bg-primary,
+    .badge-primary {
+        background-color: var(--mds-bg-feedback-primary-default) !important;
+        color: var(--mds-text-inverse);
+    }
+    .badge.bg-secondary,
+    .badge.text-bg-secondary,
+    .badge-secondary {
+        background-color: var(--mds-bg-feedback-secondary-default) !important;
+        color: var(--mds-text-feedback-secondary);
+    }
+    .badge.bg-danger,
+    .badge.text-bg-danger,
+    .badge-danger {
+        background-color: var(--mds-bg-feedback-danger-default) !important;
+        color: var(--mds-text-inverse);
+    }
+    .badge.bg-warning,
+    .badge.text-bg-warning,
+    .badge-warning {
+        background-color: var(--mds-bg-feedback-warning-default) !important;
+        color: var(--mds-color-yellow-800, #604520);
+    }
+    .badge.bg-info,
+    .badge.text-bg-info,
+    .badge-info {
+        background-color: var(--mds-bg-feedback-info-default) !important;
+        color: var(--mds-text-inverse);
+    }
+    .badge:not([class*="bg-"]):not([class*="badge-"]) {
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+    }
+}
+
+// ---------------------------------------------------------------------
+// 6. Alerts (MDS Alert: 16px padding, 1px feedback border, light fill, title semibold)
+// ---------------------------------------------------------------------
+:where(body.mds-premium) .alert {
+    padding: var(--mds-spacing-md);
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-feedback-primary);
+    border-radius: var(--lx-radius-card, var(--mds-border-radius-lg));
+    background-color: var(--mds-bg-feedback-primary-light);
+    color: var(--mds-text-default);
+    font-size: var(--mds-font-size-paragraph-default);
+    box-shadow: var(--lx-shadow-xs);
+    .alert-heading,
+    strong:first-child {
+        font-weight: var(--mds-font-weight-semibold);
+    }
+    a:not(.btn) {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    &.alert-success {
+        border-color: var(--mds-border-feedback-success);
+        background-color: var(--mds-bg-feedback-success-light);
+    }
+    &.alert-warning {
+        border-color: var(--mds-border-feedback-warning);
+        background-color: var(--mds-bg-feedback-warning-light);
+    }
+    &.alert-danger,
+    &.alert-error {
+        border-color: var(--mds-border-feedback-danger);
+        background-color: var(--mds-bg-feedback-danger-light);
+    }
+    &.alert-secondary,
+    &.alert-light {
+        border-color: var(--mds-border-default);
+        background-color: var(--mds-bg-surface-subtle);
+    }
+}
+
+// ---------------------------------------------------------------------
+// 7. Menus, tooltips, popovers (MDS Dropdown / Tooltip, premium overlays)
+// ---------------------------------------------------------------------
+:where(body.mds-premium) {
+    .dropdown-menu {
+        padding: var(--mds-spacing-xxs);
+        border: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
+        border-radius: var(--lx-radius-card, var(--mds-border-radius-lg));
+        background: var(--mds-bg-surface-default);
+        box-shadow: var(--lx-shadow-lg);
+        font-size: var(--mds-font-size-paragraph-small);
+        &.show {
+            animation: lx-pop var(--lx-fast, 150ms) var(--lx-ease, ease);
+        }
+    }
+    .dropdown-item {
+        padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+        border-radius: var(--mds-border-radius-sm);
+        color: var(--mds-text-default);
+        transition: background-color 100ms var(--lx-ease, ease);
+        &:hover,
+        &:focus {
+            background-color: var(--mds-bg-surface-strong);
+            color: var(--mds-text-default);
+        }
+        &.active,
+        &:active {
+            background-color: var(--mds-bg-interactive-primary-default-light);
+            color: var(--mds-text-link-primary-default);
+        }
+        &.text-danger:hover {
+            background-color: var(--mds-bg-interactive-danger-default-light);
+        }
+    }
+    .dropdown-header {
+        font-size: .75rem;
+        font-weight: var(--mds-font-weight-semibold);
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--mds-text-muted);
+    }
+    .dropdown-divider {
+        border-color: var(--mds-border-subtle);
+        margin: var(--mds-spacing-xxs) calc(var(--mds-spacing-xxs) * -1);
+    }
+    .tooltip-inner {
+        max-width: 200px;
+        padding: var(--mds-spacing-xxs) var(--mds-spacing-xs);
+        border-radius: var(--mds-border-radius-sm);
+        background-color: var(--mds-bg-feedback-secondary-dark, var(--mds-color-gray-900));
+        font-size: var(--mds-font-size-paragraph-small);
+        line-height: var(--mds-line-height-paragraph-small);
+        box-shadow: var(--lx-shadow-md);
+    }
+    .popover {
+        border-color: var(--mds-border-default);
+        border-radius: var(--lx-radius-card, var(--mds-border-radius-lg));
+        box-shadow: var(--lx-shadow-lg);
+        font-family: inherit;
+    }
+    .modal-content {
+        border: 0;
+        border-radius: var(--lx-radius-overlay, var(--mds-border-radius-xl));
+        box-shadow: var(--lx-shadow-lg);
+    }
+    .modal-title {
+        font-size: var(--mds-font-size-headings-5);
+        font-weight: var(--mds-font-weight-semibold);
+    }
+    .btn-close {
+        border-radius: var(--mds-border-radius-sm);
+        &:hover {
+            background-color: var(--mds-bg-surface-strong);
+        }
+        &:focus-visible {
+            box-shadow: var(--lx-ring);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// 8. Navigation (MDS Nav pill, Breadcrumb, Pagination, Link)
+// ---------------------------------------------------------------------
+:where(body.mds-premium) {
+    // Moodle secondary navigation and tab rows = MDS Nav pills (destinations, never stacked).
+    .secondary-navigation .moremenu .nav-link,
+    .nav-pills .nav-link {
+        padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+        border: 0;
+        border-radius: var(--mds-border-radius-md);
+        color: var(--mds-text-subtle);
+        font-size: var(--mds-font-size-paragraph-small);
+        font-weight: var(--mds-font-weight-medium);
+        background: transparent;
+        transition: background-color var(--lx-fast, 150ms) var(--lx-ease, ease), color var(--lx-fast, 150ms) var(--lx-ease, ease);
+        &:hover {
+            background-color: var(--mds-bg-surface-strong);
+            color: var(--mds-text-default);
+        }
+        &.active,
+        &[aria-current="true"],
+        &[aria-current="page"] {
+            background-color: var(--mds-bg-surface-default);
+            color: var(--mds-text-default);
+            border: 0;
+            box-shadow: var(--lx-shadow-sm), inset 0 0 0 1px var(--mds-border-subtle);
+        }
+        &:focus-visible {
+            outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+            box-shadow: var(--lx-ring);
+        }
+    }
+    .secondary-navigation .moremenu .nav-tabs,
+    .secondary-navigation .moremenu .more-nav {
+        border-bottom: 0;
+        gap: var(--mds-spacing-xxs);
+    }
+
+    .breadcrumb {
+        font-size: var(--mds-font-size-paragraph-small);
+        .breadcrumb-item {
+            color: var(--mds-text-muted);
+            a {
+                color: var(--mds-text-link-secondary-default, var(--mds-text-subtle));
+                &:hover {
+                    color: var(--mds-text-link-primary-hover);
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
+            }
+            &.active,
+            &[aria-current="page"] {
+                color: var(--mds-text-default);
+            }
+        }
+    }
+
+    .pagination {
+        gap: var(--mds-spacing-xxs);
+        .page-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            min-height: 34px;
+            padding: var(--mds-spacing-xs);
+            border: var(--mds-stroke-weight-sm) solid transparent;
+            border-radius: var(--mds-border-radius-sm) !important;
+            background: transparent;
+            color: var(--mds-text-subtle);
+            font-size: var(--mds-font-size-paragraph-small);
+            &:hover {
+                background-color: var(--mds-bg-surface-strong);
+                color: var(--mds-text-default);
+            }
+            &:focus-visible {
+                outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+                box-shadow: var(--lx-ring);
+            }
+        }
+        .page-item.active .page-link,
+        .page-item [aria-current="page"] {
+            background-color: var(--mds-bg-interactive-primary-default);
+            color: var(--mds-text-inverse);
+            font-weight: var(--mds-font-weight-medium);
+            box-shadow: var(--lx-shadow-xs), var(--lx-highlight);
+        }
+        .page-item.disabled .page-link {
+            color: var(--mds-text-muted);
+            opacity: .6;
+        }
+    }
+
+    // Progress bar (MDS: 8px pill track, measurable progress only).
+    .progress {
+        height: .5rem;
+        border-radius: var(--mds-border-radius-pill);
+        background-color: var(--mds-bg-surface-strong);
+    }
+    .progress-bar {
+        border-radius: var(--mds-border-radius-pill);
+        background-color: var(--mds-bg-interactive-primary-default);
+        transition: width 400ms var(--lx-ease, ease);
+    }
+}
+
+// ---------------------------------------------------------------------
+// 9. Surfaces, tables, avatars, headings
+// ---------------------------------------------------------------------
+:where(body.mds-premium) {
+    .card {
+        border: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
+        border-radius: var(--lx-radius-card, var(--mds-border-radius-lg));
+        background-color: var(--mds-bg-surface-default);
+    }
+    .generaltable,
+    .table {
+        font-size: var(--mds-font-size-paragraph-small);
+        color: var(--mds-text-default);
+        thead th,
+        th.header {
+            color: var(--mds-text-muted);
+            font-size: .8125rem;
+            font-weight: var(--mds-font-weight-semibold);
+            background: var(--mds-bg-surface-subtle);
+            border-bottom: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
+        }
+        td {
+            border-color: var(--mds-border-subtle);
+        }
+    }
+    .userpicture,
+    .ll-avatar {
+        box-shadow: 0 0 0 2px var(--mds-bg-surface-default);
+    }
+    .userinitials,
+    .ll-initials {
+        background: linear-gradient(135deg, var(--mds-color-blue-100), var(--mds-color-indigo-100));
+        color: var(--mds-color-blue-800);
+        font-weight: var(--mds-font-weight-semibold);
+    }
+    // MDS heading weights and tracking (sizes stay compact inside app panels).
+    h1,
+    .h1,
+    h2,
+    .h2,
+    h3,
+    .h3 {
+        font-weight: var(--mds-font-weight-semibold);
+        letter-spacing: -.02em;
+    }
+    h4,
+    .h4,
+    h5,
+    .h5,
+    h6,
+    .h6 {
+        font-weight: var(--mds-font-weight-semibold);
+        letter-spacing: -.01em;
+    }
+    hr {
+        border-color: var(--mds-border-subtle);
+        opacity: 1;
+    }
+    ::selection {
+        background: rgba(var(--ll-accent-rgb), .18);
+    }
+}
+
+// Icons (Font Awesome 6.7.2, MDS icon set) keep their optical size inside text.
+.ll-fa {
+    display: inline-block;
+    vertical-align: -.125em;
+}
+
+// ---------------------------------------------------------------------
+// 10. AI transparency (EU AI Act, Art 50 and Art 4): consistent AI labels
+// ---------------------------------------------------------------------
+// MDS Badge, info/subtle, with the robot icon. Used on every menu item or shortcut that opens an
+// AI-powered LMS Labs plugin, and kept visible whatever the colour scheme.
+body.mds-premium .ll-ai-badge,
+.ll-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: auto;
+    padding: 1px 6px;
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-feedback-info, rgba(0, 129, 150, .35));
+    border-radius: var(--mds-border-radius-sm);
+    background: var(--mds-bg-feedback-info-light, #e6f3f5);
+    color: var(--mds-text-feedback-info, #004d5a);
+    font-size: .6875rem;
+    font-weight: var(--mds-font-weight-semibold);
+    font-style: normal;
+    line-height: 1.4;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    .ll-ico {
+        width: 11px;
+        height: 11px;
+    }
+}
+html.ll-collapsed .ll-ai-badge {
+    display: none;
+}
+// Machine-readable AI-content markers from LMS Labs plugins stay visible and consistent.
+body.mds-premium .ai-generated > .ll-ai-note,
+body.mds-premium [data-ai-generated="true"] > .ll-ai-note,
+body.mds-premium .ll-ai-note {
+    display: flex;
+    gap: var(--mds-spacing-xs);
+    align-items: flex-start;
+    padding: var(--mds-spacing-sm) var(--mds-spacing-md);
+    border: var(--mds-stroke-weight-sm) solid var(--mds-border-feedback-info);
+    border-radius: var(--lx-radius-card, var(--mds-border-radius-lg));
+    background: var(--mds-bg-feedback-info-light);
+    color: var(--mds-text-default);
+    font-size: var(--mds-font-size-paragraph-small);
+}
+
+// ---------------------------------------------------------------------
+// 11. Motion and accessibility
+// ---------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+    body.mds-premium .btn,
+    body.mds-premium .ll-switch-track,
+    body.mds-premium .ll-switch-track::after,
+    body.mds-premium .dropdown-menu {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+// Help centre: "Using AI on this site" panel (LMS Labs pattern built from MDS tokens).
+body.mds-premium .ll-rai {
+    margin: 0 0 var(--mds-spacing-lg);
+    padding: var(--mds-spacing-lg);
+    .ll-rai-head {
+        display: flex;
+        gap: var(--mds-spacing-md);
+        align-items: flex-start;
+        h3 {
+            margin: 2px 0 var(--mds-spacing-xxs);
+            font-size: var(--mds-font-size-headings-5);
+        }
+        .lx-eyebrow {
+            margin: 0;
+        }
+    }
+    .ll-rai-ico {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        border-radius: var(--mds-border-radius-md);
+        border: var(--mds-stroke-weight-sm) solid var(--mds-border-feedback-info);
+        background: var(--mds-bg-feedback-info-light);
+        color: var(--mds-text-feedback-info);
+        .ll-ico {
+            width: 20px;
+            height: 20px;
+        }
+    }
+    .ll-rai-intro {
+        margin: 0;
+        color: var(--mds-text-muted);
+        font-size: var(--mds-font-size-paragraph-small);
+    }
+    .ll-rai-cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--mds-spacing-md) var(--mds-spacing-xl);
+        margin-top: var(--mds-spacing-md);
+    }
+    .ll-rai-plugins {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        li {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            column-gap: var(--mds-spacing-xs);
+            padding: var(--mds-spacing-xs) 0;
+            border-bottom: var(--mds-stroke-weight-sm) solid var(--mds-border-subtle);
+            font-size: var(--mds-font-size-paragraph-small);
+            &:last-child {
+                border-bottom: 0;
+            }
+            .ll-ai-badge {
+                grid-row: span 2;
+                align-self: start;
+                margin: 2px 0 0;
+            }
+            span:last-child {
+                color: var(--mds-text-muted);
+            }
+        }
+    }
+    .ll-rai-points {
+        margin: 0;
+        padding-left: 1.25rem;
+        font-size: var(--mds-font-size-paragraph-small);
+        li {
+            padding: 3px 0;
+        }
+    }
+    .ll-rai-foot {
+        display: flex;
+        gap: var(--mds-spacing-xs);
+        align-items: flex-start;
+        margin: var(--mds-spacing-md) 0 0;
+        padding-top: var(--mds-spacing-sm);
+        border-top: var(--mds-stroke-weight-sm) solid var(--mds-border-subtle);
+        color: var(--mds-text-muted);
+        font-size: .8125rem;
+        .ll-ico {
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+        }
+    }
+}

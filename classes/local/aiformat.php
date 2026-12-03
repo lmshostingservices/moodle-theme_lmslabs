@@ -72,7 +72,10 @@ class aiformat {
             $moved += self::convert((int)$id) ? 1 : 0;
         }
         $DB->set_field_select(
-            'course_format_options', 'value', -1, "format = :f AND name = 'playerindex' AND value = '0'",
+            'course_format_options',
+            'value',
+            -1,
+            "format = :f AND name = 'playerindex' AND value = '0'",
             ['f' => self::FORMAT]
         );
         if ($moved || $ids) {

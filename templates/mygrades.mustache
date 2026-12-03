@@ -73,7 +73,7 @@
             <div class="ll-gr-prog" data-ll-tip-self data-ll-tip="{{#str}}gr_progress_tip, theme_lmslabs{{/str}}"><div class="ll-bar"><div class="ll-bar-fill" style="width: {{progress}}%"></div></div><span>{{#str}}gr_complete, theme_lmslabs, {{progress}}{{/str}}</span></div>
             {{/progress}}
             <div class="ll-gr-actions">
-                <a class="btn btn-secondary btn-sm" href="{{reporturl}}">{{#str}}gr_seeall, theme_lmslabs{{/str}}</a>
+                <a class="mds-btn btn btn-secondary btn-sm mds-btn--size-sm" href="{{reporturl}}">{{#str}}gr_seeall, theme_lmslabs{{/str}}</a>
                 <a class="ll-gr-open" href="{{courseurl}}">{{#str}}gr_opencourse, theme_lmslabs{{/str}} {{{i.arrow}}}</a>
             </div>
         </article>
@@ -93,8 +93,8 @@
                 <span>{{{i.users}}}{{#str}}msg_learners, theme_lmslabs, {{learners}}{{/str}}</span>
             </div>
             <div class="ll-gr-actions">
-                <a class="btn btn-primary btn-sm ll-btn-icon" href="{{gradingurl}}">{{{i.check}}}<span>{{#tomark}}{{#str}}gr_tomark, theme_lmslabs, {{tomark}}{{/str}}{{/tomark}}{{^tomark}}{{#str}}gr_title, theme_lmslabs{{/str}}{{/tomark}}</span></a>
-                <a class="btn btn-secondary btn-sm" href="{{graderurl}}">{{#str}}gr_gradebook, theme_lmslabs{{/str}}</a>
+                <a class="mds-btn btn btn-primary btn-sm mds-btn--size-sm ll-btn-icon" href="{{gradingurl}}">{{{i.check}}}<span>{{#tomark}}{{#str}}gr_tomark, theme_lmslabs, {{tomark}}{{/str}}{{/tomark}}{{^tomark}}{{#str}}gr_title, theme_lmslabs{{/str}}{{/tomark}}</span></a>
+                <a class="mds-btn btn btn-secondary btn-sm mds-btn--size-sm" href="{{graderurl}}">{{#str}}gr_gradebook, theme_lmslabs{{/str}}</a>
             </div>
         </article>
         {{/teaching}}

@@ -47,13 +47,16 @@ if ($tab === 'rolling') {
         if (optional_param('runnow', 0, PARAM_BOOL)) {
             $ran = \theme_lmslabs\local\rolling::run_course($course);
             redirect(
-                new moodle_url($url, ['tab' => 'rolling']), get_string('rl_ran', 'theme_lmslabs', (object)$ran), null,
+                new moodle_url($url, ['tab' => 'rolling']),
+                get_string('rl_ran', 'theme_lmslabs', (object)$ran),
+                null,
                 \core\output\notification::NOTIFY_SUCCESS
             );
         }
         $old = \theme_lmslabs\local\rolling::settings($course->id);
         \theme_lmslabs\local\rolling::save(
-            $course->id, [
+            $course->id,
+            [
             'on' => optional_param('on', 0, PARAM_BOOL),
             'months' => min(120, max(1, optional_param('months', 12, PARAM_INT))),
             'warn' => min(365, max(0, optional_param('warn', 14, PARAM_INT))),
@@ -63,19 +66,22 @@ if ($tab === 'rolling') {
             'body' => clean_param(optional_param('body', '', PARAM_TEXT), PARAM_TEXT) ?: $old['body'],
             'donesubject' => clean_param(optional_param('donesubject', '', PARAM_TEXT), PARAM_TEXT) ?: $old['donesubject'],
             'donebody' => clean_param(optional_param('donebody', '', PARAM_TEXT), PARAM_TEXT) ?: $old['donebody'],
-        ]
+            ]
         );
         redirect(
-            new moodle_url($url, ['tab' => 'rolling']), get_string('rl_saved', 'theme_lmslabs'), null,
+            new moodle_url($url, ['tab' => 'rolling']),
+            get_string('rl_saved', 'theme_lmslabs'),
+            null,
             \core\output\notification::NOTIFY_SUCCESS
         );
     }
     $rs = \theme_lmslabs\local\rolling::settings($course->id);
     $learners = \theme_lmslabs\local\rolling::learners($course, $rs);
     usort(
-        $learners, function ($a, $b) {
-        return $a['due'] <=> $b['due'];
-    }
+        $learners,
+        function ($a, $b) {
+            return $a['due'] <=> $b['due'];
+        }
     );
     $count = ['waiting' => 0, 'soon' => 0, 'due' => 0];
     $upcoming = [];
@@ -83,7 +89,8 @@ if ($tab === 'rolling') {
         $count[$l['state']]++;
         if (count($upcoming) < 8) {
             $upcoming[] = ['name' => fullname($l['user']), 'initials' => \core_text::strtoupper(
-                \core_text::substr($l['user']->firstname, 0, 1) . \core_text::substr($l['user']->lastname, 0, 1)),
+                \core_text::substr($l['user']->firstname, 0, 1) . \core_text::substr($l['user']->lastname, 0, 1)
+            ),
                 'tint' => $l['user']->id % 6, 'start' => userdate($l['start'], get_string('strftimedatefullshort', 'langconfig')),
                 'due' => userdate($l['due'], get_string('strftimedatefullshort', 'langconfig')),
                 'state' => $l['state'], 'statelabel' => get_string('rl_state_' . $l['state'], 'theme_lmslabs'),
@@ -155,7 +162,8 @@ $icons = ['learners' => 'user-minus', 'work' => 'file-text', 'grades' => 'chart-
 foreach ($groups as $g) {
     $cards[] = ['key' => $g, 'icon' => icons::svg($icons[$g]), 'label' => get_string('rs_' . $g, 'theme_lmslabs'),
         'desc' => get_string('rs_' . $g . '_desc', 'theme_lmslabs'), 'on' => in_array(
-            $g, ['learners', 'work', 'grades', 'completion',
+            $g,
+            ['learners', 'work', 'grades', 'completion',
             'groupmembers']
         )];
 }
@@ -171,7 +179,8 @@ $data = [
     'cards' => $cards,
     'startdate' => date('Y-m-d', max(time(), $course->startdate)),
     'datesdesc' => $course->startdate ? get_string(
-        'rs_dates_desc', 'theme_lmslabs',
+        'rs_dates_desc',
+        'theme_lmslabs',
         userdate($course->startdate, get_string('strftimedate', 'langconfig'))
     ) : get_string('rs_dates_none', 'theme_lmslabs'),
     'learners' => count_enrolled_users($ctx, 'mod/assign:submit'),
@@ -182,7 +191,8 @@ $data = [
     'classicurl' => \theme_lmslabs\local\router::classic('/course/reset.php', ['id' => $course->id]),
     'i' => ['check' => icons::svg('check'), 'calendar' => icons::svg('calendar-days'), 'alert' => icons::svg('circle-alert'),
         'backup' => icons::svg('hard-drive-download'), 'refresh' => icons::svg('refresh'), 'x' => icons::svg('x'),
-        'repeat' => icons::svg('repeat'), 'mail' => icons::svg('mail'), 'play' => icons::svg('play'), 'users' => icons::svg('users')],
+        'repeat' => icons::svg('repeat'), 'mail' => icons::svg('mail'), 'play' => icons::svg('play'),
+            'users' => icons::svg('users')],
 ];
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('theme_lmslabs/reset', $data);

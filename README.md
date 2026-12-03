@@ -16,8 +16,12 @@ A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. From [LMS
 - **Boost view** for site admins (the hosting provider): every technical setting, remembered across logins, with a floating button back.
 - **Redesigned groups and cohort screens**: groups as cards with member avatars and stats; add/remove members for groups and cohorts in a searchable two-panel manager. Moodle's classic screens stay one click away.
 - **Makeover of core admin pages**: participants, enrolment methods, user selectors, forms, course manager, tables.
-- **One simple settings page**: site name and description, logo, login image, colour, font (Geist built in, or any Google Font), text size, course format, contact details, and outgoing SMTP.
+- **One simple settings page**: site name and description, logo, login image, colour, font (Noto Sans built in, or any Google Font), text size, course format, contact details, and outgoing SMTP.
 - Full width everywhere, mobile friendly, light theme.
+
+## New in 1.6.0
+- **Moodle Design System**: built on MDS 5.6.0 tokens and components (Noto Sans, Font Awesome 6.7.2, Moodle blue, 42px fields, MDS buttons, badges, alerts, switches, menus, pagination), finished in the LMS Labs premium style. Applies to Moodle core pages and plugin pages too.
+- **Responsible AI (EU AI Act)**: "AI" badges on every entry that opens an AI-powered LMS Labs plugin, and a "Using AI on this site" panel in the Help centre. The theme itself uses no AI and holds no AI keys. See `docs/eu-ai-act.md`.
 
 ## New in 1.3.0
 - **People** replaces Moodle's browse list of users: quick-filter cards, one row of filters (cohort, category, course, group, role, status, profile field), removable chips, saved views with a default, and a bulk bar (suspend, reactivate, add to cohort, Moodle bulk actions).
@@ -43,6 +47,6 @@ A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. From [LMS
 
 ## Licence
 
-GPL v3 or later. Geist font: SIL OFL 1.1. Lucide icons: ISC.
+GPL v3 or later. Noto Sans font: SIL OFL 1.1. Font Awesome Free 6.7.2 icons: CC BY 4.0. Moodle Design System 5.6.0 tokens and component CSS: GPL v3.
 
 Moodle™ is a registered trademark of Moodle Pty Ltd. LMS Labs is not affiliated with or endorsed by Moodle Pty Ltd.

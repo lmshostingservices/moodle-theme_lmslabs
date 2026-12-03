@@ -27,6 +27,7 @@ require(__DIR__ . '/../../config.php');
 use theme_lmslabs\local\help;
 use theme_lmslabs\local\icons;
 use theme_lmslabs\local\promo;
+use theme_lmslabs\local\responsibleai;
 
 require_login(null, false);
 if (isguestuser()) {
@@ -49,10 +50,11 @@ $topics = [];
 foreach (help::topics() as $t) {
     $topics[] = ['name' => $t, 'count' => count(
         array_filter(
-        $articles, function ($a) use ($t) {
-        return $a['topic'] === $t;
-    }
-    )
+            $articles,
+            function ($a) use ($t) {
+                return $a['topic'] === $t;
+            }
+        )
     )];
 }
 $audiences = [
@@ -69,6 +71,8 @@ $data = [
     'total' => count($articles),
     'support' => promo::SUPPORT,
     'youtube' => promo::YOUTUBE,
+    // EU AI Act Art 4 (AI literacy) and Art 50(1): what AI this site has and how to use it responsibly.
+    'responsibleai' => responsibleai::panel(),
     'i' => [
         'search' => icons::svg('search'), 'x' => icons::svg('x'), 'open' => icons::svg('arrow-up-right'),
         'bulb' => icons::svg('lightbulb'), 'mail' => icons::svg('mail'), 'video' => icons::svg('video'),

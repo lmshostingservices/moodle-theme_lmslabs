@@ -52,7 +52,7 @@ if (data_submitted() && confirm_sesskey()) {
         if (is_array($v)) {
             $posted[$k] = clean_param_array($v, PARAM_INT);
         } else if ($k === 'newpassword') {
-            $posted[$k] = (string)$v; // pipeline-ignore: PARAM_RAW — password, checked against the site policy.
+            $posted[$k] = (string)$v; // Password, checked against the site policy (pipeline-ignore: PARAM_RAW).
         } else {
             $posted[$k] = clean_param($v, $k === 'email' ? PARAM_EMAIL : PARAM_TEXT);
         }
@@ -62,12 +62,13 @@ if (data_submitted() && confirm_sesskey()) {
     if (!$errors) {
         $user = adduser::create($posted);
         set_user_preference(
-            'theme_lmslabs_adduser', json_encode([
+            'theme_lmslabs_adduser',
+            json_encode([
             'courses' => array_values(array_map('intval', (array)($posted['courses'] ?? []))),
             'cohort' => (int)($posted['cohort'] ?? 0),
             'createpassword' => !empty($posted['createpassword']),
             'forcechange' => !empty($posted['forcechange']),
-        ])
+            ])
         );
         $name = fullname($user);
         $next = optional_param('next', 'people', PARAM_ALPHA) === 'another' ? $url
@@ -111,17 +112,19 @@ $profile = array_map(function ($f) use ($fielderrors) {
 }, adduser::profile_fields($posted));
 $requiredprofile = array_values(
     array_filter(
-    $profile, function ($f) {
-    return $f['required'];
-}
-)
+        $profile,
+        function ($f) {
+            return $f['required'];
+        }
+    )
 );
 $optionalprofile = array_values(
     array_filter(
-    $profile, function ($f) {
-    return !$f['required'];
-}
-)
+        $profile,
+        function ($f) {
+            return !$f['required'];
+        }
+    )
 );
 
 $createpassword = $posted ? !empty($posted['createpassword']) : !empty($remembered['createpassword']);

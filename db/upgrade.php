@@ -114,10 +114,11 @@ function xmldb_theme_lmslabs_upgrade($oldversion) {
         // Anything set up already becomes one program for everyone.
         if ($DB->record_exists('theme_lmslabs_pcourse', [])) {
             $pid = $DB->insert_record(
-                'theme_lmslabs_program', (object)[
+                'theme_lmslabs_program',
+                (object)[
                 'name' => get_string('mycourses'), 'description' => '',
                 'audience' => json_encode(['everyone' => true]), 'sortorder' => 1, 'timemodified' => time(),
-            ]
+                ]
             );
             $DB->set_field('theme_lmslabs_pcourse', 'programid', $pid);
             $DB->set_field('theme_lmslabs_pgroup', 'programid', $pid);
@@ -190,6 +191,20 @@ function xmldb_theme_lmslabs_upgrade($oldversion) {
         // Site Owners may set the default top bar shortcuts for teachers and students.
         \theme_lmslabs\local\siteowner::ensure_role();
         upgrade_plugin_savepoint(true, 2026111300, 'theme', 'lmslabs');
+    }
+    if ($oldversion < 2026112600) {
+        // Moodle Design System alignment: sites still on the old default accent or text size move to the
+        // MDS defaults (Moodle blue, 16px body text). Any colour or size someone chose stays as it is.
+        $accent = strtolower((string)get_config('theme_lmslabs', 'brandcolor'));
+        if ($accent === '' || $accent === '#2563eb') {
+            set_config('brandcolor', '#0f6cbf', 'theme_lmslabs');
+        }
+        $size = (string)get_config('theme_lmslabs', 'fontsize');
+        if ($size === '' || $size === '15') {
+            set_config('fontsize', 16, 'theme_lmslabs');
+        }
+        theme_reset_all_caches();
+        upgrade_plugin_savepoint(true, 2026112600, 'theme', 'lmslabs');
     }
     return true;
 }

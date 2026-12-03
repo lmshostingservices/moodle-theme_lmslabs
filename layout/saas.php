@@ -80,6 +80,8 @@ if ($formatsync) {
 if ($plugintool) {
     $extraclasses[] = 'll-plugintool';
 }
+// Moodle Design System + LMS Labs premium layer (scss/mds).
+$extraclasses[] = 'mds-premium';
 $bodyattributes = $OUTPUT->body_attributes($extraclasses);
 
 // Secondary (tab) navigation and the tertiary selector, rendered with whichever core template this version ships.
@@ -166,7 +168,8 @@ if ($incourse && isloggedin() && !isguestuser()) {
         $studentview = [
             'active' => true,
             'url' => (new moodle_url(
-                '/course/switchrole.php', ['id' => $course->id, 'switchrole' => 0,
+                '/course/switchrole.php',
+                ['id' => $course->id, 'switchrole' => 0,
                 'sesskey' => sesskey(), 'returnurl' => $returnurl]
             ))->out(false),
         ];
@@ -178,7 +181,8 @@ if ($incourse && isloggedin() && !isguestuser()) {
                 $studentview = [
                     'active' => false,
                     'url' => (new moodle_url(
-                        '/course/switchrole.php', ['id' => $course->id, 'switchrole' => $role->id,
+                        '/course/switchrole.php',
+                        ['id' => $course->id, 'switchrole' => $role->id,
                         'sesskey' => sesskey(), 'returnurl' => $returnurl]
                     ))->out(false),
                 ];
@@ -221,7 +225,8 @@ $jsconfig = [
     ] : null,
     'course' => ($PAGE->course && $PAGE->course->id != SITEID && isloggedin() && !isguestuser())
         ? ['id' => (int)$PAGE->course->id, 'name' => format_string(
-            $PAGE->course->shortname, true,
+            $PAGE->course->shortname,
+            true,
             ['context' => context_course::instance($PAGE->course->id), 'escape' => false]
         )] : null,
     'str' => [

@@ -90,13 +90,15 @@ if (data_submitted() && confirm_sesskey() && optional_param('save', 0, PARAM_BOO
         }
     }
     $completion->clear_criteria(false);
-    global $COMPLETION_CRITERIA_TYPES;
-    foreach ($COMPLETION_CRITERIA_TYPES as $type) {
+    // Moodle core's list of completion criteria types (a core global, read without redeclaring it).
+    foreach ($GLOBALS['COMPLETION_CRITERIA_TYPES'] as $type) {
         $class = 'completion_criteria_' . $type;
         (new $class())->update_config($data);
     }
-    foreach ([null => $data->overall_aggregation, COMPLETION_CRITERIA_TYPE_ACTIVITY => $data->activity_aggregation,
-            COMPLETION_CRITERIA_TYPE_COURSE => 0, COMPLETION_CRITERIA_TYPE_ROLE => 0] as $type => $method) {
+    foreach (
+        [null => $data->overall_aggregation, COMPLETION_CRITERIA_TYPE_ACTIVITY => $data->activity_aggregation,
+            COMPLETION_CRITERIA_TYPE_COURSE => 0, COMPLETION_CRITERIA_TYPE_ROLE => 0] as $type => $method
+    ) {
         $agg = new completion_aggregation(['course' => $course->id, 'criteriatype' => $type ?: null]);
         $agg->setMethod($method);
         $agg->save();
@@ -140,9 +142,13 @@ $learners = count_enrolled_users($ctx, 'moodle/course:isincompletionreports');
 $done = $DB->count_records_select('course_completions', 'course = ? AND timecompleted IS NOT NULL', [$course->id]);
 
 $rules = [];
-foreach (['all' => 'circle-check-big', 'some' => 'list-checks', 'date' => 'calendar-days', 'teacher' => 'user-check'] as $key => $icon) {
+foreach (
+    ['all' => 'circle-check-big', 'some' => 'list-checks', 'date' => 'calendar-days',
+    'teacher' => 'user-check'] as $key => $icon
+) {
     $rules[] = ['key' => $key, 'icon' => icons::svg($icon), 'label' => get_string('cp_rule_' . $key, 'theme_lmslabs'),
-        'desc' => get_string('cp_rule_' . $key . '_desc', 'theme_lmslabs'), 'on' => $current === $key || ($current === 'none' && $key === 'all')];
+        'desc' => get_string('cp_rule_' . $key . '_desc', 'theme_lmslabs'), 'on' => $current === $key || ($current === 'none'
+            && $key === 'all')];
 }
 
 $data = [

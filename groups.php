@@ -50,7 +50,10 @@ foreach ($groups as $g) {
     $people = [];
     if ($memberids) {
         $users = $DB->get_records_list(
-            'user', 'id', array_slice($memberids, 0, 5), 'lastname',
+            'user',
+            'id',
+            array_slice($memberids, 0, 5),
+            'lastname',
             'id, ' . implode(', ', \core_user\fields::get_name_fields())
         );
         foreach ($users as $u) {
@@ -64,7 +67,11 @@ foreach ($groups as $g) {
     $cards[] = [
         'id' => $g->id,
         'name' => format_string($g->name, true, ['context' => $context]),
-        'description' => shorten_text(strip_tags(format_text($g->description, $g->descriptionformat, ['context' => $context])), 120),
+        'description' => shorten_text(strip_tags(format_text(
+            $g->description,
+            $g->descriptionformat,
+            ['context' => $context]
+        )), 120),
         'count' => $count,
         'people' => $people,
         'more' => max(0, $count - 5),

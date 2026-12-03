@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * Search for the command palette: inside a course it finds that course's activities, people, groups and badges;
  * on the whole site it finds courses and people.
@@ -68,8 +67,10 @@ if ($scope === 'course' && $courseid && $courseid != SITEID) {
         $add(format_string($cm->name), $group, $cm->url ? $cm->url->out(false) : '', $icon[$cm->modname] ?? 'layers');
         if (in_array($cm->modname, ['assign', 'quiz']) && has_capability("mod/{$cm->modname}:manageoverrides", $cm->context)) {
             $add(
-                get_string('ov_title', 'theme_lmslabs') . ': ' . format_string($cm->name), $group,
-                (new moodle_url('/theme/lmslabs/overrides.php', ['cmid' => $cm->id]))->out(false), 'clock'
+                get_string('ov_title', 'theme_lmslabs') . ': ' . format_string($cm->name),
+                $group,
+                (new moodle_url('/theme/lmslabs/overrides.php', ['cmid' => $cm->id]))->out(false),
+                'clock'
             );
         }
         if (++$n >= 6) {
@@ -82,10 +83,13 @@ if ($scope === 'course' && $courseid && $courseid != SITEID) {
         foreach (get_enrolled_users($ctx, '', 0, "u.id, $fields, u.email", 'u.lastname, u.firstname', 0, 500, true) as $u) {
             if ($has(fullname($u)) || $has($u->email)) {
                 $add(
-                    fullname($u), get_string('participants'), (new moodle_url(
-                    '/theme/lmslabs/profile.php',
-                    ['id' => $u->id]
-                ))->out(false), 'users'
+                    fullname($u),
+                    get_string('participants'),
+                    (new moodle_url(
+                        '/theme/lmslabs/profile.php',
+                        ['id' => $u->id]
+                    ))->out(false),
+                    'users'
                 );
                 if (++$found >= 5) {
                     break;
@@ -97,10 +101,13 @@ if ($scope === 'course' && $courseid && $courseid != SITEID) {
         foreach (groups_get_all_groups($course->id) as $g) {
             if ($has($g->name)) {
                 $add(
-                    format_string($g->name), get_string('group'), (new moodle_url(
-                    '/theme/lmslabs/groups.php',
-                    ['id' => $course->id]
-                ))->out(false), 'users-round'
+                    format_string($g->name),
+                    get_string('group'),
+                    (new moodle_url(
+                        '/theme/lmslabs/groups.php',
+                        ['id' => $course->id]
+                    ))->out(false),
+                    'users-round'
                 );
                 break;
             }
@@ -110,10 +117,13 @@ if ($scope === 'course' && $courseid && $courseid != SITEID) {
         foreach ($DB->get_records('badge', ['courseid' => $course->id, 'type' => 2]) as $b) {
             if ($has($b->name)) {
                 $add(
-                    format_string($b->name), get_string('badges', 'badges'), (new moodle_url(
-                    '/theme/lmslabs/coursebadges.php',
-                    ['id' => $course->id]
-                ))->out(false), 'award'
+                    format_string($b->name),
+                    get_string('badges', 'badges'),
+                    (new moodle_url(
+                        '/theme/lmslabs/coursebadges.php',
+                        ['id' => $course->id]
+                    ))->out(false),
+                    'award'
                 );
                 break;
             }
@@ -123,7 +133,9 @@ if ($scope === 'course' && $courseid && $courseid != SITEID) {
     foreach (core_course_category::search_courses(['search' => $q], ['limit' => 6]) as $c) {
         $add(
             format_string($c->fullname, true, ['context' => context_course::instance($c->id)]),
-            get_string('course'), (new moodle_url('/course/view.php', ['id' => $c->id]))->out(false), 'book-open'
+            get_string('course'),
+            (new moodle_url('/course/view.php', ['id' => $c->id]))->out(false),
+            'book-open'
         );
     }
     if (has_capability('moodle/user:viewdetails', context_system::instance())) {
@@ -131,10 +143,15 @@ if ($scope === 'course' && $courseid && $courseid != SITEID) {
         $like1 = $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ':t1', false);
         $like2 = $DB->sql_like('u.email', ':t2', false);
         $t = '%' . $DB->sql_like_escape($q) . '%';
-        foreach ($DB->get_records_sql("SELECT u.id, $fields FROM {user} u WHERE u.deleted = 0 AND u.id <> :g AND ($like1 OR $like2)
-                                      ORDER BY u.lastname, u.firstname", ['t1' => $t, 't2' => $t, 'g' => $CFG->siteguest], 0, 5) as $u) {
+        foreach (
+            $DB->get_records_sql("SELECT u.id, $fields FROM {user} u WHERE u.deleted = 0 AND u.id <> :g AND ($like1 OR $like2)
+                                      ORDER BY u.lastname, u
+                                          .firstname", ['t1' => $t, 't2' => $t, 'g' => $CFG->siteguest], 0, 5) as $u
+        ) {
             $add(
-                fullname($u), get_string('user'), (new moodle_url('/theme/lmslabs/profile.php', ['id' => $u->id]))->out(false),
+                fullname($u),
+                get_string('user'),
+                (new moodle_url('/theme/lmslabs/profile.php', ['id' => $u->id]))->out(false),
                 'users'
             );
         }

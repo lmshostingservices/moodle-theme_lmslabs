@@ -294,16 +294,19 @@ class people {
         ][$fb->sort()] ?? 'u.lastname ASC, u.firstname ASC';
         $total = $DB->count_records_sql("SELECT COUNT(1) FROM {user} u WHERE $where", $params);
         $fields = implode(
-            ', ', array_unique(
-            array_merge(['u.id', 'u.email', 'u.username', 'u.suspended', 'u.lastaccess',
-            'u.auth', 'u.timecreated', 'u.picture', 'u.imagealt'], array_map(function ($f) {
-                return 'u.' . $f;
-            }, \core_user\fields::get_name_fields()))
-        )
+            ', ',
+            array_unique(
+                array_merge(['u.id', 'u.email', 'u.username', 'u.suspended', 'u.lastaccess',
+                'u.auth', 'u.timecreated', 'u.picture', 'u.imagealt'], array_map(function ($f) {
+                    return 'u.' . $f;
+                }, \core_user\fields::get_name_fields()))
+            )
         );
         $users = $DB->get_records_sql(
-            "SELECT $fields FROM {user} u WHERE $where ORDER BY $order", $params,
-            $page * self::PERPAGE, self::PERPAGE
+            "SELECT $fields FROM {user} u WHERE $where ORDER BY $order",
+            $params,
+            $page * self::PERPAGE,
+            self::PERPAGE
         );
 
         // Cohorts and course counts for this page, in two queries.
@@ -311,14 +314,18 @@ class people {
         $coursecounts = [];
         if ($users) {
             [$in, $p] = $DB->get_in_or_equal(array_keys($users), SQL_PARAMS_NAMED);
-            foreach ($DB->get_recordset_sql("SELECT cm.id, cm.userid, c.name FROM {cohort_members} cm
+            foreach (
+                $DB->get_recordset_sql("SELECT cm.id, cm.userid, c.name FROM {cohort_members} cm
                                                JOIN {cohort} c ON c.id = cm.cohortid
-                                              WHERE cm.userid $in ORDER BY c.name", $p) as $r) {
+                                              WHERE cm.userid $in ORDER BY c.name", $p) as $r
+            ) {
                 $cohorts[$r->userid][] = format_string($r->name);
             }
-            foreach ($DB->get_records_sql("SELECT ue.userid, COUNT(DISTINCT e.courseid) AS n
+            foreach (
+                $DB->get_records_sql("SELECT ue.userid, COUNT(DISTINCT e.courseid) AS n
                                              FROM {user_enrolments} ue JOIN {enrol} e ON e.id = ue.enrolid
-                                            WHERE ue.userid $in GROUP BY ue.userid", $p) as $r) {
+                                            WHERE ue.userid $in GROUP BY ue.userid", $p) as $r
+            ) {
                 $coursecounts[$r->userid] = (int)$r->n;
             }
         }

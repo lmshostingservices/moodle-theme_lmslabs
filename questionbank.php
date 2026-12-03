@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * Question bank: banks, categories and questions in one screen, with search, preview and new question in a click.
  *
@@ -82,8 +81,10 @@ if ($current) {
     asort($types);
     $firstcat = $cats ? $cats[0]['id'] : 0;
     $newtypes = [];
-    foreach (['multichoice' => 'qb_t_multichoice', 'truefalse' => 'qb_t_truefalse', 'shortanswer' => 'qb_t_shortanswer',
-            'essay' => 'qb_t_essay', 'match' => 'qb_t_match'] as $t => $s) {
+    foreach (
+        ['multichoice' => 'qb_t_multichoice', 'truefalse' => 'qb_t_truefalse', 'shortanswer' => 'qb_t_shortanswer',
+            'essay' => 'qb_t_essay', 'match' => 'qb_t_match'] as $t => $s
+    ) {
         if ($firstcat && $canedit && core_component::get_component_directory('qtype_' . $t) && question_bank::qtype_enabled($t)) {
             $newtypes[] = ['label' => get_string($s, 'theme_lmslabs'), 'type' => $t,
                 'url' => (new moodle_url(

@@ -53,9 +53,10 @@ class adduser {
                 'required' => (bool)$field->required,
                 'tip' => trim(
                     html_to_text(
-                    format_text($field->description ?? '', $field->descriptionformat ?? FORMAT_HTML),
-                    0, false
-                )
+                        format_text($field->description ?? '', $field->descriptionformat ?? FORMAT_HTML),
+                        0,
+                        false
+                    )
                 ),
                 'value' => is_array($value) ? '' : (string)$value,
                 'is' . $field->datatype => true,
@@ -83,9 +84,10 @@ class adduser {
         }
         // Required fields first, so the quick path stays at the top.
         usort(
-            $out, function ($a, $b) {
-            return $b['required'] <=> $a['required'];
-        }
+            $out,
+            function ($a, $b) {
+                return $b['required'] <=> $a['required'];
+            }
         );
         return $out;
     }
@@ -99,7 +101,11 @@ class adduser {
         global $DB;
         $out = [];
         $courses = $DB->get_records_select(
-            'course', 'id <> :site', ['site' => SITEID], 'fullname ASC', 'id, fullname, shortname,
+            'course',
+            'id <> :site',
+            ['site' => SITEID],
+            'fullname ASC',
+            'id, fullname, shortname,
             category, visible'
         );
         foreach ($courses as $c) {
@@ -153,11 +159,14 @@ class adduser {
             $errors['email'] = get_string('required');
         } else if (!validate_email($email)) {
             $errors['email'] = get_string('invalidemail');
-        } else if (empty($CFG->allowaccountssameemail) &&
+        } else if (
+            empty($CFG->allowaccountssameemail) &&
                 $DB->record_exists_select(
-                    'user', 'LOWER(email) = LOWER(:e) AND deleted = 0 AND mnethostid = :h',
+                    'user',
+                    'LOWER(email) = LOWER(:e) AND deleted = 0 AND mnethostid = :h',
                     ['e' => $email, 'h' => $CFG->mnet_localhost_id]
-                )) {
+                )
+        ) {
             $errors['email'] = get_string('emailexists');
         }
         foreach (['firstname', 'lastname'] as $f) {

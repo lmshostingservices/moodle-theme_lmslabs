@@ -2,6 +2,23 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.6.0] - 2026-12-03
+
+### Changed
+- Moodle Design System alignment. The whole theme now follows the Moodle Design System (MDS 5.6.0, `@moodlehq/design-system`), finished in the LMS Labs premium style:
+  - MDS design tokens are loaded first, and every theme colour, border, surface and text variable is now an alias of an MDS semantic token, so Moodle core, the theme and LMS Labs plugins share one palette.
+  - Noto Sans, the MDS typeface, is built in and is the default font (16px body text, MDS heading scale). Geist moves to the Google Fonts list.
+  - Icons are Font Awesome Free 6.7.2, the MDS icon set, in solid style (replacing Lucide). Every icon keeps its place.
+  - Default accent is Moodle blue (#0f6cbf). The one-click colour picker now offers the MDS colour primitives. Sites still on the old default colour or text size move to the MDS defaults on upgrade; any colour or size someone chose stays.
+  - Standard controls everywhere (Moodle core pages, plugin pages and the theme's own screens) use MDS anatomy, sizes and states: buttons (40px, 32px small, one primary per view), fields (42px, 8px radius, focus outline plus soft halo), checkboxes, radios, switches (32 x 18), badges, alerts, menus, tooltips, nav pills, breadcrumbs, pagination (34px) and progress bars. Empty-state calls to action are now outline buttons so each view keeps a single primary.
+  - The MDS component CSS ships with the theme, so any page using MDS markup (`mds-btn`, `mds-badge` and so on) renders correctly.
+  - Green status text uses an AA-contrast shade (#18803f); the LMS Labs brand green stays for fills and outlines.
+- The theme now passes Moodle's own plugin checks (Code Checker, PHPDoc Checker and stylelint) with no errors or warnings. Inline SVG data images in the styles moved to `pix/mds/` and are loaded through the theme's image server. Nothing changes for clients.
+
+### Added
+- Responsible AI (EU AI Act). Every menu entry and marking button that opens an AI-powered LMS Labs plugin (AI Course Builder, AI revision, AI Essay Grader) carries an "AI" badge (Art 50(1)). The Help centre gains a "Using AI on this site" panel listing the site's AI-powered plugins, what each does, and five plain rules for using them responsibly (Art 4 AI literacy). The panel appears only when the site has AI-powered plugins. The theme itself makes no AI requests and holds no AI keys. See `docs/eu-ai-act.md`.
+- Bring your own AI. When AI Grader Central Config 1.1.0 or later is installed, "Bring your own AI" appears in the Admin tools menu (with an AI badge) for people who can manage it. It opens the page where a site chooses, for each kind of AI, Moodle AI, its own key or LMS Labs credits. The theme stores no keys.
+
 ## [v1.5.43] - 2026-11-17
 
 ### Added

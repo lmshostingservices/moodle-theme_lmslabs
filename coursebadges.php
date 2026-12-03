@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * Course badges: every badge as a card, create in one step, switch on or off, award by hand.
  *
@@ -63,13 +62,16 @@ $data = [
     'cancreate' => $cancreate,
     'canaward' => $canaward,
     'summary' => get_string(
-        'cb_summary', 'theme_lmslabs', ['n' => count($cards),
+        'cb_summary',
+        'theme_lmslabs',
+        ['n' => count($cards),
         'live' => count(
             array_filter(
-            $cards, function ($c) {
-            return $c['active'];
-        }
-        )
+                $cards,
+                function ($c) {
+                    return $c['active'];
+                }
+            )
         )]
     ),
     'classicurl' => \theme_lmslabs\local\router::classic('/badges/index.php', ['type' => 2, 'id' => $course->id]),

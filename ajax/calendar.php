@@ -65,7 +65,8 @@ switch ($action) {
             'timestart' => $start,
             'timeduration' => $duration,
             'visible' => 1,
-        ], false
+            ],
+            false
         );
         $result['id'] = $event->id;
         $result['message'] = get_string('cal_created', 'theme_lmslabs');
@@ -76,8 +77,10 @@ switch ($action) {
         $event = \calendar_event::load($id);
         if ($event->eventtype !== 'user' || $event->userid != $USER->id) {
             throw new required_capability_exception(
-                context_system::instance(), 'moodle/calendar:manageownentries',
-                'nopermissions', ''
+                context_system::instance(),
+                'moodle/calendar:manageownentries',
+                'nopermissions',
+                ''
             );
         }
         $event->delete();

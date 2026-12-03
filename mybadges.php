@@ -80,8 +80,13 @@ $courseids = array_keys($courses);
 $params['site'] = BADGE_TYPE_SITE;
 $params['course'] = BADGE_TYPE_COURSE;
 $candidates = $DB->get_records_select(
-    'badge', "status IN (1, 3) AND (type = :site OR (type = :course AND courseid $insql))",
-    $params, 'type DESC, name ASC', 'id, name, description, type, courseid', 0, 24
+    'badge',
+    "status IN (1, 3) AND (type = :site OR (type = :course AND courseid $insql))",
+    $params,
+    'type DESC, name ASC',
+    'id, name, description, type, courseid',
+    0,
+    24
 );
 foreach ($candidates as $b) {
     if (isset($earnedids[$b->id])) {

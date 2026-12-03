@@ -32,11 +32,11 @@ use core_privacy\local\request\writer;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements
-        \core_privacy\local\metadata\provider,
-        \core_privacy\local\request\plugin\provider,
-        \core_privacy\local\request\core_userlist_provider,
-        \core_privacy\local\request\user_preference_provider {
-
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider,
+    \core_privacy\local\request\user_preference_provider
+{
     /** Preferences the theme stores. */
     const PREFS = ['theme_lmslabs_adduser', 'theme_lmslabs_addcourse', 'theme_lmslabs_reminders', 'theme_lmslabs_remsent',
         'theme_lmslabs_boostview', 'theme_lmslabs_setuphidden', 'theme_lmslabs_shortcuts'];
@@ -49,13 +49,15 @@ class provider implements
      */
     public static function get_metadata(collection $collection): collection {
         $collection->add_database_table(
-            'theme_lmslabs_view', [
+            'theme_lmslabs_view',
+            [
             'userid' => 'privacy:metadata:view:userid',
             'page' => 'privacy:metadata:view:page',
             'name' => 'privacy:metadata:view:name',
             'params' => 'privacy:metadata:view:params',
             'timecreated' => 'privacy:metadata:view:timecreated',
-        ], 'privacy:metadata:view'
+            ],
+            'privacy:metadata:view'
         );
         foreach (self::PREFS as $pref) {
             $collection->add_user_preference($pref, 'privacy:metadata:pref:' . str_replace('theme_lmslabs_', '', $pref));
@@ -88,7 +90,8 @@ class provider implements
         $context = $userlist->get_context();
         if ($context->contextlevel == CONTEXT_USER) {
             $userlist->add_from_sql(
-                'userid', 'SELECT userid FROM {theme_lmslabs_view} WHERE userid = :uid',
+                'userid',
+                'SELECT userid FROM {theme_lmslabs_view} WHERE userid = :uid',
                 ['uid' => $context->instanceid]
             );
         }
@@ -124,7 +127,9 @@ class provider implements
             $value = get_user_preferences($pref, null, $userid);
             if ($value !== null) {
                 writer::export_user_preference(
-                    'theme_lmslabs', $pref, $value,
+                    'theme_lmslabs',
+                    $pref,
+                    $value,
                     get_string('privacy:metadata:pref:' . str_replace('theme_lmslabs_', '', $pref), 'theme_lmslabs')
                 );
             }

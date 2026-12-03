@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace theme_lmslabs\local;
 
 use context_course;
@@ -56,9 +55,10 @@ class gradebook {
             }
         }
         uasort(
-            $items, function ($a, $b) {
-            return ($a->sortorder ?? 0) <=> ($b->sortorder ?? 0);
-        }
+            $items,
+            function ($a, $b) {
+                return ($a->sortorder ?? 0) <=> ($b->sortorder ?? 0);
+            }
         );
         if ($total) {
             $items[$total->id] = $total;
@@ -140,7 +140,7 @@ class gradebook {
                     }
                 }
                 if ($final === null && $gi->itemmodule === 'quiz' && !$istotal) {
-                    $needs_q = $DB->record_exists_sql(
+                    $needsq = $DB->record_exists_sql(
                         "SELECT 1
                            FROM {quiz_attempts} qza
                            JOIN {question_attempts} qatt ON qatt.questionusageid = qza.uniqueid
@@ -148,8 +148,9 @@ class gradebook {
                           WHERE qza.quiz = :quiz AND qza.userid = :uid AND qza.state = 'finished' AND qs.state = 'needsgrading'
                             AND qs.sequencenumber = (SELECT MAX(x.sequencenumber) FROM {question_attempt_steps} x
                                                       WHERE x.questionattemptid = qatt.id)",
-                        ['quiz' => $gi->iteminstance, 'uid' => $u->id]);
-                    if ($needs_q) {
+                        ['quiz' => $gi->iteminstance, 'uid' => $u->id]
+                    );
+                    if ($needsq) {
                         $submittedwaiting = true;
                         $needs++;
                         $qcm = get_coursemodule_from_instance('quiz', $gi->iteminstance, $course->id);
@@ -160,9 +161,11 @@ class gradebook {
                                 ['id' => $qcm->id, 'mode' => 'aigrader', 'userid' => $u->id]
                             ))->out(false);
                         } else if ($qcm && grading::fastgrade('quiz') && has_capability('local/fastgrade:grade', $coursectx)) {
-                            $markurl = (new moodle_url('/local/fastgrade/grade.php', ['id' => $qcm->id, 'userid' => $u->id]))->out(false);
+                            $markurl = (new moodle_url('/local/fastgrade/grade.php', ['id' => $qcm->id,
+                                'userid' => $u->id]))->out(false);
                         } else {
-                            $markurl = $qcm ? (new moodle_url('/mod/quiz/report.php', ['id' => $qcm->id, 'mode' => 'grading']))->out(false) : '';
+                            $markurl = $qcm ? (new moodle_url('/mod/quiz/report.php', ['id' => $qcm->id,
+                                'mode' => 'grading']))->out(false) : '';
                         }
                     }
                 }
@@ -180,18 +183,24 @@ class gradebook {
                     'istotal' => $istotal,
                     'editable' => $canedit && !$istotal && $gi->gradetype == GRADE_TYPE_VALUE && !$gi->is_locked(),
                     'max' => $gi->gradetype == GRADE_TYPE_VALUE ? (float)$gi->grademax : 0,
-                    'feedback' => $g && $g->feedback ? trim(html_to_text(format_text($g->feedback, $g->feedbackformat), 140, false)) : '',
+                    'feedback' => $g && $g->feedback ? trim(html_to_text(
+                        format_text($g->feedback, $g->feedbackformat),
+                        140,
+                        false
+                    )) : '',
                 ];
             }
             $rows[] = [
                 'id' => (int)$u->id,
                 'name' => fullname($u),
                 'email' => $u->email,
-                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)),
+                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1)
+                    . \core_text::substr($u->lastname, 0, 1)),
                 'tint' => $u->id % 6,
                 'needs' => $needs,
                 'cells' => $cells,
-                'reporturl' => (new moodle_url('/grade/report/user/index.php', ['id' => $course->id, 'userid' => $u->id]))->out(false),
+                'reporturl' => (new moodle_url('/grade/report/user/index.php', ['id' => $course->id,
+                    'userid' => $u->id]))->out(false),
             ];
         }
 
@@ -271,7 +280,9 @@ class gradebook {
             $final = (float)$value;
             if ($final < $gi->grademin || $final > $gi->grademax) {
                 throw new \moodle_exception(
-                    'gb_range', 'theme_lmslabs', '',
+                    'gb_range',
+                    'theme_lmslabs',
+                    '',
                     format_float($gi->grademin, 0, true, true) . '–' . format_float($gi->grademax, 0, true, true)
                 );
             }

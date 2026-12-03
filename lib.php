@@ -22,10 +22,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
-/** Default accent: premium SaaS blue. */
-define('THEME_LMSLABS_DEFAULT_ACCENT', '#2563eb');
+/** Default accent: Moodle Design System brand blue (blue-500). */
+define('THEME_LMSLABS_DEFAULT_ACCENT', '#0f6cbf');
 
 /**
  * Preset accent swatches offered in the one-click colour picker.
@@ -33,19 +31,20 @@ define('THEME_LMSLABS_DEFAULT_ACCENT', '#2563eb');
  * @return array hex => label
  */
 function theme_lmslabs_accent_presets(): array {
+    // Moodle Design System colour primitives (500 step), plus two neutrals.
     return [
-        '#2563eb' => 'Blue',
-        '#4f46e5' => 'Indigo',
-        '#7c3aed' => 'Violet',
-        '#c026d3' => 'Fuchsia',
-        '#e11d48' => 'Rose',
-        '#ea580c' => 'Orange',
-        '#ca8a04' => 'Gold',
-        '#16a34a' => 'Green',
-        '#0d9488' => 'Teal',
-        '#0284c7' => 'Sky',
-        '#475569' => 'Slate',
-        '#111827' => 'Ink',
+        '#0f6cbf' => 'Moodle blue',
+        '#6610f2' => 'Indigo',
+        '#613d7c' => 'Purple',
+        '#db1a74' => 'Pink',
+        '#ca3120' => 'Red',
+        '#cc5e13' => 'Orange',
+        '#90682f' => 'Gold',
+        '#357a32' => 'Green',
+        '#13795b' => 'Teal',
+        '#008196' => 'Cyan',
+        '#495057' => 'Slate',
+        '#1d2125' => 'Ink',
     ];
 }
 
@@ -67,19 +66,19 @@ function theme_lmslabs_clean_hex(?string $value): ?string {
 }
 
 /**
- * Font choices: bundled Geist plus popular Google Fonts.
+ * Font choices: bundled Noto Sans (the Moodle Design System typeface) plus popular Google Fonts.
  *
  * @return array value => label
  */
 function theme_lmslabs_font_choices(): array {
     $google = ['Inter', 'Roboto', 'Open Sans', 'Lato', 'Montserrat', 'Poppins', 'Nunito', 'Nunito Sans', 'Raleway',
         'Work Sans', 'DM Sans', 'Manrope', 'Plus Jakarta Sans', 'Outfit', 'Figtree', 'Onest', 'Urbanist', 'Sora',
-        'Lexend', 'Rubik', 'Mulish', 'Karla', 'Source Sans 3', 'IBM Plex Sans', 'Noto Sans', 'PT Sans', 'Ubuntu',
+        'Lexend', 'Rubik', 'Mulish', 'Karla', 'Source Sans 3', 'IBM Plex Sans', 'PT Sans', 'Ubuntu',
         'Fira Sans', 'Barlow', 'Hind', 'Heebo', 'Quicksand', 'Cabin', 'Josefin Sans', 'Libre Franklin', 'Archivo',
         'Public Sans', 'Red Hat Display', 'Space Grotesk', 'Albert Sans', 'Instrument Sans', 'Be Vietnam Pro',
-        'Atkinson Hyperlegible', 'Merriweather', 'Lora', 'Playfair Display', 'Source Serif 4', 'Noto Serif',
+        'Atkinson Hyperlegible', 'Geist', 'Merriweather', 'Lora', 'Playfair Display', 'Source Serif 4', 'Noto Serif',
         'Libre Baskerville', 'Crimson Pro', 'EB Garamond'];
-    $choices = ['' => get_string('font_geist', 'theme_lmslabs'), 'system' => get_string('font_system', 'theme_lmslabs')];
+    $choices = ['' => get_string('font_noto', 'theme_lmslabs'), 'system' => get_string('font_system', 'theme_lmslabs')];
     foreach ($google as $name) {
         $choices[$name] = $name;
     }
@@ -97,7 +96,7 @@ function theme_lmslabs_font(): array {
     $name = $custom !== '' ? $custom : (string)get_config('theme_lmslabs', 'font');
     $name = preg_replace('/[^A-Za-z0-9 ]/', '', $name);
     if ($name === '') {
-        return ['"Geist", ' . $fallback, null];
+        return ['"Noto Sans", ' . $fallback, null];
     }
     if ($name === 'system') {
         return [$fallback, null];
@@ -113,7 +112,7 @@ function theme_lmslabs_font(): array {
  */
 function theme_lmslabs_font_size(): int {
     $size = (int)get_config('theme_lmslabs', 'fontsize');
-    return ($size >= 13 && $size <= 19) ? $size : 15;
+    return ($size >= 13 && $size <= 19) ? $size : 16;
 }
 
 /**
@@ -148,7 +147,8 @@ function theme_lmslabs_accent(): string {
  * Inline CSS that sets the accent variables. Lives in the page head so a colour change
  * applies instantly without a theme cache purge.
  *
- * @param string|null $hex
+ * @param string|null $hex accent colour, or null for the site accent
+ * @param string|null $family CSS font-family list, or null for the site font
  * @return string
  */
 function theme_lmslabs_accent_css(?string $hex = null, ?string $family = null): string {
@@ -180,8 +180,10 @@ function theme_lmslabs_cohort_brand(): ?array {
         return $resolved[$userid];
     }
     $resolved[$userid] = null;
-    if (during_initial_install() || !$userid || !isloggedin() || isguestuser() ||
-            !class_exists('\\local_cohortbranding\\manager')) {
+    if (
+        during_initial_install() || !$userid || !isloggedin() || isguestuser() ||
+            !class_exists('\\local_cohortbranding\\manager')
+    ) {
         return null;
     }
     $manager = '\\local_cohortbranding\\manager';
@@ -309,15 +311,21 @@ function theme_lmslabs_boost_layouts(): array {
 }
 
 /**
- * Main SCSS: Boost's default preset plus this theme.
+ * Main SCSS: MDS tokens, Boost's default preset, this theme, then the Moodle Design System layers.
  *
  * @param theme_config $theme
  * @return string
  */
 function theme_lmslabs_get_main_scss_content($theme): string {
     $boostdir = core_component::get_plugin_directory('theme', 'boost');
-    $scss = file_get_contents($boostdir . '/scss/preset/default.scss');
+    // Moodle Design System 5.6.0 tokens first, so Boost, the theme and plugins can all read them.
+    $scss = file_get_contents(__DIR__ . '/scss/mds/_tokens.scss');
+    $scss .= "\n" . file_get_contents($boostdir . '/scss/preset/default.scss');
     $scss .= "\n" . file_get_contents(__DIR__ . '/scss/lmslabs.scss');
+    // MDS components, the LMS Labs premium layer, then the bridge that applies both to Moodle markup.
+    foreach (['_components', '_premium', '_bridge'] as $part) {
+        $scss .= "\n" . file_get_contents(__DIR__ . '/scss/mds/' . $part . '.scss');
+    }
     return $scss;
 }
 

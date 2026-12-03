@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * Override actions: people and groups to pick from, save, remove.
  *
@@ -47,8 +46,10 @@ switch ($action) {
         $users = get_enrolled_users($cm->context, '', 0, "u.id, $fields, u.email", 'u.lastname, u.firstname', 0, 0, true);
         $result['people'] = [];
         foreach (array_slice($users, 0, 500, true) as $u) {
-            if (!has_capability('mod/' . $cm->modname . ':view', $cm->context, $u) ||
-                    has_capability('mod/' . $cm->modname . ':manageoverrides', $cm->context, $u)) {
+            if (
+                !has_capability('mod/' . $cm->modname . ':view', $cm->context, $u) ||
+                    has_capability('mod/' . $cm->modname . ':manageoverrides', $cm->context, $u)
+            ) {
                 continue;
             }
             $result['people'][] = ['id' => (int)$u->id, 'name' => fullname($u), 'email' => $u->email,

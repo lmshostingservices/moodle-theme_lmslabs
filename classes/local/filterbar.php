@@ -99,8 +99,14 @@ class filterbar {
      * @param array $sorts
      * @param bool $profilefilter
      */
-    public function __construct(string $page, moodle_url $base, array $defs, array $quick = [], array $sorts = [],
-            bool $profilefilter = false) {
+    public function __construct(
+        string $page,
+        moodle_url $base,
+        array $defs,
+        array $quick = [],
+        array $sorts = [],
+        bool $profilefilter = false
+    ) {
         $this->page = $page;
         $this->base = $base;
         $this->defs = $defs;

@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * Gradebook: save a single mark.
  *
@@ -51,8 +50,10 @@ $PAGE->set_context(context_course::instance($course->id));
 
 try {
     $result = ['ok' => true] + \theme_lmslabs\local\gradebook::save(
-        $course, required_param('itemid', PARAM_INT),
-        required_param('userid', PARAM_INT), optional_param('value', '', PARAM_TEXT)
+        $course,
+        required_param('itemid', PARAM_INT),
+        required_param('userid', PARAM_INT),
+        optional_param('value', '', PARAM_TEXT)
     );
     $result['message'] = get_string('gb_saved', 'theme_lmslabs');
 } catch (\moodle_exception $e) {
