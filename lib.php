@@ -326,6 +326,8 @@ function theme_lmslabs_get_main_scss_content($theme): string {
     foreach (['_components', '_premium', '_bridge'] as $part) {
         $scss .= "\n" . file_get_contents(__DIR__ . '/scss/mds/' . $part . '.scss');
     }
+    // Course landing page and its editor (LMS Labs patterns built from MDS tokens).
+    $scss .= "\n" . file_get_contents(__DIR__ . '/scss/landing.scss');
     return $scss;
 }
 

@@ -70,5 +70,31 @@
         <INDEX NAME="userpage" UNIQUE="false" FIELDS="userid, page"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="theme_lmslabs_landing" COMMENT="Course landing page: on or off, and the selling points shown to visitors">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="tagline" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="One-line promise under the title"/>
+        <FIELD NAME="outcomes" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="What you will learn, one per line"/>
+        <FIELD NAME="audience" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Who this course is for, one per line"/>
+        <FIELD NAME="requirements" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Before you start, one per line"/>
+        <FIELD NAME="duration" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="level" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="delivery" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="price" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false" COMMENT="Shown price; blank = from the enrolment method"/>
+        <FIELD NAME="videourl" TYPE="char" LENGTH="1333" NOTNULL="false" SEQUENCE="false" COMMENT="YouTube or Vimeo trailer"/>
+        <FIELD NAME="faq" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Question? Answer, one per line"/>
+        <FIELD NAME="showcurriculum" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+        <FIELD NAME="showteachers" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+        <FIELD NAME="showrelated" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+        <FIELD NAME="showlearners" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="courseid" TYPE="foreign-unique" FIELDS="courseid" REFTABLE="course" REFFIELDS="id"/>
+      </KEYS>
+    </TABLE>
   </TABLES>
 </XMLDB>

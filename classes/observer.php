@@ -107,4 +107,14 @@ class observer {
     public static function course_restored(\core\event\course_restored $event): void {
         \theme_lmslabs\local\aiformat::convert((int)$event->courseid);
     }
+
+    /**
+     * A deleted course takes its landing page with it.
+     *
+     * @param \core\event\course_deleted $event
+     */
+    public static function course_deleted(\core\event\course_deleted $event): void {
+        global $DB;
+        $DB->delete_records('theme_lmslabs_landing', ['courseid' => $event->objectid]);
+    }
 }

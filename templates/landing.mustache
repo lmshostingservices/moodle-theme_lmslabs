@@ -1,0 +1,281 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}{{!
+    @template theme_lmslabs/landing
+
+    Course landing page, built from Moodle Design System components (Button, Badge, Link, Nav pill, Avatar,
+    Activity icon, Progress bar, Alert) with LMS Labs premium cards around them.
+
+    Example context (json):
+    {
+        "courseid": 2,
+        "name": "HLTAID011 Provide First Aid",
+        "lead": "Be ready when it matters.",
+        "badges": [],
+        "facts": [],
+        "nav": [],
+        "includes": [],
+        "glance": [],
+        "cta": { "price": "No cost", "primary": { "label": "Enrol now", "url": "#" } }
+    }
+}}
+<div class="ll-lp" data-ll-landing data-courseid="{{courseid}}">
+    {{#owner}}
+    <div class="mds-alert alert {{#on}}mds-alert--info alert-info{{/on}}{{^on}}mds-alert--warning alert-warning{{/on}} ll-lp-owner" role="status">
+        <span class="mds-alert-icon-wrap" aria-hidden="true">{{#on}}{{{i.eye}}}{{/on}}{{^on}}{{{i.eyeoff}}}{{/on}}</span>
+        <div class="mds-alert-content">
+            <div class="mds-alert-text">
+                <p class="mds-alert-title">{{#on}}{{#str}}lp_owner_on, theme_lmslabs{{/str}}{{/on}}{{^on}}{{#str}}lp_owner_off, theme_lmslabs{{/str}}{{/on}}</p>
+                <p class="mds-alert-message">{{#on}}{{#str}}lp_owner_on_help, theme_lmslabs{{/str}}{{/on}}{{^on}}{{#str}}lp_owner_off_help, theme_lmslabs{{/str}}{{/on}}</p>
+            </div>
+        </div>
+        <div class="mds-alert-actions">
+            <a class="mds-btn btn btn-secondary btn-sm mds-btn--size-sm ll-btn-icon" href="{{courseurl}}">{{{i.book}}}<span>{{#str}}lp_opencourse, theme_lmslabs{{/str}}</span></a>
+            <a class="mds-btn btn btn-primary btn-sm mds-btn--size-sm ll-btn-icon" href="{{editurl}}">{{{i.pencil}}}<span>{{#str}}lp_edit, theme_lmslabs{{/str}}</span></a>
+        </div>
+    </div>
+    {{/owner}}
+
+    <div class="ll-lp-layout">
+        <header class="ll-lp-hero" data-ll-keep-heading>
+            {{#category}}
+            <a class="mds-link mds-link--secondary ll-lp-cat" href="{{url}}"><span class="mds-link__label">{{name}}</span></a>
+            {{/category}}
+            <h1 class="ll-lp-title">{{name}}</h1>
+            {{#lead}}<p class="ll-lp-lead">{{lead}}</p>{{/lead}}
+            <div class="ll-lp-badges">
+                {{#badges}}<span class="mds-badge badge {{#info}}mds-badge--primary{{/info}}{{^info}}mds-badge--secondary{{/info}} mds-badge--subtle">{{text}}</span>{{/badges}}
+            </div>
+            {{#teachersline}}
+            <div class="ll-lp-by">
+                <span class="ll-lp-stack" aria-hidden="true">
+                    {{#avatars}}
+                    <span class="mds-avatar mds-avatar--md{{#picture}} mds-avatar--has-image{{/picture}}">{{#picture}}<img src="{{picture}}" alt="">{{/picture}}{{^picture}}<span class="mds-avatar__initials">{{initials}}</span>{{/picture}}</span>
+                    {{/avatars}}
+                </span>
+                <span>{{text}}</span>
+            </div>
+            {{/teachersline}}
+            <ul class="ll-lp-facts">
+                {{#facts}}<li>{{{icon}}}<span>{{text}}</span></li>{{/facts}}
+            </ul>
+        </header>
+
+        <aside class="ll-lp-aside" aria-label="{{#str}}lp_enrolcard, theme_lmslabs{{/str}}">
+            <div class="ll-lp-card ll-lp-buy">
+                <div class="ll-lp-media{{^image}} ll-tint-{{tint}}{{/image}}"{{#video}} data-ll-video="{{video}}"{{/video}}>
+                    {{#image}}<img src="{{image}}" alt="" loading="eager">{{/image}}
+                    {{^image}}<span class="ll-lp-media-initials" aria-hidden="true">{{initials}}</span>{{/image}}
+                    {{#video}}
+                    <button type="button" class="ll-lp-play" data-ll-play aria-label="{{#str}}lp_watch, theme_lmslabs{{/str}}">
+                        <span class="ll-lp-play-ico">{{{i.play}}}</span><span>{{#str}}lp_watch, theme_lmslabs{{/str}}</span>
+                    </button>
+                    {{/video}}
+                </div>
+                <div class="ll-lp-buy-body">
+                    {{#cta}}
+                    {{#price}}<div class="ll-lp-price">{{price}}</div>{{/price}}
+                    {{#free}}<div class="ll-lp-price">{{#str}}lp_free, theme_lmslabs{{/str}}</div>{{/free}}
+                    {{#progress}}
+                    <div class="mds-progress-bar mds-progress-bar--label-title-and-count mds-progress-bar--in-progress ll-lp-progress">
+                        <div class="mds-progress-bar-label"><span class="mds-progress-bar-title" id="ll-lp-prog">{{label}}</span></div>
+                        <div class="mds-progress-bar-track progress" role="progressbar" aria-valuenow="{{pct}}" aria-valuemin="0" aria-valuemax="100" aria-labelledby="ll-lp-prog">
+                            <div class="mds-progress-bar-fill progress-bar" style="width: {{pct}}%"></div>
+                        </div>
+                    </div>
+                    {{/progress}}
+                    <div class="ll-lp-actions">
+                        {{#primary}}<a class="mds-btn btn btn-primary mds-btn--size-lg ll-btn-icon ll-lp-cta" href="{{url}}">{{{icon}}}<span>{{label}}</span></a>{{/primary}}
+                        {{#secondary}}<a class="mds-btn btn btn-secondary mds-btn--size-lg ll-lp-cta" href="{{url}}">{{label}}</a>{{/secondary}}
+                    </div>
+                    {{#note}}<p class="ll-lp-note">{{note}}</p>{{/note}}
+                    {{/cta}}
+                    <div class="ll-lp-includes">
+                        <h2 class="ll-lp-h3">{{#str}}lp_includes, theme_lmslabs{{/str}}</h2>
+                        <ul>{{#includes}}<li>{{{icon}}}<span>{{text}}</span></li>{{/includes}}</ul>
+                    </div>
+                    {{#dates.0}}
+                    <dl class="ll-lp-dates">
+                        {{#dates}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/dates}}
+                    </dl>
+                    {{/dates.0}}
+                    {{^embed}}
+                    <div class="ll-lp-share">
+                        <button type="button" class="mds-btn btn btn-ghost btn-sm mds-btn--size-sm ll-btn-icon" data-ll-copy="{{pageurl}}" data-done="{{#str}}lp_copied, theme_lmslabs{{/str}}">{{{i.copy}}}<span>{{#str}}lp_copylink, theme_lmslabs{{/str}}</span></button>
+                        <a class="mds-btn btn btn-ghost btn-sm mds-btn--size-sm ll-btn-icon" href="{{mailurl}}">{{{i.mail}}}<span>{{#str}}lp_email, theme_lmslabs{{/str}}</span></a>
+                    </div>
+                    {{/embed}}
+                </div>
+            </div>
+        </aside>
+
+        <div class="ll-lp-main">
+            {{#nav.1}}
+            <nav class="ll-lp-nav" aria-label="{{#str}}lp_sections, theme_lmslabs{{/str}}" data-ll-lp-nav>
+                {{#nav}}<a class="mds-nav-pill" href="#{{id}}" data-target="{{id}}"><span class="mds-nav-pill__indicator" aria-hidden="true"></span><span class="mds-nav-pill__label">{{label}}</span></a>{{/nav}}
+            </nav>
+            {{/nav.1}}
+
+            <section id="ll-lp-overview" class="ll-lp-section">
+                {{#outcomes}}
+                <div class="ll-lp-card ll-lp-learn">
+                    <h2 class="ll-lp-h2">{{heading}}</h2>
+                    <ul class="ll-lp-checks">
+                        {{#items}}<li><span class="ll-lp-tick" aria-hidden="true">{{{i.check}}}</span><span>{{text}}</span></li>{{/items}}
+                    </ul>
+                </div>
+                {{/outcomes}}
+
+                <div class="ll-lp-glance" role="list">
+                    {{#glance}}
+                    <div class="ll-lp-stat" role="listitem"><span class="lx-stat">{{value}}</span><span class="ll-lp-stat-label">{{label}}</span></div>
+                    {{/glance}}
+                </div>
+
+                {{#summary}}
+                <div class="ll-lp-card">
+                    <h2 class="ll-lp-h2">{{#str}}lp_about, theme_lmslabs{{/str}}</h2>
+                    <div class="ll-lp-prose" data-ll-clamp>{{{summary}}}</div>
+                    <button type="button" class="mds-btn btn btn-ghost btn-sm mds-btn--size-sm ll-lp-more" data-ll-more hidden
+                            data-more="{{#str}}lp_showmore, theme_lmslabs{{/str}}" data-less="{{#str}}lp_showless, theme_lmslabs{{/str}}">{{#str}}lp_showmore, theme_lmslabs{{/str}}</button>
+                </div>
+                {{/summary}}
+            </section>
+
+            {{#curriculum}}
+            <section id="ll-lp-curriculum" class="ll-lp-section">
+                <div class="ll-lp-card ll-lp-flush">
+                    <div class="ll-lp-cardhead">
+                        <div>
+                            <h2 class="ll-lp-h2">{{#str}}lp_curriculum, theme_lmslabs{{/str}}</h2>
+                            <p class="ll-lp-sub">{{meta}}</p>
+                        </div>
+                        {{#expandable}}
+                        <button type="button" class="mds-btn btn btn-secondary btn-sm mds-btn--size-sm" data-ll-expand
+                                data-open="{{#str}}lp_expandall, theme_lmslabs{{/str}}" data-close="{{#str}}lp_collapseall, theme_lmslabs{{/str}}">{{#str}}lp_expandall, theme_lmslabs{{/str}}</button>
+                        {{/expandable}}
+                    </div>
+                    <div class="ll-lp-sections">
+                        {{#sections}}
+                        <details class="ll-lp-sec"{{#open}} open{{/open}}>
+                            <summary>
+                                <span class="ll-lp-secnum" aria-hidden="true">{{num}}</span>
+                                <span class="ll-lp-secname">{{name}}</span>
+                                <span class="ll-lp-seccount">{{countlabel}}</span>
+                                <span class="ll-lp-chev" aria-hidden="true">{{{i.chevron}}}</span>
+                            </summary>
+                            <div class="ll-lp-secbody">
+                                {{#summary}}<p class="ll-lp-secsum">{{summary}}</p>{{/summary}}
+                                <ul class="ll-lp-items">
+                                    {{#items}}
+                                    <li>
+                                        <span class="mds-activity-icon mds-activity-icon--default mds-activity-icon--size-sm mds-activity-icon--category-{{category}} activityiconcontainer {{purpose}}" aria-hidden="true"><img class="mds-activity-icon__asset activityicon" src="{{icon}}" alt=""></span>
+                                        <span class="ll-lp-itemname">{{name}}</span>
+                                        <span class="ll-lp-itemtype">{{type}}</span>
+                                    </li>
+                                    {{/items}}
+                                </ul>
+                            </div>
+                        </details>
+                        {{/sections}}
+                    </div>
+                </div>
+            </section>
+            {{/curriculum}}
+
+            {{#hasaudiencereq}}
+            <section class="ll-lp-section ll-lp-two">
+                {{#audience.0}}
+                <div class="ll-lp-card">
+                    <h2 class="ll-lp-h2"><span class="ll-lp-h-ico">{{{i.target}}}</span>{{#str}}lp_audience, theme_lmslabs{{/str}}</h2>
+                    <ul class="ll-lp-bullets">{{#audience}}<li>{{text}}</li>{{/audience}}</ul>
+                </div>
+                {{/audience.0}}
+                {{#requirements.0}}
+                <div class="ll-lp-card">
+                    <h2 class="ll-lp-h2"><span class="ll-lp-h-ico">{{{i.list}}}</span>{{#str}}lp_requirements, theme_lmslabs{{/str}}</h2>
+                    <ul class="ll-lp-bullets">{{#requirements}}<li>{{text}}</li>{{/requirements}}</ul>
+                </div>
+                {{/requirements.0}}
+            </section>
+            {{/hasaudiencereq}}
+
+            {{#teachers.0}}
+            <section id="ll-lp-teachers" class="ll-lp-section">
+                <div class="ll-lp-card">
+                    <h2 class="ll-lp-h2">{{#teachers.1}}{{#str}}lp_nav_teachers, theme_lmslabs{{/str}}{{/teachers.1}}{{^teachers.1}}{{#str}}lp_nav_teacher, theme_lmslabs{{/str}}{{/teachers.1}}</h2>
+                    <div class="ll-lp-people">
+                        {{#teachers}}
+                        <div class="ll-lp-person">
+                            <span class="mds-avatar mds-avatar--xl{{#picture}} mds-avatar--has-image{{/picture}}">{{#picture}}<img src="{{picture}}" alt="">{{/picture}}{{^picture}}<span class="mds-avatar__initials">{{initials}}</span>{{/picture}}</span>
+                            <div class="ll-lp-person-text">
+                                <h3 class="ll-lp-h3">{{#profileurl}}<a class="mds-link" href="{{profileurl}}"><span class="mds-link__label">{{name}}</span></a>{{/profileurl}}{{^profileurl}}{{name}}{{/profileurl}}</h3>
+                                <p class="ll-lp-sub">{{role}} · {{courses}}</p>
+                                {{#bio}}<p class="ll-lp-bio">{{bio}}</p>{{/bio}}
+                            </div>
+                        </div>
+                        {{/teachers}}
+                    </div>
+                </div>
+            </section>
+            {{/teachers.0}}
+
+            {{#faq.0}}
+            <section id="ll-lp-faq" class="ll-lp-section">
+                <div class="ll-lp-card ll-lp-flush">
+                    <div class="ll-lp-cardhead"><h2 class="ll-lp-h2">{{#str}}lp_faq, theme_lmslabs{{/str}}</h2></div>
+                    <div class="ll-lp-sections">
+                        {{#faq}}
+                        <details class="ll-lp-sec ll-lp-faqitem">
+                            <summary><span class="ll-lp-secname">{{q}}</span><span class="ll-lp-chev" aria-hidden="true">{{{i.chevron}}}</span></summary>
+                            <div class="ll-lp-secbody"><p class="ll-lp-secsum">{{a}}</p></div>
+                        </details>
+                        {{/faq}}
+                    </div>
+                </div>
+            </section>
+            {{/faq.0}}
+        </div>
+    </div>
+
+    {{#related.0}}
+    <section class="ll-lp-related" aria-labelledby="ll-lp-related-h">
+        <h2 class="ll-lp-h2" id="ll-lp-related-h">{{#str}}lp_related, theme_lmslabs{{/str}}</h2>
+        <div class="ll-lp-relgrid">
+            {{#related}}
+            <a class="ll-lp-card ll-lp-relcard lx-card--interactive" href="{{url}}">
+                <span class="ll-lp-relimg{{^image}} ll-tint-{{tint}}{{/image}}">{{#image}}<img src="{{image}}" alt="" loading="lazy" decoding="async">{{/image}}{{^image}}<span class="ll-lp-media-initials" aria-hidden="true">{{initials}}</span>{{/image}}</span>
+                <span class="ll-lp-relbody">
+                    {{#category}}<span class="lx-eyebrow">{{category}}</span>{{/category}}
+                    <span class="ll-lp-relname">{{name}}</span>
+                    <span class="ll-lp-relmeta">
+                        <span class="mds-badge badge mds-badge--secondary mds-badge--subtle">{{code}}</span>
+                        {{#learners}}<span class="ll-lp-relcount">{{{i.users}}}{{learners}}</span>{{/learners}}
+                    </span>
+                </span>
+            </a>
+            {{/related}}
+        </div>
+    </section>
+    {{/related.0}}
+
+    {{#cta.primary}}
+    <div class="ll-lp-mobilebar" data-ll-mobilebar>
+        <div class="ll-lp-mobilebar-text"><strong>{{name}}</strong>{{#cta.price}}<span>{{cta.price}}</span>{{/cta.price}}{{#cta.free}}<span>{{#str}}lp_free, theme_lmslabs{{/str}}</span>{{/cta.free}}</div>
+        <a class="mds-btn btn btn-primary" href="{{url}}">{{label}}</a>
+    </div>
+    {{/cta.primary}}
+</div>

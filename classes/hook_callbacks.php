@@ -86,7 +86,18 @@ class hook_callbacks {
      */
     public static function before_http_headers(\core\hook\output\before_http_headers $hook): void {
         global $PAGE, $USER;
-        if (during_initial_install() || !isloggedin() || isguestuser() || CLI_SCRIPT || AJAX_SCRIPT) {
+        if (during_initial_install() || CLI_SCRIPT || AJAX_SCRIPT) {
+            return;
+        }
+        // Courses with a landing page: visitors (logged in or not) see it instead of Moodle's Course information
+        // and enrolment pages. ?nolanding=1 keeps Moodle's page (the landing page's own buttons use it).
+        if ($PAGE->theme->name === 'lmslabs' && request::is_get() && !optional_param('nolanding', 0, PARAM_BOOL)) {
+            $landing = \theme_lmslabs\local\landing::redirect_for($PAGE->url->get_path(false), request::query());
+            if ($landing) {
+                redirect($landing);
+            }
+        }
+        if (!isloggedin() || isguestuser()) {
             return;
         }
         if ($PAGE->theme->name !== 'lmslabs') {

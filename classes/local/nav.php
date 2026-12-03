@@ -588,6 +588,15 @@ class nav {
             $qbank,
             $badges,
             $this->item(
+                'landing',
+                self::str('lpe_title'),
+                '/theme/lmslabs/landingedit.php',
+                ['id' => $id],
+                'panel-top',
+                'moodle/course:update',
+                $ctx
+            ),
+            $this->item(
                 'csettings',
                 get_string('settings'),
                 '/course/edit.php',

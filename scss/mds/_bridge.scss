@@ -75,13 +75,20 @@
         &:active:not(:disabled) {
             transform: translateY(.5px);
         }
+        // MDS button icons are 12px glyphs (--mds-icons-xs). The theme's inline SVG icons draw each glyph in a
+        // padded square (glyph = box / 1.28), so the box is scaled up to land the glyph on the token size.
         .ll-ico,
         > i.icon,
         > .icon {
-            width: var(--mds-icons-xs);
-            height: var(--mds-icons-xs);
+            width: var(--ll-btn-ico, calc(var(--mds-icons-xs) * 1.28));
+            height: var(--ll-btn-ico, calc(var(--mds-icons-xs) * 1.28));
             font-size: var(--mds-icons-xs);
             margin: 0;
+            flex: none;
+        }
+        > i.icon {
+            width: var(--mds-icons-xs);
+            height: var(--mds-icons-xs);
         }
         &.btn-sm,
         &.mds-btn--size-sm {
@@ -90,12 +97,18 @@
             border-radius: var(--mds-border-radius-sm);
             font-size: var(--mds-font-size-paragraph-small);
             line-height: var(--mds-line-height-paragraph-small);
+            // Premium deviation: small buttons keep the 12px glyph. MDS's 8px (--mds-icons-xxs) reads as a dot
+            // beside 14px text, so small buttons use the same glyph as medium ones.
             .ll-ico,
             > i.icon,
             > .icon {
-                width: var(--mds-icons-xxs);
-                height: var(--mds-icons-xxs);
-                font-size: var(--mds-icons-xxs);
+                width: calc(var(--mds-icons-xs) * 1.28);
+                height: calc(var(--mds-icons-xs) * 1.28);
+                font-size: var(--mds-icons-xs);
+            }
+            > i.icon {
+                width: var(--mds-icons-xs);
+                height: var(--mds-icons-xs);
             }
         }
         &.btn-lg,

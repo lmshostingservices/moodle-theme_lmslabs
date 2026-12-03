@@ -26,7 +26,7 @@ var dedupeHeadings = function() {
     var heads = main.querySelectorAll('h1, h2, h3');
     for (var i = 0; i < heads.length && i < 4; i++) {
         var h = heads[i];
-        if (h === top || top.contains(h) || h.closest('.ll-ptitle, #page-header, form, fieldset, .card, .modal, details')) {
+        if (h === top || top.contains(h) || h.closest('.ll-ptitle, #page-header, form, fieldset, .card, .modal, details, [data-ll-keep-heading]')) {
             continue;
         }
         if (norm(h) === title) {

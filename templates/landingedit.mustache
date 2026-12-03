@@ -1,0 +1,165 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}{{!
+    @template theme_lmslabs/landingedit
+
+    Landing page editor: MDS Switch, Input, Textarea, Choicebox and Checkbox on the left, a live preview on the right.
+
+    Example context (json):
+    {
+        "courseid": 2,
+        "sesskey": "abc",
+        "actionurl": "#",
+        "previewurl": "#",
+        "pageurl": "#",
+        "enabled": true,
+        "levels": [],
+        "deliveries": [],
+        "flags": []
+    }
+}}
+<div class="ll-lpe" data-ll-lpe data-action="{{actionurl}}" data-sesskey="{{sesskey}}">
+    <form class="ll-lpe-form" data-ll-lpe-form action="{{previewurl}}" method="post" target="ll-lpe-preview" novalidate>
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+
+        <section class="ll-lp-card ll-lpe-group">
+            <div class="ll-lpe-toggle">
+                <div class="ll-lpe-grouphead">
+                    <h2 class="ll-lp-h2">{{#str}}lpe_visibility, theme_lmslabs{{/str}}</h2>
+                    <p class="ll-lp-sub">{{#str}}lpe_visibility_help, theme_lmslabs{{/str}}</p>
+                </div>
+                <div class="mds-switch mds-switch--variant-visibility mds-switch--label-start">
+                    <input id="ll-lpe-enabled" type="checkbox" role="switch" class="mds-switch-input" data-ll-lpe-switch{{#enabled}} checked{{/enabled}}>
+                    <label class="mds-switch-control" for="ll-lpe-enabled">
+                        <span class="mds-switch-label">{{#str}}lpe_showpage, theme_lmslabs{{/str}}</span>
+                        <span class="mds-switch-indicator" aria-hidden="true"><span class="mds-switch-focus-ring"><span class="mds-switch-track"><span class="mds-switch-thumb"><span class="mds-switch-icon"><span class="mds-switch-icon-item mds-switch-icon-item--unchecked"></span><span class="mds-switch-icon-item mds-switch-icon-item--checked"></span></span></span></span></span></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="ll-lp-card ll-lpe-group">
+            <div class="ll-lpe-grouphead">
+                <h2 class="ll-lp-h2">{{#str}}lpe_g_pitch, theme_lmslabs{{/str}}</h2>
+                <p class="ll-lp-sub">{{#str}}lpe_g_pitch_help, theme_lmslabs{{/str}}</p>
+            </div>
+            <div class="mds-input">
+                <div class="mds-input-label-row"><label class="mds-input-label form-label" for="ll-lpe-tagline"><span class="mds-input-label-text">{{#str}}lpe_tagline, theme_lmslabs{{/str}}</span></label></div>
+                <div class="mds-input-field-wrapper"><input id="ll-lpe-tagline" name="tagline" class="mds-input-field form-control" type="text" maxlength="255" value="{{tagline}}" aria-describedby="ll-lpe-tagline-help" placeholder="{{#str}}lpe_tagline_ph, theme_lmslabs{{/str}}"></div>
+                <div id="ll-lpe-tagline-help" class="mds-input-supporting-text">{{#str}}lpe_tagline_help, theme_lmslabs{{/str}}</div>
+            </div>
+            <div class="mds-textarea">
+                <div class="mds-textarea-label-row"><label class="mds-textarea-label form-label" for="ll-lpe-outcomes"><span class="mds-textarea-label-text">{{#str}}lp_learn, theme_lmslabs{{/str}}</span></label></div>
+                <div class="mds-textarea-field-wrapper"><textarea id="ll-lpe-outcomes" name="outcomes" class="mds-textarea-field form-control" rows="5" aria-describedby="ll-lpe-outcomes-help" placeholder="{{#str}}lpe_outcomes_ph, theme_lmslabs{{/str}}">{{outcomes}}</textarea></div>
+                <div id="ll-lpe-outcomes-help" class="mds-input-supporting-text">{{#str}}lpe_outcomes_help, theme_lmslabs{{/str}}</div>
+            </div>
+            <div class="ll-lpe-row">
+                <div class="mds-input">
+                    <div class="mds-input-label-row"><label class="mds-input-label form-label" for="ll-lpe-duration"><span class="mds-input-label-text">{{#str}}lpe_duration, theme_lmslabs{{/str}}</span></label></div>
+                    <div class="mds-input-field-wrapper"><input id="ll-lpe-duration" name="duration" class="mds-input-field form-control" type="text" maxlength="64" value="{{duration}}" placeholder="{{#str}}lpe_duration_ph, theme_lmslabs{{/str}}"></div>
+                </div>
+                <div class="mds-input">
+                    <div class="mds-input-label-row"><label class="mds-input-label form-label" for="ll-lpe-price"><span class="mds-input-label-text">{{#str}}lpe_price, theme_lmslabs{{/str}}</span></label></div>
+                    <div class="mds-input-field-wrapper"><input id="ll-lpe-price" name="price" class="mds-input-field form-control" type="text" maxlength="64" value="{{price}}" aria-describedby="ll-lpe-price-help" placeholder="{{#str}}lpe_price_ph, theme_lmslabs{{/str}}"></div>
+                    <div id="ll-lpe-price-help" class="mds-input-supporting-text">{{#str}}lpe_price_help, theme_lmslabs{{/str}}</div>
+                </div>
+            </div>
+            <fieldset class="ll-lpe-choices">
+                <legend>{{#str}}lpe_level, theme_lmslabs{{/str}}</legend>
+                {{#levels}}
+                <div class="mds-choicebox-wrapper">
+                    <input type="radio" class="mds-choicebox-input" id="ll-lpe-level-{{value}}" name="level" value="{{value}}" aria-describedby="ll-lpe-level-{{value}}-h"{{#checked}} checked{{/checked}}>
+                    <label class="mds-choicebox" for="ll-lpe-level-{{value}}">
+                        <span class="mds-choicebox-icon" aria-hidden="true">{{{icon}}}</span>
+                        <span class="mds-choicebox-labels"><span class="mds-choicebox-label">{{label}}</span><span id="ll-lpe-level-{{value}}-h" class="mds-choicebox-supporting-text">{{help}}</span></span>
+                        <span class="mds-choicebox-indicator" aria-hidden="true"></span>
+                    </label>
+                </div>
+                {{/levels}}
+            </fieldset>
+            <fieldset class="ll-lpe-choices">
+                <legend>{{#str}}lpe_delivery, theme_lmslabs{{/str}}</legend>
+                {{#deliveries}}
+                <div class="mds-choicebox-wrapper">
+                    <input type="radio" class="mds-choicebox-input" id="ll-lpe-delivery-{{value}}" name="delivery" value="{{value}}" aria-describedby="ll-lpe-delivery-{{value}}-h"{{#checked}} checked{{/checked}}>
+                    <label class="mds-choicebox" for="ll-lpe-delivery-{{value}}">
+                        <span class="mds-choicebox-icon" aria-hidden="true">{{{icon}}}</span>
+                        <span class="mds-choicebox-labels"><span class="mds-choicebox-label">{{label}}</span><span id="ll-lpe-delivery-{{value}}-h" class="mds-choicebox-supporting-text">{{help}}</span></span>
+                        <span class="mds-choicebox-indicator" aria-hidden="true"></span>
+                    </label>
+                </div>
+                {{/deliveries}}
+            </fieldset>
+        </section>
+
+        <section class="ll-lp-card ll-lpe-group">
+            <div class="ll-lpe-grouphead">
+                <h2 class="ll-lp-h2">{{#str}}lpe_g_details, theme_lmslabs{{/str}}</h2>
+                <p class="ll-lp-sub">{{#str}}lpe_g_details_help, theme_lmslabs{{/str}}</p>
+            </div>
+            <div class="mds-textarea">
+                <div class="mds-textarea-label-row"><label class="mds-textarea-label form-label" for="ll-lpe-audience"><span class="mds-textarea-label-text">{{#str}}lp_audience, theme_lmslabs{{/str}}</span></label></div>
+                <div class="mds-textarea-field-wrapper"><textarea id="ll-lpe-audience" name="audience" class="mds-textarea-field form-control" rows="3" aria-describedby="ll-lpe-oneline" placeholder="{{#str}}lpe_audience_ph, theme_lmslabs{{/str}}">{{audience}}</textarea></div>
+            </div>
+            <div class="mds-textarea">
+                <div class="mds-textarea-label-row"><label class="mds-textarea-label form-label" for="ll-lpe-requirements"><span class="mds-textarea-label-text">{{#str}}lp_requirements, theme_lmslabs{{/str}}</span></label></div>
+                <div class="mds-textarea-field-wrapper"><textarea id="ll-lpe-requirements" name="requirements" class="mds-textarea-field form-control" rows="3" aria-describedby="ll-lpe-oneline" placeholder="{{#str}}lpe_requirements_ph, theme_lmslabs{{/str}}">{{requirements}}</textarea></div>
+                <div id="ll-lpe-oneline" class="mds-input-supporting-text">{{#str}}lpe_oneperline, theme_lmslabs{{/str}}</div>
+            </div>
+            <div class="mds-textarea">
+                <div class="mds-textarea-label-row"><label class="mds-textarea-label form-label" for="ll-lpe-faq"><span class="mds-textarea-label-text">{{#str}}lp_faq, theme_lmslabs{{/str}}</span></label></div>
+                <div class="mds-textarea-field-wrapper"><textarea id="ll-lpe-faq" name="faq" class="mds-textarea-field form-control" rows="4" aria-describedby="ll-lpe-faq-help" placeholder="{{#str}}lpe_faq_ph, theme_lmslabs{{/str}}">{{faq}}</textarea></div>
+                <div id="ll-lpe-faq-help" class="mds-input-supporting-text">{{#str}}lpe_faq_help, theme_lmslabs{{/str}}</div>
+            </div>
+            <div class="mds-input">
+                <div class="mds-input-label-row"><label class="mds-input-label form-label" for="ll-lpe-video"><span class="mds-input-label-text">{{#str}}lpe_video, theme_lmslabs{{/str}}</span></label></div>
+                <div class="mds-input-field-wrapper"><input id="ll-lpe-video" name="videourl" class="mds-input-field form-control" type="url" maxlength="1333" value="{{videourl}}" aria-describedby="ll-lpe-video-help" placeholder="https://www.youtube.com/watch?v=…"></div>
+                <div id="ll-lpe-video-help" class="mds-input-supporting-text">{{#str}}lpe_video_help, theme_lmslabs{{/str}}</div>
+            </div>
+        </section>
+
+        <section class="ll-lp-card ll-lpe-group">
+            <div class="ll-lpe-grouphead">
+                <h2 class="ll-lp-h2">{{#str}}lpe_g_show, theme_lmslabs{{/str}}</h2>
+                <p class="ll-lp-sub">{{#str}}lpe_g_show_help, theme_lmslabs{{/str}}</p>
+            </div>
+            <div class="ll-lpe-checks">
+                {{#flags}}
+                <div class="mds-checkbox form-check">
+                    <div class="mds-checkbox-input-wrapper"><input class="mds-checkbox-input form-check-input" type="checkbox" id="ll-lpe-{{name}}" name="{{name}}" value="1"{{#checked}} checked{{/checked}}></div>
+                    <label class="mds-checkbox-label form-check-label" for="ll-lpe-{{name}}"><span class="mds-checkbox-label-text">{{label}}</span></label>
+                </div>
+                {{/flags}}
+            </div>
+        </section>
+
+        <div class="ll-lpe-actions">
+            <span class="ll-lpe-status" data-ll-lpe-status role="status" aria-live="polite">{{#str}}lpe_livepreview, theme_lmslabs{{/str}}</span>
+            <a class="mds-btn btn btn-secondary ll-btn-icon" href="{{pageurl}}" target="_blank" rel="noopener">{{{i.arrow}}}<span>{{#str}}lpe_open, theme_lmslabs{{/str}}</span></a>
+            <button type="button" class="mds-btn btn btn-primary ll-btn-icon" data-ll-lpe-save>{{{i.save}}}<span>{{#str}}savechanges{{/str}}</span></button>
+        </div>
+    </form>
+
+    <div class="ll-lpe-preview" aria-label="{{#str}}lpe_livepreview, theme_lmslabs{{/str}}">
+        <div class="ll-lpe-previewbar">
+            <span class="ll-lpe-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="ll-lpe-url">{{pageurl}}</span>
+        </div>
+        <div class="ll-lpe-frame is-loading" data-ll-lpe-frame>
+            <iframe name="ll-lpe-preview" title="{{#str}}lpe_livepreview, theme_lmslabs{{/str}}" src="about:blank"></iframe>
+        </div>
+    </div>
+</div>

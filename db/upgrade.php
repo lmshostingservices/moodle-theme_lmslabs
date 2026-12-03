@@ -206,5 +206,36 @@ function xmldb_theme_lmslabs_upgrade($oldversion) {
         theme_reset_all_caches();
         upgrade_plugin_savepoint(true, 2026112600, 'theme', 'lmslabs');
     }
+    if ($oldversion < 2026120301) {
+        // Course landing pages (one row per course that has one).
+        global $DB;
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('theme_lmslabs_landing');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('courseid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('enabled', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('tagline', XMLDB_TYPE_CHAR, '255', null, null, null, null);
+        $table->add_field('outcomes', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('audience', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('requirements', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('duration', XMLDB_TYPE_CHAR, '64', null, null, null, null);
+        $table->add_field('level', XMLDB_TYPE_CHAR, '64', null, null, null, null);
+        $table->add_field('delivery', XMLDB_TYPE_CHAR, '64', null, null, null, null);
+        $table->add_field('price', XMLDB_TYPE_CHAR, '64', null, null, null, null);
+        $table->add_field('videourl', XMLDB_TYPE_CHAR, '1333', null, null, null, null);
+        $table->add_field('faq', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('showcurriculum', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '1');
+        $table->add_field('showteachers', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '1');
+        $table->add_field('showrelated', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '1');
+        $table->add_field('showlearners', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '1');
+        $table->add_field('timemodified', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('courseid', XMLDB_KEY_FOREIGN_UNIQUE, ['courseid'], 'course', ['id']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        theme_reset_all_caches();
+        upgrade_plugin_savepoint(true, 2026120301, 'theme', 'lmslabs');
+    }
     return true;
 }

@@ -41,4 +41,8 @@ $observers = [
         'eventname' => '\core\event\course_restored',
         'callback' => '\theme_lmslabs\observer::course_restored',
     ],
+    [
+        'eventname' => '\core\event\course_deleted',
+        'callback' => '\theme_lmslabs\observer::course_deleted',
+    ],
 ];
