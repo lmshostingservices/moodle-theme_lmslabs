@@ -53,4 +53,4 @@ A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. From [LMS
 
 GPL v3 or later. Noto Sans font: SIL OFL 1.1. Font Awesome Free 6.7.2 icons: CC BY 4.0. Moodle Design System 5.6.0 tokens and component CSS: GPL v3.
 
-Moodle™ is a registered trademark of Moodle Pty Ltd. LMS Labs is not affiliated with or endorsed by Moodle Pty Ltd.
+Moodle™ is a registered trademark of Moodle Pty Ltd.
