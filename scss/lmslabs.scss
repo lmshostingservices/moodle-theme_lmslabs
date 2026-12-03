@@ -12049,7 +12049,9 @@ body.ll-app #region-main form.mform .fitem.row > .col-md-3 {
         width: 100%;
         max-width: 28px;
         min-height: 2px;
-        border-radius: var(--mds-border-radius-sm) var(--mds-border-radius-sm) var(--mds-border-radius-xs) var(--mds-border-radius-xs);
+        border-radius:
+            var(--mds-border-radius-sm) var(--mds-border-radius-sm)
+            var(--mds-border-radius-xs) var(--mds-border-radius-xs);
         background: rgba(var(--ll-accent-rgb), .35);
         transition: background-color .15s ease;
         b {

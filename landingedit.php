@@ -50,7 +50,11 @@ if ($action !== '' && confirm_sesskey()) {
     echo json_encode([
         'ok' => true,
         'enabled' => (bool)$rec->enabled,
-        'saved' => get_string('lpe_savedat', 'theme_lmslabs', userdate($rec->timemodified, get_string('strftimetime', 'langconfig'))),
+        'saved' => get_string(
+            'lpe_savedat',
+            'theme_lmslabs',
+            userdate($rec->timemodified, get_string('strftimetime', 'langconfig'))
+        ),
     ]);
     die();
 }

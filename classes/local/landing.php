@@ -202,8 +202,10 @@ class landing {
         if (!$id || $keys || !self::enabled($id)) {
             return null;
         }
-        if ($path === '/enrol/index.php' && isloggedin() && !isguestuser()
-                && is_enrolled(context_course::instance($id), $USER, '', true)) {
+        if (
+            $path === '/enrol/index.php' && isloggedin() && !isguestuser()
+                && is_enrolled(context_course::instance($id), $USER, '', true)
+        ) {
             return null;
         }
         return self::url($id);
@@ -293,7 +295,8 @@ class landing {
             $out['primary'] = ['label' => get_string('lp_continue', 'theme_lmslabs'), 'url' => $view, 'icon' => icons::svg('play')];
             $out['note'] = get_string('lp_enrolled', 'theme_lmslabs');
             if ($pct !== null) {
-                $out['progress'] = ['pct' => (int)round($pct), 'label' => get_string('lp_progress', 'theme_lmslabs', (int)round($pct))];
+                $pct = (int)round($pct);
+                $out['progress'] = ['pct' => $pct, 'label' => get_string('lp_progress', 'theme_lmslabs', $pct)];
             }
             $out['free'] = false;
             $out['price'] = null;
@@ -312,20 +315,25 @@ class landing {
                 $out['note'] = get_string('lp_guestnote', 'theme_lmslabs');
             }
         } else if ($canself) {
-            $out['primary'] = ['label' => $price !== null ? get_string('lp_buy', 'theme_lmslabs') : get_string('lp_enrolnow', 'theme_lmslabs'),
+            $label = $price !== null ? get_string('lp_buy', 'theme_lmslabs') : get_string('lp_enrolnow', 'theme_lmslabs');
+            $out['primary'] = ['label' => $label,
                 'url' => $enrol, 'icon' => icons::svg('graduation-cap')];
             if ($guest) {
                 $out['secondary'] = ['label' => get_string('lp_previewguest', 'theme_lmslabs'), 'url' => $enrol];
             }
         } else if ($guest) {
-            $out['primary'] = ['label' => get_string('lp_previewguest', 'theme_lmslabs'), 'url' => $enrol, 'icon' => icons::svg('eye')];
+            $out['primary'] = [
+                'label' => get_string('lp_previewguest', 'theme_lmslabs'), 'url' => $enrol, 'icon' => icons::svg('eye'),
+            ];
         } else {
             $out['note'] = get_string('lp_byinvite', 'theme_lmslabs');
             $contact = theme_lmslabs_contact();
             $email = $contact['email'] ?? ($CFG->supportemail ?? '');
             if ($email) {
                 $subject = rawurlencode(get_string('lp_asksubject', 'theme_lmslabs', format_string($course->fullname)));
-                $out['secondary'] = ['label' => get_string('lp_ask', 'theme_lmslabs'), 'url' => 'mailto:' . $email . '?subject=' . $subject];
+                $out['secondary'] = [
+                    'label' => get_string('lp_ask', 'theme_lmslabs'), 'url' => 'mailto:' . $email . '?subject=' . $subject,
+                ];
             }
         }
         return $out;
@@ -353,8 +361,8 @@ class landing {
                     continue;
                 }
                 if (!isset($purposemap[$cm->modname])) {
-                    $purposemap[$cm->modname] = (string)(plugin_supports('mod', $cm->modname, FEATURE_MOD_PURPOSE, MOD_PURPOSE_OTHER)
-                        ?: MOD_PURPOSE_OTHER);
+                    $purpose = plugin_supports('mod', $cm->modname, FEATURE_MOD_PURPOSE, MOD_PURPOSE_OTHER);
+                    $purposemap[$cm->modname] = (string)($purpose ?: MOD_PURPOSE_OTHER);
                 }
                 $purpose = $purposemap[$cm->modname];
                 $archetype = plugin_supports('mod', $cm->modname, FEATURE_MOD_ARCHETYPE, MOD_ARCHETYPE_OTHER);
@@ -378,8 +386,11 @@ class landing {
             if ($section->section == 0 && !$items) {
                 continue;
             }
-            $summary = trim(html_to_text(format_text($section->summary, $section->summaryformat,
-                ['context' => context_course::instance($course->id), 'noclean' => false]), 0, false));
+            $summary = trim(html_to_text(format_text(
+                $section->summary,
+                $section->summaryformat,
+                ['context' => context_course::instance($course->id), 'noclean' => false]
+            ), 0, false));
             $sections[] = [
                 'num' => count($sections) + 1,
                 'name' => get_section_name($course, $section),
@@ -408,8 +419,14 @@ class landing {
             return [];
         }
         $ids = array_keys($contacts);
-        $users = $DB->get_records_list('user', 'id', $ids, '',
-            'id, picture, imagealt, email, description, descriptionformat, ' . implode(', ', \core_user\fields::get_picture_fields()));
+        $users = $DB->get_records_list(
+            'user',
+            'id',
+            $ids,
+            '',
+            'id, picture, imagealt, email, description, descriptionformat, ' .
+                implode(', ', \core_user\fields::get_picture_fields())
+        );
         $roles = array_filter(array_map('intval', explode(',', (string)($CFG->coursecontact ?? ''))));
         $taught = [];
         if ($roles) {
@@ -434,8 +451,10 @@ class landing {
             $bio = '';
             if ($usercontext && trim((string)$u->description) !== '') {
                 $desc = file_rewrite_pluginfile_urls($u->description, 'pluginfile.php', $usercontext->id, 'user', 'profile', null);
-                $bio = shorten_text(trim(html_to_text(format_text($desc, $u->descriptionformat, ['context' => $usercontext]), 0, false)),
-                    260);
+                $bio = shorten_text(
+                    trim(html_to_text(format_text($desc, $u->descriptionformat, ['context' => $usercontext]), 0, false)),
+                    260
+                );
             }
             $picture = null;
             if (!empty($u->picture)) {
@@ -448,7 +467,9 @@ class landing {
                 'name' => fullname($u),
                 'role' => $contact['rolename'],
                 'picture' => $picture,
-                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)),
+                'initials' => \core_text::strtoupper(
+                    \core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)
+                ),
                 'bio' => $bio !== '' ? $bio : null,
                 'courses' => get_string($n == 1 ? 'lp_teaches1' : 'lp_teachesn', 'theme_lmslabs', $n),
                 'profileurl' => isloggedin() && !isguestuser()
@@ -490,14 +511,25 @@ class landing {
     protected static function related(\stdClass $course): array {
         global $DB, $USER;
         $picked = $DB->get_records_select(
-            'course', 'id <> :id AND id <> :site AND visible = 1 AND category = :cat', ['id' => $course->id, 'site' => SITEID,
-            'cat' => $course->category], 'sortorder', 'id, category, fullname, shortname, visible, summary, summaryformat', 0, 3
+            'course',
+            'id <> :id AND id <> :site AND visible = 1 AND category = :cat',
+            ['id' => $course->id, 'site' => SITEID,
+            'cat' => $course->category],
+            'sortorder',
+            'id, category, fullname, shortname, visible, summary, summaryformat',
+            0,
+            3
         );
         if (count($picked) < 3) {
             $more = $DB->get_records_select(
-                'course', 'id <> :id AND id <> :site AND visible = 1 AND category <> :cat', ['id' => $course->id, 'site' => SITEID,
-                'cat' => $course->category], 'timecreated DESC', 'id, category, fullname, shortname, visible, summary, summaryformat',
-                0, 3 - count($picked)
+                'course',
+                'id <> :id AND id <> :site AND visible = 1 AND category <> :cat',
+                ['id' => $course->id, 'site' => SITEID,
+                'cat' => $course->category],
+                'timecreated DESC',
+                'id, category, fullname, shortname, visible, summary, summaryformat',
+                0,
+                3 - count($picked)
             );
             $picked += $more;
         }
@@ -581,15 +613,22 @@ class landing {
             $includes[] = ['icon' => icons::svg($icon), 'text' => $text];
         };
         if ($counts['sections']) {
-            $add('layers', get_string($counts['sections'] == 1 ? 'lp_sections1' : 'lp_sectionsn', 'theme_lmslabs', $counts['sections']));
+            $key = $counts['sections'] == 1 ? 'lp_sections1' : 'lp_sectionsn';
+            $add('layers', get_string($key, 'theme_lmslabs', $counts['sections']));
         }
         if ($counts['resources']) {
-            $add('file-text', get_string($counts['resources'] == 1 ? 'lp_resources1' : 'lp_resourcesn', 'theme_lmslabs',
-                $counts['resources']));
+            $add('file-text', get_string(
+                $counts['resources'] == 1 ? 'lp_resources1' : 'lp_resourcesn',
+                'theme_lmslabs',
+                $counts['resources']
+            ));
         }
         if ($counts['assessments']) {
-            $add('list-checks', get_string($counts['assessments'] == 1 ? 'lp_assess1' : 'lp_assessn', 'theme_lmslabs',
-                $counts['assessments']));
+            $add('list-checks', get_string(
+                $counts['assessments'] == 1 ? 'lp_assess1' : 'lp_assessn',
+                'theme_lmslabs',
+                $counts['assessments']
+            ));
         }
         if ($rec->duration !== '') {
             $add('clock', s($rec->duration));
@@ -615,8 +654,11 @@ class landing {
             $facts[] = ['icon' => icons::svg('clock'), 'text' => s($rec->duration)];
         }
         $facts[] = ['icon' => icons::svg('languages'), 'text' => $langname];
-        $facts[] = ['icon' => icons::svg('calendar'), 'text' => get_string('lp_updated', 'theme_lmslabs',
-            userdate(max((int)$course->timemodified, (int)$rec->timemodified), get_string('strftimemonthyear', 'langconfig')))];
+        $facts[] = ['icon' => icons::svg('calendar'), 'text' => get_string(
+            'lp_updated',
+            'theme_lmslabs',
+            userdate(max((int)$course->timemodified, (int)$rec->timemodified), get_string('strftimemonthyear', 'langconfig'))
+        )];
 
         $badgesrow = [['text' => format_string($course->shortname, true, ['context' => $ctx])]];
         if ($rec->level !== '') {
@@ -636,11 +678,12 @@ class landing {
         }
 
         $dates = [];
+        $datefmt = get_string('strftimedate', 'langconfig');
         if (!empty($course->startdate)) {
-            $dates[] = ['label' => get_string('startdate'), 'value' => userdate($course->startdate, get_string('strftimedate', 'langconfig'))];
+            $dates[] = ['label' => get_string('startdate'), 'value' => userdate($course->startdate, $datefmt)];
         }
         if (!empty($course->enddate)) {
-            $dates[] = ['label' => get_string('enddate'), 'value' => userdate($course->enddate, get_string('strftimedate', 'langconfig'))];
+            $dates[] = ['label' => get_string('enddate'), 'value' => userdate($course->enddate, $datefmt)];
         }
 
         $audience = self::lines($rec->audience);
@@ -651,8 +694,10 @@ class landing {
             $nav[] = ['id' => 'll-lp-curriculum', 'label' => get_string('lp_nav_curriculum', 'theme_lmslabs')];
         }
         if ($teachers) {
-            $nav[] = ['id' => 'll-lp-teachers', 'label' => get_string(count($teachers) == 1 ? 'lp_nav_teacher' : 'lp_nav_teachers',
-                'theme_lmslabs')];
+            $nav[] = ['id' => 'll-lp-teachers', 'label' => get_string(
+                count($teachers) == 1 ? 'lp_nav_teacher' : 'lp_nav_teachers',
+                'theme_lmslabs'
+            )];
         }
         if ($faq) {
             $nav[] = ['id' => 'll-lp-faq', 'label' => get_string('lp_nav_faq', 'theme_lmslabs')];
@@ -674,7 +719,9 @@ class landing {
             'teachersline' => $teachers ? [
                 'avatars' => array_slice($teachers, 0, 3),
                 'text' => count($teachers) == 1 ? get_string('lp_taughtby1', 'theme_lmslabs', $teachers[0]['name'])
-                    : get_string('lp_taughtbyn', 'theme_lmslabs', (object)['name' => $teachers[0]['name'], 'n' => count($teachers) - 1]),
+                    : get_string('lp_taughtbyn', 'theme_lmslabs', (object)[
+                        'name' => $teachers[0]['name'], 'n' => count($teachers) - 1,
+                    ]),
             ] : null,
             'image' => courseimage::url($course),
             'initials' => \core_text::strtoupper(\core_text::substr(preg_replace('/[^\pL\pN]/u', '', $course->shortname), 0, 2)),

@@ -58,7 +58,6 @@ body.ll-landing-page {
     font-weight: var(--mds-font-weight-bold);
     letter-spacing: -.025em;
     margin: 0;
-    text-wrap: balance;
 }
 .ll-lp-lead {
     font-size: var(--mds-font-size-paragraph-lead);
@@ -67,7 +66,6 @@ body.ll-landing-page {
     color: var(--mds-text-subtle);
     margin: 0;
     max-width: 62ch;
-    text-wrap: pretty;
 }
 .ll-lp-h2 {
     display: flex;
@@ -160,6 +158,7 @@ body.ll-landing-page {
     gap: var(--ll-lp-gap);
     min-width: 0;
 }
+
 @media (min-width: 992px) {
     .ll-lp-layout {
         grid-template-columns: minmax(0, 1fr) var(--ll-lp-aside);
@@ -807,7 +806,9 @@ body.ll-landing-page {
     overflow: hidden;
     color: inherit;
     text-decoration: none;
-    transition: box-shadow var(--lx-base, 200ms) var(--lx-ease, ease), transform var(--lx-base, 200ms) var(--lx-ease, ease),
+    transition:
+        box-shadow var(--lx-base, 200ms) var(--lx-ease, ease),
+        transform var(--lx-base, 200ms) var(--lx-ease, ease),
         border-color var(--lx-base, 200ms) var(--lx-ease, ease);
     &:hover {
         color: inherit;
@@ -877,6 +878,7 @@ body.ll-landing-page {
 .ll-lp-mobilebar {
     display: none;
 }
+
 @media (max-width: 991.98px) {
     .ll-lp-mobilebar.is-visible {
         position: fixed;
@@ -1091,6 +1093,7 @@ body.ll-landing-embed {
         opacity: .55;
     }
 }
+
 @media (max-width: 1199.98px) {
     .ll-lpe-preview {
         position: relative;
