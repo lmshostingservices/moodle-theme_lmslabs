@@ -156,8 +156,10 @@ class courseimage {
         $ctx = context_course::instance($courseid);
         $fs = get_file_storage();
         $fs->delete_area_files($ctx->id, 'course', 'overviewfiles');
-        $fs->create_file_from_pathname(['contextid' => $ctx->id, 'component' => 'course', 'filearea' => 'overviewfiles',
-            'itemid' => 0, 'filepath' => '/', 'filename' => clean_filename($name)], $path);
+        $fs->create_file_from_pathname([
+            'contextid' => $ctx->id, 'component' => 'course', 'filearea' => 'overviewfiles',
+            'itemid' => 0, 'filepath' => '/', 'filename' => clean_filename($name),
+        ], $path);
         \cache_helper::purge_by_event('changesincourse');
         unset(self::$cache[$courseid]);
         return self::url((object)['id' => $courseid]);

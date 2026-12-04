@@ -75,8 +75,10 @@ if ($type === 'group') {
 $PAGE->set_title($name);
 $PAGE->set_heading($heading);
 $PAGE->requires->js(new moodle_url('/theme/lmslabs/javascript/members.js'));
-$PAGE->requires->strings_for_js(['members_added', 'members_removed', 'savefailed', 'members_more', 'members_none',
-    'members_nomatch', 'members_selected'], 'theme_lmslabs');
+$PAGE->requires->strings_for_js([
+    'members_added', 'members_removed', 'savefailed', 'members_more', 'members_none',
+    'members_nomatch', 'members_selected',
+], 'theme_lmslabs');
 
 $data = [
     'type' => $type,

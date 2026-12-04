@@ -103,8 +103,8 @@ $add('phone', get_string('phone1'), $details['phone1'] ?? '', !empty($details['p
 $add('phone', get_string('phone2'), $details['phone2'] ?? '', !empty($details['phone2']) ? 'tel:' . $details['phone2'] : null);
 $add('briefcase', get_string('institution'), $details['institution'] ?? '');
 $add('users-round', get_string('department'), $details['department'] ?? '');
-$place = trim(($details['city'] ?? '') . (!empty($details['country']) ? ', ' . get_string($details['country'], 'countries')
-    : ''), ', ');
+$country = !empty($details['country']) ? ', ' . get_string($details['country'], 'countries') : '';
+$place = trim(($details['city'] ?? '') . $country, ', ');
 $add('map-pin', get_string('pf_location', 'theme_lmslabs'), $place);
 foreach ($details['customfields'] ?? [] as $cf) {
     $add('list', format_string($cf['name']), trim(strip_tags((string)($cf['displayvalue'] ?? $cf['value'] ?? ''))));
@@ -131,8 +131,10 @@ if ($isme) {
 }
 if (!$isme && has_capability('moodle/user:loginas', $sys) && !is_siteadmin($user)) {
     $actions[] = ['label' => get_string('loginas'), 'icon' => icons::svg('log-in'),
-        'url' => (new moodle_url('/course/loginas.php', ['id' => SITEID, 'user' => $user->id,
-            'sesskey' => sesskey()]))->out(false)];
+        'url' => (new moodle_url(
+            '/course/loginas.php',
+            ['id' => SITEID, 'user' => $user->id, 'sesskey' => sesskey()]
+        ))->out(false)];
 }
 
 $data = [

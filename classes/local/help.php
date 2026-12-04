@@ -107,8 +107,9 @@ class help {
                     'tip' => 'Video ' . $x['time'] . ', chapter ' . $x['chapternum'] . ': ' . $x['chapter'] . '.',
                     'url' => (new \moodle_url($x['url']))->out(false),
                     'shot' => file_exists($CFG->dirroot . $shot) ? (new \moodle_url($shot))->out(false) : '',
-                    'search' => \core_text::strtolower($x['title'] . ' ' . $x['summary'] . ' ' . implode(' ', $x['steps'])
-                        . ' ' . $x['chapter']),
+                    'search' => \core_text::strtolower(
+                        $x['title'] . ' ' . $x['summary'] . ' ' . implode(' ', $x['steps']) . ' ' . $x['chapter']
+                    ),
                 ];
             }
             return $items;
@@ -544,8 +545,9 @@ class help {
                 'tip' => $tip,
                 'url' => (new \moodle_url($url))->out(false),
                 'shot' => file_exists($CFG->dirroot . $shot) ? (new \moodle_url($shot))->out(false) : '',
-                'search' => \core_text::strtolower($title . ' ' . $summary . ' ' . implode(' ', $steps) . ' ' . $tip . ' '
-                    . $keywords),
+                'search' => \core_text::strtolower(
+                    $title . ' ' . $summary . ' ' . implode(' ', $steps) . ' ' . $tip . ' ' . $keywords
+                ),
             ];
         }
         return $items;

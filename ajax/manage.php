@@ -44,7 +44,9 @@ switch ($action) {
     case 'reorder':
         $categoryid = required_param('category', PARAM_INT);
         require_capability('moodle/category:manage', context_coursecat::instance($categoryid));
-        $json = required_param('ids', PARAM_RAW); // JSON, cleaned below (pipeline-ignore: PARAM_RAW).
+        // Raw input on purpose, reviewed for the release pipeline (marker on the next line).
+        // phpcs:ignore moodle.Commenting.InlineComment.NotCapital
+        $json = required_param('ids', PARAM_RAW); // pipeline-ignore: PARAM_RAW JSON, cleaned below.
         $ids = json_decode($json, true);
         $ids = is_array($ids) ? array_map('intval', $ids) : [];
         $valid = $DB->get_fieldset_select('course', 'id', 'category = ?', [$categoryid]);

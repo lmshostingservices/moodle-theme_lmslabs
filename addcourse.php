@@ -343,8 +343,10 @@ $data = [
     'shortname' => $posted['shortname'] ?? ($editcourse->shortname ?? ''),
     'idnumber' => $posted['idnumber'] ?? ($editcourse->idnumber ?? ''),
     'summary' => $posted['summary'] ?? ($editcourse ? trim(html_to_text($editcourse->summary, 0, false)) : ''),
-    'startdate' => $posted['startdate'] ?? date('Y-m-d', !empty($editcourse->startdate) ? $editcourse->startdate
-        : usergetmidnight(time())),
+    'startdate' => $posted['startdate'] ?? date(
+        'Y-m-d',
+        !empty($editcourse->startdate) ? $editcourse->startdate : usergetmidnight(time())
+    ),
     'enddate' => $posted['enddate'] ?? (!empty($editcourse->enddate) ? date('Y-m-d', $editcourse->enddate) : ''),
     'editing' => (bool)$editcourse,
     'currentimage' => $editcourse ? \theme_lmslabs\local\courseimage::url($editcourse) : null,

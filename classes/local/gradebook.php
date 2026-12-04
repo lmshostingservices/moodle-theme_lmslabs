@@ -161,11 +161,15 @@ class gradebook {
                                 ['id' => $qcm->id, 'mode' => 'aigrader', 'userid' => $u->id]
                             ))->out(false);
                         } else if ($qcm && grading::fastgrade('quiz') && has_capability('local/fastgrade:grade', $coursectx)) {
-                            $markurl = (new moodle_url('/local/fastgrade/grade.php', ['id' => $qcm->id,
-                                'userid' => $u->id]))->out(false);
+                            $markurl = (new moodle_url(
+                                '/local/fastgrade/grade.php',
+                                ['id' => $qcm->id, 'userid' => $u->id]
+                            ))->out(false);
                         } else {
-                            $markurl = $qcm ? (new moodle_url('/mod/quiz/report.php', ['id' => $qcm->id,
-                                'mode' => 'grading']))->out(false) : '';
+                            $markurl = $qcm ? (new moodle_url(
+                                '/mod/quiz/report.php',
+                                ['id' => $qcm->id, 'mode' => 'grading']
+                            ))->out(false) : '';
                         }
                     }
                 }
@@ -194,13 +198,16 @@ class gradebook {
                 'id' => (int)$u->id,
                 'name' => fullname($u),
                 'email' => $u->email,
-                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1)
-                    . \core_text::substr($u->lastname, 0, 1)),
+                'initials' => \core_text::strtoupper(
+                    \core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)
+                ),
                 'tint' => $u->id % 6,
                 'needs' => $needs,
                 'cells' => $cells,
-                'reporturl' => (new moodle_url('/grade/report/user/index.php', ['id' => $course->id,
-                    'userid' => $u->id]))->out(false),
+                'reporturl' => (new moodle_url(
+                    '/grade/report/user/index.php',
+                    ['id' => $course->id, 'userid' => $u->id]
+                ))->out(false),
             ];
         }
 

@@ -2,6 +2,14 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.7.1] - 2026-12-04
+
+### Fixed
+- Release checks: input that must stay raw (passwords, JSON cleaned before use) carries the LMS Labs release-pipeline review marker, and calls split over several lines follow the pipeline's layout rule. No change in behaviour.
+- README: the trademark notice stays; the affiliation disclaimer is gone.
+
+Includes everything in 1.7.0 (course landing pages and the Moodle Design System pass), which never reached the update server. Nothing to do after upgrading.
+
 ## [v1.7.0] - 2026-12-03
 
 ### Added

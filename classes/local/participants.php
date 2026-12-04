@@ -109,8 +109,9 @@ class participants {
                 'id' => (int)$u->id,
                 'name' => fullname($u),
                 'email' => $u->email,
-                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1)
-                    . \core_text::substr($u->lastname, 0, 1)),
+                'initials' => \core_text::strtoupper(
+                    \core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)
+                ),
                 'tint' => $u->id % 6,
                 'roles' => array_map(function ($n) {
                     return ['name' => $n];
@@ -135,8 +136,10 @@ class participants {
                     )
                 ),
                 'profileurl' => (new moodle_url('/theme/lmslabs/profile.php', ['id' => $u->id]))->out(false),
-                'gradesurl' => (new moodle_url('/grade/report/user/index.php', ['id' => $course->id,
-                    'userid' => $u->id]))->out(false),
+                'gradesurl' => (new moodle_url(
+                    '/grade/report/user/index.php',
+                    ['id' => $course->id, 'userid' => $u->id]
+                ))->out(false),
                 'messageurl' => (new moodle_url('/theme/lmslabs/messages.php', ['id' => $u->id]))->out(false),
             ];
         }
@@ -186,8 +189,9 @@ class participants {
         return array_values(
             array_map(function ($u) {
                 return ['id' => (int)$u->id, 'name' => fullname($u), 'email' => $u->email,
-                'initials' => \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1)
-                    . \core_text::substr($u->lastname, 0, 1)),
+                'initials' => \core_text::strtoupper(
+                    \core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)
+                ),
                 'tint' => $u->id % 6];
             }, $rs)
         );

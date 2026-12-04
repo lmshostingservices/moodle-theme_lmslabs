@@ -35,5 +35,7 @@ $PAGE->set_context(context_user::instance($USER->id));
 require_capability('moodle/user:editownprofile', context_user::instance($USER->id));
 
 \theme_lmslabs\local\prefs::save(required_param('key', PARAM_ALPHANUMEXT), trim(optional_param('value', '', PARAM_TEXT)));
-echo json_encode(['ok' => true, 'message' => get_string('pf_saved', 'theme_lmslabs'),
-    'reload' => required_param('key', PARAM_ALPHANUMEXT) === 'lang']);
+echo json_encode([
+    'ok' => true, 'message' => get_string('pf_saved', 'theme_lmslabs'),
+    'reload' => required_param('key', PARAM_ALPHANUMEXT) === 'lang',
+]);

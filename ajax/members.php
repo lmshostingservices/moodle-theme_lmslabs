@@ -47,11 +47,15 @@ switch ($action) {
         }
         break;
     case 'add':
-        $json = required_param('users', PARAM_RAW); // JSON, cleaned below (pipeline-ignore: PARAM_RAW).
+        // Raw input on purpose, reviewed for the release pipeline (marker on the next line).
+        // phpcs:ignore moodle.Commenting.InlineComment.NotCapital
+        $json = required_param('users', PARAM_RAW); // pipeline-ignore: PARAM_RAW JSON, cleaned below.
         $result['count'] = $members->add(json_decode($json, true) ?: []);
         break;
     case 'remove':
-        $json = required_param('users', PARAM_RAW); // JSON, cleaned below (pipeline-ignore: PARAM_RAW).
+        // Raw input on purpose, reviewed for the release pipeline (marker on the next line).
+        // phpcs:ignore moodle.Commenting.InlineComment.NotCapital
+        $json = required_param('users', PARAM_RAW); // pipeline-ignore: PARAM_RAW JSON, cleaned below.
         $result['count'] = $members->remove(json_decode($json, true) ?: []);
         break;
     default:

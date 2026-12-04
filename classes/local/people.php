@@ -296,10 +296,11 @@ class people {
         $fields = implode(
             ', ',
             array_unique(
-                array_merge(['u.id', 'u.email', 'u.username', 'u.suspended', 'u.lastaccess',
-                'u.auth', 'u.timecreated', 'u.picture', 'u.imagealt'], array_map(function ($f) {
-                    return 'u.' . $f;
-                }, \core_user\fields::get_name_fields()))
+                array_merge(
+                    ['u.id', 'u.email', 'u.username', 'u.suspended', 'u.lastaccess', 'u.auth', 'u.timecreated', 'u.picture',
+                        'u.imagealt'],
+                    array_map(fn($f) => 'u.' . $f, \core_user\fields::get_name_fields())
+                )
             )
         );
         $users = $DB->get_records_sql(

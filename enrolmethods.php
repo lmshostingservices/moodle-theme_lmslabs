@@ -45,8 +45,8 @@ if (($toggle = optional_param('toggle', 0, PARAM_INT)) && confirm_sesskey()) {
     $plugin = enrol_get_plugin($instance->enrol);
     require_capability('enrol/' . $instance->enrol . ':config', $ctx);
     if ($plugin && $plugin->can_hide_show_instance($instance)) {
-        $plugin->update_status($instance, $instance->status == ENROL_INSTANCE_ENABLED ? ENROL_INSTANCE_DISABLED
-            : ENROL_INSTANCE_ENABLED);
+        $newstatus = $instance->status == ENROL_INSTANCE_ENABLED ? ENROL_INSTANCE_DISABLED : ENROL_INSTANCE_ENABLED;
+        $plugin->update_status($instance, $newstatus);
     }
     redirect($url, get_string('changessaved'), null, \core\output\notification::NOTIFY_SUCCESS);
 }

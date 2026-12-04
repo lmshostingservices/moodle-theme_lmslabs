@@ -88,8 +88,10 @@ if (!empty($_FILES['mbz']['tmp_name']) && confirm_sesskey()) {
     if ($fs->file_exists($userctx->id, 'user', 'backup', 0, '/', $name)) {
         $name = preg_replace('/\.mbz$/i', '', $name) . '-' . date('His') . '.mbz';
     }
-    $stored = $fs->create_file_from_pathname(['contextid' => $userctx->id, 'component' => 'user', 'filearea' => 'backup',
-        'itemid' => 0, 'filepath' => '/', 'filename' => $name], $up['tmp_name']);
+    $stored = $fs->create_file_from_pathname([
+        'contextid' => $userctx->id, 'component' => 'user', 'filearea' => 'backup',
+        'itemid' => 0, 'filepath' => '/', 'filename' => $name,
+    ], $up['tmp_name']);
     redirect(new moodle_url($url, ['file' => $stored->get_pathnamehash()]));
 }
 

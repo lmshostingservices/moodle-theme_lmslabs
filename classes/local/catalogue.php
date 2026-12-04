@@ -227,8 +227,9 @@ class catalogue {
                 continue;
             }
             $out[$r->courseid][$r->userid] = [
-                'initials' => \core_text::strtoupper(\core_text::substr($r->firstname, 0, 1)
-                    . \core_text::substr($r->lastname, 0, 1)),
+                'initials' => \core_text::strtoupper(
+                    \core_text::substr($r->firstname, 0, 1) . \core_text::substr($r->lastname, 0, 1)
+                ),
                 'name' => fullname($r),
                 'tint' => $r->userid % self::TINTS,
             ];

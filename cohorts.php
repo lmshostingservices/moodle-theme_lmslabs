@@ -165,8 +165,9 @@ foreach ($cohorts as $c) {
                                     WHERE cm.cohortid = :c AND u.deleted = 0 ORDER BY cm
                                         .timeadded DESC", ['c' => $c->id], 0, 5) as $u
     ) {
-        $faces[] = ['initials' => core_text::strtoupper(core_text::substr($u->firstname, 0, 1)
-            . core_text::substr($u->lastname, 0, 1)),
+        $faces[] = ['initials' => core_text::strtoupper(
+            core_text::substr($u->firstname, 0, 1) . core_text::substr($u->lastname, 0, 1)
+        ),
             'name' => fullname($u), 'tint' => $u->id % 6];
     }
     $rows[] = [

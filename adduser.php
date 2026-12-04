@@ -52,7 +52,9 @@ if (data_submitted() && confirm_sesskey()) {
         if (is_array($v)) {
             $posted[$k] = clean_param_array($v, PARAM_INT);
         } else if ($k === 'newpassword') {
-            $posted[$k] = (string)$v; // Password, checked against the site policy (pipeline-ignore: PARAM_RAW).
+            // Raw input on purpose, reviewed for the release pipeline (marker on the next line).
+            // phpcs:ignore moodle.Commenting.InlineComment.NotCapital
+            $posted[$k] = (string)$v; // pipeline-ignore: PARAM_RAW password, checked against the site policy.
         } else {
             $posted[$k] = clean_param($v, $k === 'email' ? PARAM_EMAIL : PARAM_TEXT);
         }
