@@ -974,3 +974,25 @@ body.mds-premium .ll-rai {
         }
     }
 }
+
+// Dark mode follows the site (or cohort) accent too. The premium layer's dark palette fixes the primary
+// tokens to MDS blue, which hid a cohort's colour in dark mode. Same selectors, later in the stylesheet, so
+// these win; the accent is lifted towards white so it keeps its contrast on dark surfaces (the default
+// accent lands within a shade of the premium dark blue).
+.mds-premium[data-bs-theme='dark'],
+[data-bs-theme='dark'] .mds-premium,
+.mds-premium.mds-dark {
+    --mds-bg-interactive-primary-default: color-mix(in srgb, var(--ll-accent) 78%, #fff);
+    --mds-bg-interactive-primary-hover: color-mix(in srgb, var(--ll-accent) 66%, #fff);
+    --mds-bg-interactive-primary-active: color-mix(in srgb, var(--ll-accent) 88%, #fff);
+    --mds-bg-interactive-primary-disabled: color-mix(in srgb, var(--ll-accent) 40%, #161a1f);
+    --mds-bg-interactive-primary-default-light: rgba(var(--ll-accent-rgb), .16);
+    --mds-text-link-primary-default: color-mix(in srgb, var(--ll-accent) 60%, #fff);
+    --mds-text-link-primary-hover: color-mix(in srgb, var(--ll-accent) 40%, #fff);
+    --mds-border-interactive-primary-default: color-mix(in srgb, var(--ll-accent) 78%, #fff);
+    --mds-focus-default: color-mix(in srgb, var(--ll-accent) 60%, #fff);
+    --mds-bg-feedback-primary-light: rgba(var(--ll-accent-rgb), .12);
+    --mds-border-feedback-primary: rgba(var(--ll-accent-rgb), .35);
+    --mds-text-feedback-primary: color-mix(in srgb, var(--ll-accent) 40%, #fff);
+    --mds-bg-feedback-primary-subtle: rgba(var(--ll-accent-rgb), .2);
+}
