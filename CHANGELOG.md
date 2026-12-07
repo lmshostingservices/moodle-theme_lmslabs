@@ -2,6 +2,14 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.7.2] - 2026-12-07
+
+### Fixed
+- Cohort Branding: a logo uploaded for a cohort (Cohort Branding 1.4.4 or later) shows in the sidebar. The theme only read the older Logo URL box, so uploaded logos were missing.
+- Dark mode follows the site or cohort accent colour. Since 1.7.0 the dark palette fixed buttons, links and focus rings to Moodle blue, so a cohort's colour (and a custom site accent) disappeared in dark mode. The accent is lifted slightly so it stays readable on dark backgrounds.
+
+Nothing to do after upgrading. Pairs with Cohort Branding 1.4.5.
+
 ## [v1.7.1] - 2026-12-04
 
 ### Fixed

@@ -198,7 +198,12 @@ function theme_lmslabs_cohort_brand(): ?array {
     }
     $accent = theme_lmslabs_clean_hex($record->primarycolor ?? null);
     $secondary = theme_lmslabs_clean_hex($record->secondarycolor ?? null);
-    $logo = !empty($record->logourl) ? ($manager::validate_url((string)$record->logourl) ?: null) : null;
+    // Cohort Branding 1.4.4+ stores an uploaded logo file; get_logo_url() prefers it over the logo URL box.
+    if (method_exists($manager, 'get_logo_url')) {
+        $logo = (string)$manager::get_logo_url($record) ?: null;
+    } else {
+        $logo = !empty($record->logourl) ? ($manager::validate_url((string)$record->logourl) ?: null) : null;
+    }
     $family = null;
     $fonturl = null;
     if (!empty($record->fontfamily)) {
