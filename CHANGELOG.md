@@ -2,6 +2,13 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.7.3] - 2026-12-10
+
+### Added
+- Client Portal 2.5: learners whose organisation uses them see **My procedures** and **My licences and tickets** in the left menu, next to the course catalogue. They only show when the person has procedures to read or their organisation tracks licences and tickets.
+
+Nothing to do after upgrading. Pairs with Client Portal 2.5.0 (works without it: the items just don't show).
+
 ## [v1.7.2] - 2026-12-07
 
 ### Fixed

@@ -199,6 +199,32 @@ class nav {
     }
 
     /**
+     * Client Portal's learner pages: My procedures and My licences and tickets (Client Portal 2.5 or later), for learners
+     * whose organisation uses them.
+     *
+     * @return array[]
+     */
+    protected function client_learner_items(): array {
+        global $USER;
+        $menu = '\\local_clientportal\\learnermenu';
+        if (!class_exists($menu) || !isloggedin() || isguestuser()) {
+            return [];
+        }
+        try {
+            $items = $menu::items((int)$USER->id);
+        } catch (\Throwable $e) {
+            return [];
+        }
+        $out = [];
+        foreach ($items as $i) {
+            if (self::exists($i['path'])) {
+                $out[] = $this->item('client' . $i['key'], $i['label'], $i['path'], [], $i['icon']);
+            }
+        }
+        return $out;
+    }
+
+    /**
      * Add a group, dropping empty items.
      *
      * @param string $key
@@ -262,6 +288,7 @@ class nav {
             $this->item('dashboard', get_string('myhome'), '/my/', [], 'layout-dashboard'),
             $this->item('mycourses', get_string('mycourses'), '/theme/lmslabs/courses.php', [], 'book-open'),
             $this->client_catalogue_item(),
+            ...$this->client_learner_items(),
             ],
             false
         );
@@ -339,6 +366,7 @@ class nav {
             $this->item('dashboard', get_string('myhome'), '/my/', [], 'layout-dashboard'),
             $this->item('mycourses', get_string('mycourses'), '/theme/lmslabs/courses.php', [], 'book-open'),
             $this->client_catalogue_item(),
+            ...$this->client_learner_items(),
             $this->item('p_calendar', get_string('calendar', 'calendar'), '/theme/lmslabs/calendar.php', [], 'calendar'),
             $this->item('p_grades', get_string('grades', 'grades'), '/theme/lmslabs/mygrades.php', [], 'chart-column'),
             !empty($CFG->enablebadges) ? $this->item(
