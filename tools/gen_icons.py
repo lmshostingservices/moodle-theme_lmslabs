@@ -22,7 +22,7 @@ MAP = {
     'phone': 'phone', 'house': 'house', 'layout-dashboard': 'table-cells-large', 'book-open': 'book-open',
     'calendar': 'calendar', 'chart-column': 'chart-column', 'award': 'award', 'message-square': 'message',
     'users': 'users', 'user-plus': 'user-plus', 'upload': 'upload', 'list-checks': 'list-check',
-    'contact-round': 'address-card', 'shield-check': 'shield-halved', 'key-round': 'key',
+    'contact-round': 'address-card', 'shield-check': 'shield-halved', 'shield': 'shield', 'key-round': 'key',
     'folder-tree': 'folder-tree', 'square-plus': 'square-plus', 'file-up': 'file-arrow-up',
     'archive-restore': 'box-archive', 'sliders-horizontal': 'sliders', 'door-open': 'door-open',
     'puzzle': 'puzzle-piece', 'chart-pie': 'chart-pie', 'scroll-text': 'scroll', 'activity': 'wave-square',

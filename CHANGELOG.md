@@ -2,6 +2,13 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.7.4] - 2026-12-12
+
+### Added
+- Site Shield (`tool_siteshield`) in **Admin Tools** in the left menu, with its own shield icon. It shows for people who can view Site Shield. On sites without it, site admins see it under LMS Labs add-ons with a short page on what it does.
+
+Nothing to do after upgrading. Pairs with Site Shield 1.0.0 (works without it).
+
 ## [v1.7.3] - 2026-12-10
 
 ### Added
