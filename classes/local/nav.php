@@ -89,6 +89,9 @@ class nav {
             'local/mediaoptimiser:viewdashboard', '/local/mediaoptimiser/index.php', []],
         'cohortbranding' => ['local_cohortbranding', 'admintools', 'ad_cohortbranding', 'palette',
             'local/cohortbranding:manage', '/local/cohortbranding/index.php', []],
+        // Site Shield (tool_siteshield): server and code security checks for Moodle.
+        'siteshield' => ['tool_siteshield', 'admintools', 'ad_siteshield', 'shield', 'tool/siteshield:view',
+            '/admin/tool/siteshield/index.php', []],
     ];
 
     /** Everyday admin tasks shown first in the shortcut picker, in this order, for whoever can open them. */

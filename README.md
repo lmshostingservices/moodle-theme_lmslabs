@@ -47,7 +47,7 @@ A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. From [LMS
 ## Companion plugins
 
 - **Beacon Reports** (`local_beacon`) powers Reports › Beacon Reports: Overview, Stat cards, KPI gauges, Reports, Charts. Without it, those links explain how to get it.
-- **Admin Tools** lists installed LMS Labs tools (Speed Up: `tool_speedup`) plus Purge caches. Add more in `classes/local/nav.php` (`ADMIN_TOOLS`).
+- **Admin Tools** lists installed LMS Labs tools (Speed Up: `tool_speedup`; Site Shield: `tool_siteshield`) plus Purge caches. Add more in `classes/local/nav.php` (`ADMIN_TOOLS`).
 
 ## Licence
 
