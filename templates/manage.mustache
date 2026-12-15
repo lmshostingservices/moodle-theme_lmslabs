@@ -73,11 +73,11 @@
 
         <div class="ll-cm-main">
             <div class="ll-cm-toolbar" role="toolbar" aria-label="{{#str}}filter, theme_lmslabs{{/str}}">
-                <label class="ll-fb-search ll-cm-search">
+                <div class="ll-fb-search ll-cm-search">
                     {{{i.search}}}
                     <input data-ll-tip="{{#str}}tip_cm_t_search, theme_lmslabs{{/str}}" type="search" placeholder="{{#str}}cm_search, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_search, theme_lmslabs{{/str}}" data-cm-q autocomplete="off">
                     <button type="button" class="ll-cm-qclear" data-cm-clear hidden aria-label="{{#str}}cm_clearsearch, theme_lmslabs{{/str}}">{{{i.x}}}</button>
-                </label>
+                </div>
                 <div class="ll-cm-seg" role="group" aria-label="{{#str}}filter, theme_lmslabs{{/str}}">
                     <button title="{{#str}}tip_cm_t_all, theme_lmslabs{{/str}}" type="button" class="is-on" data-cm-filter="all" aria-pressed="true">{{#str}}cm_all, theme_lmslabs{{/str}}<span data-cm-count="all">{{counts.all}}</span></button>
                     <button title="{{#str}}tip_cm_t_visible, theme_lmslabs{{/str}}" type="button" data-cm-filter="visible" aria-pressed="false"><i class="ll-cm-sdot is-on"></i>{{#str}}cm_visible, theme_lmslabs{{/str}}<span data-cm-count="visible">{{counts.visible}}</span></button>
@@ -202,7 +202,7 @@
 
             <div class="ll-empty ll-cm-noresults" data-cm-noresults hidden>
                 <div class="ll-empty-ico">{{{i.search}}}</div>
-                <h2 data-cm-noresults-title></h2>
+                <h2 data-cm-noresults-title>{{#str}}nothingtodisplay{{/str}}</h2>
                 <p>{{#str}}cm_noresults_desc, theme_lmslabs{{/str}}</p>
                 <button type="button" class="ll-pill" data-cm-reset>{{{i.x}}}<span>{{#str}}cm_clearall, theme_lmslabs{{/str}}</span></button>
             </div>
@@ -229,7 +229,7 @@
         <div class="ll-picker-backdrop" data-cm-moveclose></div>
         <div class="ll-picker-panel" role="dialog" aria-modal="true" aria-labelledby="ll-cm-move-title">
             <div class="ll-picker-head">
-                <h2 id="ll-cm-move-title" data-cm-movetitle></h2>
+                <h2 id="ll-cm-move-title" data-cm-movetitle>{{#str}}cm_moveto, theme_lmslabs{{/str}}</h2>
                 <button type="button" class="ll-iconbtn" data-cm-moveclose aria-label="{{#str}}closebuttontitle{{/str}}">{{{i.x}}}</button>
             </div>
             <label class="ll-picker-search">{{{i.search}}}<input type="search" data-cm-moveq placeholder="{{#str}}cm_findcategory, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_findcategory, theme_lmslabs{{/str}}" autocomplete="off"></label>
