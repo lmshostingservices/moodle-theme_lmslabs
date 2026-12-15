@@ -6873,7 +6873,9 @@ body.ll-app.ll-formatsync {
         }
     }
     .ll-ccourse-check {
-        position: static;
+        position: relative;
+        top: auto;
+        left: auto;
         grid-column: 1;
         grid-row: 1;
         justify-self: center;

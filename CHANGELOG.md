@@ -19,7 +19,7 @@ All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 ### Changed
 - Category sections in the main area line up instead of stepping in (the tree shows the nesting). Empty categories take one slim line instead of a large card; parent categories whose courses sit in sub-categories show no "empty" line.
 - Field tips on this page only appear once (search, filters, New category, New course) instead of on every category and course.
-- Help centre guide "Manage courses and categories" rewritten for the new page.
+- Help centre: the two Courses and categories guides have new screenshots and steps, plus a new guide, "Course menus, moving and bulk actions".
 
 ### Fixed
 - Managers and course creators given rights in only some categories can open Courses and categories (as on Moodle's own page) and see it in the menu. Before, they got an error page. "Add a course" in the menu uses a category they can add to.
