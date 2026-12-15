@@ -130,6 +130,26 @@ if ($scope === 'course' && $courseid && $courseid != SITEID) {
         }
     }
 } else {
+    // Categories: managers open them in Courses and categories, everyone else in the course catalogue.
+    $catfound = 0;
+    foreach (core_course_category::make_categories_list('moodle/category:viewcourselist') as $catid => $catpath) {
+        $cat = core_course_category::get($catid, IGNORE_MISSING);
+        if (!$cat || !$has($cat->get_formatted_name())) {
+            continue;
+        }
+        $catctx = context_coursecat::instance($catid);
+        $manages = has_any_capability(['moodle/category:manage', 'moodle/course:create'], $catctx);
+        $add(
+            $catpath,
+            get_string('category'),
+            $manages ? (new moodle_url('/theme/lmslabs/manage.php', ['category' => $catid]))->out(false) :
+                (new moodle_url('/course/index.php', ['categoryid' => $catid]))->out(false),
+            'folder'
+        );
+        if (++$catfound >= 4) {
+            break;
+        }
+    }
     foreach (core_course_category::search_courses(['search' => $q], ['limit' => 6]) as $c) {
         $add(
             format_string($c->fullname, true, ['context' => context_course::instance($c->id)]),

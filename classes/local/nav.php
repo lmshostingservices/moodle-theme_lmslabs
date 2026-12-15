@@ -832,19 +832,18 @@ class nav {
             ]
         );
 
-        $category = \core_course_category::get_default();
+        $category = catalogue::can_open() ? catalogue::first_creatable() : \core_course_category::get_default();
         $this->group(
             'courses',
             get_string('courses'),
             [
-            $this->item(
+            catalogue::can_open() ? $this->item(
                 'managecourses',
                 self::str('managecourses'),
                 '/theme/lmslabs/manage.php',
                 [],
-                'folder-tree',
-                ['moodle/category:manage', 'moodle/course:create']
-            ),
+                'folder-tree'
+            ) : null,
             $category ? $this->item(
                 'addcourse',
                 self::str('addcourse'),

@@ -250,12 +250,15 @@ class help {
             ['courses', 'Admin', 'admin', 'folder-tree',
                 'Manage courses and categories',
                 'Organise, restore and bulk-create courses.',
-                ['Choose Manage courses to browse categories and courses.',
-                 'Use Add a course for one, or Upload courses for many.',
-                 'Choose Restore a course to bring in a backup.',
-                 'Use Programs to build pathways shown on My courses.'],
-                'Drag categories to reorder them.',
-                '/theme/lmslabs/manage.php', 'courses categories manage restore backup upload programs pathways'],
+                ['Choose Courses and categories in the left menu.',
+                 'Type in the search box to find a course by name or code, or a category by name.',
+                 'Pick a category on the left to see only its courses. Switch between Cards and List at the top right.',
+                 'Click ⋯ on a course to open its settings or participants, or to move, copy, back up or delete it.',
+                 'Tick several courses to show, hide or move them together, or drag a course onto a category to move it.',
+                 'Use Add a course for one, Upload courses for many, and Restore a course to bring in a backup.'],
+                'Changed something by mistake? Click Undo on the message at the bottom of the screen.',
+                '/theme/lmslabs/manage.php', 'courses categories manage search find move copy backup delete hide show list ' .
+                    'bulk restore upload programs pathways'],
             ['training', 'Teaching', 'teacher', 'list-checks',
                 'Track training for your learners',
                 'See who is compliant, who is due and who is overdue, without leaving the left menu.',
@@ -332,8 +335,8 @@ class help {
                      'unlock rules guide).',
                  'Click Save program. Learners see it straight away.',
                  'Check your work: open My courses, or use the preview on the Programs page to see it the way a learner does.',
-                 'Shortcut: in Courses and categories, click Make a program on any category to turn its courses into a ' .
-                     'program in one click, then refine it here.'],
+                 'Shortcut: in Courses and categories, click ⋯ on any category, then Make a program, to turn its ' .
+                     'courses into a program in one click, then refine it here.'],
                 'Teachers and Site Owners can always open every course. Rules and unlock steps only apply to learners.',
                 '/theme/lmslabs/programs.php', 'program programs pathway courses order steps headings create build learning ' .
                     'path tutorial full'],

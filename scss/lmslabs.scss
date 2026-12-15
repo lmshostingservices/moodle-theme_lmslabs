@@ -6225,7 +6225,7 @@ body.ll-app.ll-formatsync {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 200px;
+    min-height: 160px;
     padding: 16px;
     border: 1.5px dashed var(--ll-line-strong);
     border-radius: var(--mds-border-radius-lg);
@@ -6240,8 +6240,8 @@ body.ll-app.ll-formatsync {
         background: var(--ll-accent-soft);
         color: var(--ll-accent-strong) !important;
         .ll-ccourse-addico {
-            background: var(--ll-accent);
-            color: #fff;
+            box-shadow: 0 0 0 1px rgba(var(--ll-accent-rgb), .55);
+            color: var(--ll-accent);
         }
     }
 }
@@ -6339,6 +6339,735 @@ body.ll-app.ll-formatsync {
     }
     &:hover {
         background: rgba(var(--ll-accent-rgb), .16);
+    }
+}
+
+// Courses and categories 1.8: tree, search hits, list view, menus, selection, move dialog.
+// The tree shows the nesting, so sections in the main area line up instead of stepping in.
+.ll-cm-layout .ll-cat {
+    margin-left: 0;
+}
+.ll-cm-layout {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.ll-cm-main {
+    min-width: 0;
+}
+.ll-cm-tree {
+    position: sticky;
+    top: 12px;
+    // stylelint-disable-next-line csstree/validator
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    border: 1px solid var(--ll-line);
+    border-radius: var(--mds-border-radius-lg);
+    background: var(--ll-surface);
+    box-shadow: var(--ll-shadow-xs);
+}
+.ll-cm-tree-head {
+    padding: 12px 14px 8px;
+    font-size: var(--ll-font-size-caption);
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ll-faint);
+}
+.ll-tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.ll-tree-item {
+    border-top: 1px solid var(--ll-line);
+    &[hidden] {
+        display: none;
+    }
+    &.is-closed .ll-tree-caret {
+        transform: rotate(0deg);
+    }
+}
+// Full-width rectangular rows, tight to the panel edges, soft grey separators.
+.ll-tree-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 12px 6px calc(8px + var(--d, 0) * 16px);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--ll-ink-2);
+    font-size: var(--mds-font-size-paragraph-small);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease, box-shadow .12s ease;
+    &:hover {
+        background: var(--ll-hover);
+        color: var(--ll-ink);
+    }
+    &:focus-visible {
+        outline: 2px solid var(--ll-accent);
+        outline-offset: -2px;
+    }
+    &.is-on {
+        background: var(--ll-accent-soft);
+        color: var(--ll-accent-strong);
+        font-weight: 600;
+        .ll-tree-ico,
+        .ll-tree-n {
+            color: var(--ll-accent);
+        }
+    }
+    &.is-hit .ll-tree-name {
+        box-shadow: inset 0 -2px 0 rgba(var(--ll-accent-rgb), .45);
+    }
+    &.is-hiddencat .ll-tree-name {
+        color: var(--ll-faint);
+    }
+    // Drop target while dragging a course.
+    &.is-drop {
+        background: var(--ll-accent-soft);
+        box-shadow: inset 0 0 0 2px rgba(var(--ll-accent-rgb), .6);
+        color: var(--ll-accent-strong);
+    }
+}
+.ll-cm.is-dragging .ll-tree-row[data-drop]:not(.is-on) {
+    box-shadow: inset 0 0 0 1px rgba(var(--ll-accent-rgb), .25);
+}
+.ll-tree-exp,
+.ll-tree-sp {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--mds-border-radius-sm);
+}
+.ll-tree-exp {
+    color: var(--ll-faint);
+    &:hover {
+        background: var(--ll-hover);
+        color: var(--ll-ink);
+    }
+}
+.ll-tree-caret {
+    width: 13px;
+    height: 13px;
+    transform: rotate(90deg);
+    transition: transform .15s ease;
+}
+.ll-tree-ico {
+    display: inline-grid;
+    flex: 0 0 auto;
+    color: var(--ll-faint);
+    .ll-ico {
+        width: 15px;
+        height: 15px;
+    }
+}
+.ll-tree-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ll-tree-hid {
+    display: inline-grid;
+    color: var(--ll-faint);
+    .ll-ico {
+        width: 14px;
+        height: 14px;
+    }
+}
+.ll-tree-n {
+    flex: 0 0 auto;
+    font-size: var(--ll-font-size-caption);
+    color: var(--ll-faint);
+    font-variant-numeric: tabular-nums;
+}
+.ll-cm-tree-hint {
+    margin: 0;
+    padding: 10px 14px 12px;
+    border-top: 1px solid var(--ll-line);
+    font-size: var(--ll-font-size-caption);
+    color: var(--ll-muted);
+}
+
+// Search box with a clear button.
+.ll-cm-search {
+    position: relative;
+    flex: 1 1 220px;
+    max-width: 380px;
+    input {
+        width: 100%;
+        padding-right: 34px;
+    }
+    // The browser's own clear cross would sit beside ours.
+    input::-webkit-search-cancel-button {
+        display: none;
+    }
+}
+.ll-cm-qclear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: var(--mds-border-radius-sm);
+    background: none;
+    color: var(--ll-faint);
+    transform: translateY(-50%);
+    cursor: pointer;
+    &:hover {
+        background: var(--ll-hover);
+        color: var(--ll-ink);
+    }
+    &[hidden] {
+        display: none;
+    }
+    .ll-ico {
+        width: 14px;
+        height: 14px;
+    }
+}
+.ll-cm mark {
+    padding: 0 1px;
+    border-radius: 2px;
+    background: rgba(var(--ll-accent-rgb), .14);
+    color: inherit;
+}
+
+// Cards / List switch.
+.ll-cm-view {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--ll-line);
+    border-radius: var(--mds-border-radius-md);
+    background: var(--ll-surface);
+    button {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 30px;
+        border: 0;
+        border-radius: var(--mds-border-radius-sm);
+        background: none;
+        color: var(--ll-muted);
+        cursor: pointer;
+        &:hover {
+            color: var(--ll-ink);
+        }
+        &.is-on {
+            background: var(--ll-accent-soft);
+            color: var(--ll-accent-strong);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--ll-accent);
+        }
+        .ll-ico {
+            width: 16px;
+            height: 16px;
+        }
+    }
+}
+
+// "Showing Maritime" line and category hits.
+.ll-cm-context,
+.ll-cm-cathits {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: -6px 0 14px;
+    font-size: var(--mds-font-size-paragraph-small);
+    color: var(--ll-muted);
+    &[hidden] {
+        display: none;
+    }
+}
+.ll-cm-cathits-label {
+    font-weight: 600;
+    color: var(--ll-ink-2);
+}
+.ll-cm-cathits [data-cm-cathits-list] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.ll-cm-cathit {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid rgba(var(--ll-accent-rgb), .4);
+    border-radius: var(--mds-border-radius-sm);
+    background: var(--ll-accent-soft);
+    color: var(--ll-accent-strong);
+    font-size: var(--ll-font-size-caption);
+    font-weight: 500;
+    cursor: pointer;
+    &:hover {
+        border-color: var(--ll-accent);
+    }
+}
+
+// While searching or filtering, closed categories still show their matches.
+.ll-cm.is-filtering .ll-cat.is-closed .ll-cat-body {
+    display: block;
+}
+.ll-cat[hidden],
+.ll-ccourse[hidden],
+.ll-ccourse-add[hidden],
+.ll-cm-catempty[hidden] {
+    display: none !important;
+}
+.ll-cat-hiddenbadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid var(--mds-border-default);
+    border-radius: var(--mds-border-radius-sm);
+    color: var(--ll-muted);
+    font-size: var(--ll-font-size-caption);
+    font-weight: 500;
+    white-space: nowrap;
+    &[hidden] {
+        display: none;
+    }
+    .ll-ico {
+        width: 13px;
+        height: 13px;
+    }
+}
+.ll-cm-catempty {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0 10px;
+    padding: 12px 14px;
+    border: 1px dashed var(--ll-line-strong);
+    border-radius: var(--mds-border-radius-md);
+    color: var(--ll-muted);
+    font-size: var(--mds-font-size-paragraph-small);
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--ll-accent) !important;
+        font-weight: 600;
+        text-decoration: none !important;
+        .ll-ico {
+            width: 14px;
+            height: 14px;
+        }
+    }
+}
+.ll-cm-catempty + .ll-cm-catempty,
+.ll-cm-grid:empty {
+    display: none;
+}
+.ll-cm-noresults {
+    margin-top: 8px;
+    &[hidden] {
+        display: none;
+    }
+}
+
+// Menus.
+.ll-cm-menuwrap {
+    position: relative;
+}
+.ll-cat-head.is-menuopen,
+.ll-ccourse.is-menuopen,
+.ll-cat.is-menuopen {
+    position: relative;
+    z-index: 40;
+}
+.ll-cm-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 1060;
+    min-width: 210px;
+    padding: 6px 0;
+    border-radius: var(--mds-border-radius-lg);
+    background: var(--ll-surface);
+    box-shadow: var(--ll-shadow-pop);
+    animation: ll-pop-in .12s ease-out;
+    &[hidden] {
+        display: none;
+    }
+    &.is-up {
+        top: auto;
+        bottom: calc(100% + 6px);
+    }
+    hr {
+        margin: 6px 0;
+        border: 0;
+        border-top: 1px solid var(--ll-line);
+    }
+    a,
+    button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        height: 36px;
+        padding: 0 14px;
+        border: 0;
+        background: none;
+        color: var(--ll-ink-2) !important;
+        font-size: var(--mds-font-size-paragraph-small);
+        font-weight: 500;
+        text-align: left;
+        text-decoration: none !important;
+        white-space: nowrap;
+        cursor: pointer;
+        .ll-ico {
+            width: 15px;
+            height: 15px;
+            color: var(--ll-faint);
+        }
+        &:hover,
+        &:focus,
+        &:focus-visible {
+            background: var(--ll-hover);
+            color: var(--ll-ink) !important;
+            outline: 0;
+            box-shadow: none !important;
+        }
+        &:focus-visible {
+            box-shadow: inset 0 0 0 2px rgba(var(--ll-accent-rgb), .55) !important;
+        }
+        &.is-danger,
+        &.is-danger .ll-ico {
+            color: #b42318 !important;
+        }
+        &.is-danger:hover {
+            background: rgba(180, 35, 24, .06);
+        }
+    }
+    // Hide / Show category: one button, label follows the state.
+    [data-cat-vis] {
+        .ll-off,
+        .ll-ico:nth-of-type(2) {
+            display: none;
+        }
+    }
+}
+.is-hiddencat [data-cat-vis] {
+    .ll-on,
+    .ll-ico:nth-of-type(1) {
+        display: none;
+    }
+    .ll-off,
+    .ll-ico:nth-of-type(2) {
+        display: inline;
+    }
+}
+
+// Selection.
+.ll-ccourse-check {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border-radius: var(--mds-border-radius-sm);
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 0 0 1px var(--ll-line-strong), 0 1px 2px rgba(16, 24, 40, .12);
+    color: transparent;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .15s ease, box-shadow .15s ease;
+    input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+    .ll-ico {
+        width: 14px;
+        height: 14px;
+    }
+    &:focus-within {
+        opacity: 1;
+        box-shadow: 0 0 0 2px var(--ll-accent);
+    }
+}
+.ll-ccourse:hover .ll-ccourse-check,
+.ll-cm.is-selecting .ll-ccourse-check,
+.ll-cm.is-list .ll-ccourse-check {
+    opacity: 1;
+}
+.ll-ccourse.is-selected {
+    box-shadow: 0 0 0 2px rgba(var(--ll-accent-rgb), .7), 0 1px 2px rgba(16, 24, 40, .04);
+    .ll-ccourse-check {
+        box-shadow: 0 0 0 1.5px var(--ll-accent);
+        color: var(--ll-accent);
+    }
+}
+.ll-cm .ll-ccourse-grip {
+    left: 42px;
+}
+.ll-cm .ll-imgbtn {
+    top: 52px;
+    right: 10px;
+    left: auto;
+}
+.ll-ccourse-cat {
+    display: none;
+}
+
+// List view: one row per course, full width, soft separators.
+.ll-cm.is-list {
+    .ll-cat {
+        padding-bottom: 4px;
+    }
+    .ll-cm-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin: 4px 0 0;
+        padding: 0;
+        border-top: 1px solid var(--ll-line);
+        background: var(--ll-surface);
+    }
+    .ll-ccourse {
+        display: grid;
+        grid-template-columns: 34px 40px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 6px 12px;
+        border-radius: 0;
+        border-bottom: 1px solid var(--ll-line);
+        box-shadow: none;
+        &:hover {
+            transform: none;
+            background: var(--ll-subtle);
+            box-shadow: none;
+        }
+        &.is-selected {
+            background: var(--ll-accent-soft);
+            box-shadow: none;
+        }
+    }
+    .ll-ccourse-check {
+        position: relative;
+        top: auto;
+        left: auto;
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: center;
+        box-shadow: 0 0 0 1px var(--ll-line-strong);
+    }
+    .ll-ccourse-cover {
+        grid-column: 2;
+        grid-row: 1;
+        width: 40px;
+        height: 40px;
+        border-radius: var(--mds-border-radius-md);
+        font-size: var(--ll-font-size-caption);
+    }
+    .ll-ccourse-body {
+        grid-column: 3;
+        grid-row: 1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 16px;
+        padding: 0;
+    }
+    .ll-ccourse-name {
+        flex: 0 1 auto;
+        -webkit-line-clamp: 1;
+    }
+    .ll-ccourse-code {
+        flex: 0 0 auto;
+    }
+    .ll-ccourse-cat {
+        display: inline;
+        margin-left: 10px;
+        color: var(--ll-muted);
+        &::before {
+            content: "·";
+            margin-right: 10px;
+            color: var(--ll-faint);
+        }
+    }
+    .ll-ccourse-people,
+    .ll-ccourse-programs {
+        margin-top: 0;
+    }
+    .ll-ccourse-status,
+    .ll-ccourse-grip,
+    .ll-imgbtn {
+        display: none;
+    }
+    .ll-ccourse-foot {
+        grid-column: 4;
+        grid-row: 1;
+        padding: 0;
+        border-top: 0;
+        gap: 8px;
+    }
+    .ll-ccourse[draggable="true"] {
+        cursor: grab;
+    }
+    .ll-ccourse-add {
+        flex-direction: row;
+        justify-content: flex-start;
+        min-height: 48px;
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 0;
+        .ll-ccourse-addico {
+            width: 28px;
+            height: 28px;
+        }
+    }
+}
+// Hidden courses in the list: muted row, not a faded picture.
+.ll-cm.is-list .ll-ccourse.is-hidden .ll-ccourse-cover {
+    opacity: .5;
+}
+
+// Toast Undo button.
+.ll-toastline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    &[hidden] {
+        display: none;
+    }
+}
+.ll-toast-undo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    margin: -4px -6px -4px 0;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: var(--mds-border-radius-sm);
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: 600;
+    cursor: pointer;
+    &:hover {
+        background: rgba(255, 255, 255, .14);
+    }
+    &[hidden] {
+        display: none;
+    }
+    .ll-ico {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+// Move to... dialog.
+.ll-cm-move {
+    .ll-picker-head h2 {
+        margin: 0;
+        font-size: var(--mds-font-size-paragraph-default) !important;
+        font-weight: 600;
+    }
+}
+.ll-cm-movelist {
+    flex: 1;
+    min-height: 120px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    border-top: 1px solid var(--ll-line);
+}
+.ll-cm-moveopt {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 20px;
+    border-bottom: 1px solid var(--ll-line);
+    color: var(--ll-ink-2);
+    font-size: var(--mds-font-size-paragraph-small);
+    cursor: pointer;
+    &:hover {
+        background: var(--ll-hover);
+    }
+    &:focus-visible {
+        outline: 2px solid var(--ll-accent);
+        outline-offset: -2px;
+    }
+    &[aria-selected="true"] {
+        background: var(--ll-accent-soft);
+        color: var(--ll-accent-strong);
+        font-weight: 600;
+    }
+    &.is-current {
+        color: var(--ll-faint);
+        cursor: default;
+        &::after {
+            content: "\2713";
+            margin-left: auto;
+        }
+    }
+}
+.ll-cm-movefoot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--ll-line);
+}
+
+@media (max-width: 991.98px) {
+    .ll-cm-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .ll-cm-tree {
+        position: static;
+        max-height: 260px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ll-cm.is-list .ll-ccourse {
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        .ll-ccourse-cover {
+            display: none;
+        }
+        .ll-ccourse-body {
+            grid-column: 2;
+        }
+        .ll-ccourse-foot {
+            grid-column: 3;
+        }
+        .ll-switch-label,
+        .ll-ccourse-open {
+            display: none;
+        }
     }
 }
 

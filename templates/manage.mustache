@@ -17,12 +17,13 @@
 {{!
     @template theme_lmslabs/manage
 
-    Courses and categories: summary, filters, category sections with course cards.
+    Courses and categories: category tree, search across courses and categories, filters,
+    cards or list, course and category menus, bulk bar and the Move to dialog.
 
     Example context (json):
-    {"sections": [], "stats": [], "counts": {"all": 0, "visible": 0, "hidden": 0}, "i": {} }
+    {"sections": [], "stats": [], "counts": {"all": 0, "visible": 0, "hidden": 0}, "targets": [], "i": {} }
 }}
-<div class="ll-cm" data-ll-cm data-ajax="{{ajaxurl}}" data-sesskey="{{sesskey}}">
+<div class="ll-cm" data-ll-cm data-ajax="{{ajaxurl}}" data-sesskey="{{sesskey}}" data-selected="{{selected}}">
     <div class="ll-pagebar">
         <p class="ll-pagebar-text">{{#str}}cm_intro, theme_lmslabs{{/str}}</p>
         <div class="ll-pagebar-actions">
@@ -40,103 +41,208 @@
         {{/stats}}
     </div>
 
-    <div class="ll-cm-toolbar" role="toolbar" aria-label="{{#str}}filter, theme_lmslabs{{/str}}">
-        <label class="ll-fb-search">
-            {{{i.search}}}
-            <input data-ll-tip="{{#str}}tip_cm_t_search, theme_lmslabs{{/str}}" type="search" placeholder="{{#str}}cm_search, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_search, theme_lmslabs{{/str}}" data-cm-q>
-        </label>
-        <div class="ll-cm-seg" role="group">
-            <button data-ll-tip="{{#str}}tip_cm_t_all, theme_lmslabs{{/str}}" type="button" class="is-on" data-cm-filter="all" aria-pressed="true">{{#str}}cm_all, theme_lmslabs{{/str}}<span>{{counts.all}}</span></button>
-            <button data-ll-tip="{{#str}}tip_cm_t_visible, theme_lmslabs{{/str}}" type="button" data-cm-filter="visible" aria-pressed="false"><i class="ll-cm-sdot is-on"></i>{{#str}}cm_visible, theme_lmslabs{{/str}}<span data-cm-count="visible">{{counts.visible}}</span></button>
-            <button data-ll-tip="{{#str}}tip_cm_t_hidden, theme_lmslabs{{/str}}" type="button" data-cm-filter="hidden" aria-pressed="false"><i class="ll-cm-sdot is-off"></i>{{#str}}cm_hidden, theme_lmslabs{{/str}}<span data-cm-count="hidden">{{counts.hidden}}</span></button>
-            <button data-ll-tip="{{#str}}tip_cm_t_empty, theme_lmslabs{{/str}}" type="button" data-cm-filter="empty" aria-pressed="false">{{#str}}cm_nolearners, theme_lmslabs{{/str}}</button>
+    <div class="ll-cm-layout">
+        {{#hassections}}
+        <nav class="ll-cm-tree" aria-label="{{#str}}cm_tree, theme_lmslabs{{/str}}" data-cm-tree>
+            <div class="ll-cm-tree-head">{{#str}}categories{{/str}}</div>
+            <ul class="ll-tree">
+                <li class="ll-tree-item">
+                    <button type="button" class="ll-tree-row is-on" data-tree="0" aria-current="true">
+                        <span class="ll-tree-sp"></span>
+                        <span class="ll-tree-ico">{{{i.tree}}}</span>
+                        <span class="ll-tree-name">{{#str}}cm_allcourses, theme_lmslabs{{/str}}</span>
+                        <span class="ll-tree-n">{{counts.all}}</span>
+                    </button>
+                </li>
+                {{#sections}}
+                <li class="ll-tree-item" data-tree-item="{{id}}" data-parent="{{parentid}}" data-path="{{path}}">
+                    <button type="button" class="ll-tree-row{{^visible}} is-hiddencat{{/visible}}" data-tree="{{id}}" data-path="{{path}}"{{#canorder}} data-drop="1"{{/canorder}} style="--d: {{treedepth}}">
+                        {{#haschildren}}<span class="ll-tree-exp" data-tree-exp role="button" aria-expanded="true" aria-label="{{#str}}cm_expand, theme_lmslabs, {{name}}{{/str}}">{{{i.right}}}</span>{{/haschildren}}
+                        {{^haschildren}}<span class="ll-tree-sp"></span>{{/haschildren}}
+                        <span class="ll-tree-ico">{{{i.folder}}}</span>
+                        <span class="ll-tree-name">{{{name}}}</span>
+                        {{^visible}}<span class="ll-tree-hid" title="{{#str}}cm_hiddencat, theme_lmslabs{{/str}}">{{{i.eyeoff}}}</span>{{/visible}}
+                        <span class="ll-tree-n" data-tree-n="{{id}}">{{total}}</span>
+                    </button>
+                </li>
+                {{/sections}}
+            </ul>
+            {{#canmove}}<p class="ll-cm-tree-hint">{{#str}}cm_treehint, theme_lmslabs{{/str}}</p>{{/canmove}}
+        </nav>
+        {{/hassections}}
+
+        <div class="ll-cm-main">
+            <div class="ll-cm-toolbar" role="toolbar" aria-label="{{#str}}filter, theme_lmslabs{{/str}}">
+                <div class="ll-fb-search ll-cm-search">
+                    {{{i.search}}}
+                    <input data-ll-tip="{{#str}}tip_cm_t_search, theme_lmslabs{{/str}}" type="search" placeholder="{{#str}}cm_search, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_search, theme_lmslabs{{/str}}" data-cm-q autocomplete="off">
+                    <button type="button" class="ll-cm-qclear" data-cm-clear hidden aria-label="{{#str}}cm_clearsearch, theme_lmslabs{{/str}}">{{{i.x}}}</button>
+                </div>
+                <div class="ll-cm-seg" role="group" aria-label="{{#str}}filter, theme_lmslabs{{/str}}">
+                    <button title="{{#str}}tip_cm_t_all, theme_lmslabs{{/str}}" type="button" class="is-on" data-cm-filter="all" aria-pressed="true">{{#str}}cm_all, theme_lmslabs{{/str}}<span data-cm-count="all">{{counts.all}}</span></button>
+                    <button title="{{#str}}tip_cm_t_visible, theme_lmslabs{{/str}}" type="button" data-cm-filter="visible" aria-pressed="false"><i class="ll-cm-sdot is-on"></i>{{#str}}cm_visible, theme_lmslabs{{/str}}<span data-cm-count="visible">{{counts.visible}}</span></button>
+                    <button title="{{#str}}tip_cm_t_hidden, theme_lmslabs{{/str}}" type="button" data-cm-filter="hidden" aria-pressed="false"><i class="ll-cm-sdot is-off"></i>{{#str}}cm_hidden, theme_lmslabs{{/str}}<span data-cm-count="hidden">{{counts.hidden}}</span></button>
+                    <button title="{{#str}}tip_cm_t_empty, theme_lmslabs{{/str}}" type="button" data-cm-filter="empty" aria-pressed="false">{{#str}}cm_nolearners, theme_lmslabs{{/str}}</button>
+                </div>
+                <span class="ll-fb-spacer"></span>
+                <div class="ll-cm-view" role="group" aria-label="{{#str}}cm_view, theme_lmslabs{{/str}}">
+                    <button type="button" class="is-on" data-cm-view="cards" aria-pressed="true" title="{{#str}}cm_cards, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_cards, theme_lmslabs{{/str}}">{{{i.grid}}}</button>
+                    <button type="button" data-cm-view="list" aria-pressed="false" title="{{#str}}cm_list, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_list, theme_lmslabs{{/str}}">{{{i.list}}}</button>
+                </div>
+                <button title="{{#str}}tip_cm_t_toggle, theme_lmslabs{{/str}}" type="button" class="ll-fb-link" data-cm-toggleall>{{#str}}cm_collapseall, theme_lmslabs{{/str}}</button>
+            </div>
+
+            <div class="ll-cm-context" data-cm-context hidden>
+                <span data-cm-context-text></span>
+                <button type="button" class="ll-fb-link" data-tree-go="0">{{#str}}cm_showall, theme_lmslabs{{/str}}</button>
+            </div>
+            <div class="ll-cm-cathits" data-cm-cathits hidden>
+                <span class="ll-cm-cathits-label">{{#str}}cm_categorieshit, theme_lmslabs{{/str}}</span>
+                <span data-cm-cathits-list></span>
+            </div>
+
+            {{#sections}}
+            <section class="ll-cat ll-depth-{{depth}}{{^visible}} is-hiddencat{{/visible}}" data-cat="{{id}}" data-path="{{path}}" data-search="{{search}}" data-pathname="{{pathname}}"{{#canorder}} data-canorder="1"{{/canorder}}>
+                <header class="ll-cat-head">
+                    <button type="button" class="ll-cat-toggle" data-cm-collapse aria-expanded="true" aria-controls="ll-cat-{{id}}">
+                        {{{i.chevron}}}
+                        <span class="ll-cat-ico ll-tint-{{tint}}">{{{i.folder}}}</span>
+                        <span class="ll-cat-title">
+                            <span class="ll-cat-name">{{#hasparent}}<span class="ll-cat-parent">{{{parent}}} / </span>{{/hasparent}}<span data-cm-hl>{{{name}}}</span></span>
+                            {{#meta}}<span class="ll-cat-meta">{{meta}}</span>{{/meta}}
+                        </span>
+                        <span class="ll-cat-hiddenbadge" data-cat-hiddenbadge{{#visible}} hidden{{/visible}}>{{{i.eyeoff}}}{{#str}}cm_hiddencat, theme_lmslabs{{/str}}</span>
+                        <span class="ll-cat-count" data-cat-count>{{count}}</span>
+                    </button>
+                    <div class="ll-cat-actions">
+                        {{#addurl}}<a class="ll-pill ll-pill-sm" href="{{addurl}}">{{{i.plus}}}<span>{{#str}}cm_addcourse, theme_lmslabs{{/str}}</span></a>{{/addurl}}
+                        {{#hasmenu}}
+                        <div class="ll-cm-menuwrap">
+                            <button type="button" class="ll-iconbtn" data-cm-menu aria-haspopup="menu" aria-expanded="false" title="{{#str}}cm_catactions, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_catactions, theme_lmslabs{{/str}}: {{name}}">{{{i.more}}}</button>
+                            <div class="ll-cm-menu" role="menu" hidden>
+                                {{#editurl}}<a role="menuitem" href="{{editurl}}">{{{i.pencil}}}<span>{{#str}}cm_editcategory, theme_lmslabs{{/str}}</span></a>{{/editurl}}
+                                {{#subcaturl}}<a role="menuitem" href="{{subcaturl}}">{{{i.folder}}}<span>{{#str}}cm_addsubcat, theme_lmslabs{{/str}}</span></a>{{/subcaturl}}
+                                {{#canhide}}<button type="button" role="menuitem" data-cat-vis>{{{i.eyeoff}}}<span class="ll-on">{{#str}}cm_hidecat, theme_lmslabs{{/str}}</span>{{{i.eye}}}<span class="ll-off">{{#str}}cm_showcat, theme_lmslabs{{/str}}</span></button>{{/canhide}}
+                                {{#programurl}}<a role="menuitem" href="{{programurl}}">{{{i.layers}}}<span>{{#str}}cm_makeprogram, theme_lmslabs{{/str}}</span></a>{{/programurl}}
+                                {{#deleteurl}}<hr><a role="menuitem" class="is-danger" href="{{deleteurl}}">{{{i.trash}}}<span>{{#str}}cm_deletecat, theme_lmslabs{{/str}}</span></a>{{/deleteurl}}
+                            </div>
+                        </div>
+                        {{/hasmenu}}
+                    </div>
+                </header>
+                <div class="ll-cat-body" id="ll-cat-{{id}}">
+                    <div class="ll-cm-grid" data-cm-grid>
+                        {{#courses}}
+                        <article class="ll-ccourse{{^visible}} is-hidden{{/visible}}" data-course="{{id}}" data-category="{{category}}" data-visible="{{#visible}}1{{/visible}}{{^visible}}0{{/visible}}"
+                                 data-empty="{{#nolearners}}1{{/nolearners}}{{^nolearners}}0{{/nolearners}}" data-search="{{search}}"{{#canorder}} draggable="true"{{/canorder}}{{#canmove}} data-canmove="1"{{/canmove}}{{#canvisibility}} data-canvis="1"{{/canvisibility}}>
+                            <a class="ll-ccourse-cover ll-tint-{{tint}}" href="{{viewurl}}" tabindex="-1" aria-hidden="true">
+                                {{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}
+                                {{^image}}<span>{{initials}}</span>{{/image}}
+                            </a>
+                            {{#canselect}}<label class="ll-ccourse-check" title="{{#str}}cm_select, theme_lmslabs{{/str}}"><input type="checkbox" data-cm-select aria-label="{{#str}}cm_select, theme_lmslabs{{/str}}: {{name}}"><span aria-hidden="true">{{{i.check}}}</span></label>{{/canselect}}
+                            {{#editurl}}<label class="ll-imgbtn" title="{{#str}}ci_change, theme_lmslabs{{/str}}"><input type="file" accept="image/*" data-ll-courseimage="{{id}}" aria-label="{{#str}}ci_change, theme_lmslabs{{/str}}">{{{i.image}}}</label>{{/editurl}}
+                            {{#canorder}}<span class="ll-ccourse-grip" title="{{#str}}cm_drag, theme_lmslabs{{/str}}" aria-hidden="true">{{{i.grip}}}</span>{{/canorder}}
+                            <span class="ll-ccourse-status" data-cm-status>
+                                <i class="ll-cm-sdot"></i><span class="ll-on">{{#str}}cm_visible, theme_lmslabs{{/str}}</span><span class="ll-off">{{#str}}cm_hidden, theme_lmslabs{{/str}}</span>
+                            </span>
+                            <div class="ll-ccourse-body">
+                                <a class="ll-ccourse-name" href="{{viewurl}}" data-cm-hl>{{{name}}}</a>
+                                <span class="ll-ccourse-code"><span data-cm-hl>{{{code}}}</span><span class="ll-ccourse-cat" data-cm-catname>{{{catname}}}</span></span>
+                                <div class="ll-ccourse-people">
+                                    {{#teachers.0}}<span class="ll-avatars">{{#teachers}}<span class="ll-avatar ll-avatar-xs ll-tint-{{tint}}" title="{{{name}}}">{{initials}}</span>{{/teachers}}</span>{{/teachers.0}}
+                                    <span class="ll-ccourse-learners">{{{i.users}}}{{learnerslabel}}</span>
+                                </div>
+                                {{#hasprograms}}
+                                <div class="ll-ccourse-programs">
+                                    {{#programs}}
+                                    <a class="ll-ccourse-program" href="{{url}}" title="{{#hasrule}}{{rule}}{{/hasrule}}">{{{i.layers}}}<span>{{{name}}}</span><em>{{#str}}cm_step, theme_lmslabs, {{step}}{{/str}}</em>{{#hasrule}}{{{i.lock}}}{{/hasrule}}</a>
+                                    {{/programs}}
+                                </div>
+                                {{/hasprograms}}
+                            </div>
+                            <footer class="ll-ccourse-foot">
+                                {{#canvisibility}}
+                                <label class="ll-switch" title="{{#str}}cm_visibletip, theme_lmslabs{{/str}}">
+                                    <input type="checkbox" role="switch" data-cm-visibility{{#visible}} checked{{/visible}} aria-label="{{#str}}cm_visiblelearners, theme_lmslabs{{/str}}: {{name}}">
+                                    <span class="ll-switch-track" aria-hidden="true"></span>
+                                    <span class="ll-switch-label">{{#str}}cm_visible, theme_lmslabs{{/str}}</span>
+                                </label>
+                                {{/canvisibility}}
+                                <span class="ll-fb-spacer"></span>
+                                <div class="ll-cm-menuwrap">
+                                    <button type="button" class="ll-iconbtn" data-cm-menu aria-haspopup="menu" aria-expanded="false" title="{{#str}}cm_courseactions, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_courseactions, theme_lmslabs{{/str}}: {{name}}">{{{i.more}}}</button>
+                                    <div class="ll-cm-menu" role="menu" hidden>
+                                        <a role="menuitem" href="{{viewurl}}">{{{i.arrow}}}<span>{{#str}}cm_open, theme_lmslabs{{/str}}</span></a>
+                                        {{#editurl}}<a role="menuitem" href="{{editurl}}">{{{i.settings}}}<span>{{#str}}cm_settings, theme_lmslabs{{/str}}</span></a>{{/editurl}}
+                                        {{#participantsurl}}<a role="menuitem" href="{{participantsurl}}">{{{i.users}}}<span>{{#str}}participants{{/str}}</span></a>{{/participantsurl}}
+                                        {{#canmove}}<button type="button" role="menuitem" data-cm-moveone>{{{i.move}}}<span>{{#str}}cm_moveto, theme_lmslabs{{/str}}</span></button>{{/canmove}}
+                                        {{#copyurl}}<a role="menuitem" href="{{copyurl}}">{{{i.copy}}}<span>{{#str}}cm_copy, theme_lmslabs{{/str}}</span></a>{{/copyurl}}
+                                        {{#backupurl}}<a role="menuitem" href="{{backupurl}}">{{{i.backup}}}<span>{{#str}}cm_backup, theme_lmslabs{{/str}}</span></a>{{/backupurl}}
+                                        {{#deleteurl}}<hr><a role="menuitem" class="is-danger" href="{{deleteurl}}">{{{i.trash}}}<span>{{#str}}cm_delete, theme_lmslabs{{/str}}</span></a>{{/deleteurl}}
+                                    </div>
+                                </div>
+                                <a class="ll-ccourse-open" href="{{viewurl}}">{{#str}}cm_open, theme_lmslabs{{/str}}{{{i.arrow}}}</a>
+                            </footer>
+                        </article>
+                        {{/courses}}
+                        {{#addurl}}
+                        <a class="ll-ccourse-add" href="{{addurl}}" data-cm-addtile{{^hascourses}} hidden{{/hascourses}}>
+                            <span class="ll-ccourse-addico">{{{i.plus}}}</span>
+                            <span>{{{addlabel}}}</span>
+                        </a>
+                        {{/addurl}}
+                    </div>
+                    <p class="ll-cm-catempty" data-cm-catempty{{#hascourses}} hidden{{/hascourses}}{{#haschildren}} data-haschildren="1"{{/haschildren}}>
+                        <span>{{#str}}cm_catempty, theme_lmslabs{{/str}}</span>
+                        {{#addurl}}<a href="{{addurl}}">{{{i.plus}}}{{#str}}cm_addcourse, theme_lmslabs{{/str}}</a>{{/addurl}}
+                    </p>
+                </div>
+            </section>
+            {{/sections}}
+
+            <div class="ll-empty ll-cm-noresults" data-cm-noresults hidden>
+                <div class="ll-empty-ico">{{{i.search}}}</div>
+                <h2 data-cm-noresults-title>{{#str}}nothingtodisplay{{/str}}</h2>
+                <p>{{#str}}cm_noresults_desc, theme_lmslabs{{/str}}</p>
+                <button type="button" class="ll-pill" data-cm-reset>{{{i.x}}}<span>{{#str}}cm_clearall, theme_lmslabs{{/str}}</span></button>
+            </div>
+
+            {{^hassections}}
+            <div class="ll-empty">
+                <div class="ll-empty-ico">{{{i.folder}}}</div>
+                <h2>{{#str}}cm_nocats, theme_lmslabs{{/str}}</h2>
+                <p>{{#str}}cm_nocats_desc, theme_lmslabs{{/str}}</p>
+            </div>
+            {{/hassections}}
         </div>
-        <span class="ll-fb-spacer"></span>
-        <button data-ll-tip="{{#str}}tip_cm_t_toggle, theme_lmslabs{{/str}}" type="button" class="ll-fb-link" data-cm-toggleall>{{#str}}cm_collapseall, theme_lmslabs{{/str}}</button>
     </div>
 
-    {{#sections}}
-    <section class="ll-cat ll-depth-{{depth}}{{^visible}} is-hiddencat{{/visible}}" data-cat="{{id}}"{{#canorder}} data-canorder="1"{{/canorder}}>
-        <header class="ll-cat-head">
-            <button data-ll-tip="{{#str}}tip_cm_t_collapse, theme_lmslabs{{/str}}" type="button" class="ll-cat-toggle" data-cm-collapse aria-expanded="true" aria-controls="ll-cat-{{id}}">
-                {{{i.chevron}}}
-                <span class="ll-cat-ico ll-tint-{{tint}}">{{{i.folder}}}</span>
-                <span class="ll-cat-title">
-                    <span class="ll-cat-name">{{#hasparent}}<span class="ll-cat-parent">{{{parent}}} / </span>{{/hasparent}}{{{name}}}</span>
-                    {{#meta}}<span class="ll-cat-meta">{{meta}}</span>{{/meta}}
-                    {{^visible}}<span class="ll-cat-meta">{{#str}}cm_hiddencat, theme_lmslabs{{/str}}</span>{{/visible}}
-                </span>
-                <span class="ll-cat-count">{{count}}</span>
-            </button>
-            <div class="ll-cat-actions">
-                {{#programurl}}<a class="ll-pill ll-pill-sm ll-pill-ghost" href="{{programurl}}" title="{{#str}}cm_makeprogram_tip, theme_lmslabs{{/str}}">{{{i.layers}}}<span>{{#str}}cm_makeprogram, theme_lmslabs{{/str}}</span></a>{{/programurl}}
-                {{#addurl}}<a data-ll-tip="{{#str}}tip_cm_t_addcourse, theme_lmslabs{{/str}}" class="ll-pill ll-pill-sm" href="{{addurl}}">{{{i.plus}}}<span>{{#str}}cm_addcourse, theme_lmslabs{{/str}}</span></a>{{/addurl}}
-                {{#editurl}}<a class="ll-iconbtn" href="{{editurl}}" title="{{#str}}cm_editcategory, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_editcategory, theme_lmslabs{{/str}}: {{{name}}}">{{{i.pencil}}}</a>{{/editurl}}
-                {{#subcaturl}}<a class="ll-iconbtn" href="{{subcaturl}}" title="{{#str}}cm_addsubcat, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_addsubcat, theme_lmslabs{{/str}}: {{{name}}}">{{{i.folder}}}</a>{{/subcaturl}}
-            </div>
-        </header>
-        <div class="ll-cat-body" id="ll-cat-{{id}}">
-            <div class="ll-cm-grid" data-cm-grid>
-                {{#courses}}
-                <article class="ll-ccourse{{^visible}} is-hidden{{/visible}}" data-course="{{id}}" data-visible="{{#visible}}1{{/visible}}{{^visible}}0{{/visible}}"
-                         data-empty="{{#nolearners}}1{{/nolearners}}{{^nolearners}}0{{/nolearners}}" data-search="{{search}}"{{#canorder}} draggable="true"{{/canorder}}>
-                    <a class="ll-ccourse-cover ll-tint-{{tint}}" href="{{viewurl}}" tabindex="-1" aria-hidden="true">
-                        {{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}
-                        {{^image}}<span>{{initials}}</span>{{/image}}
-                    </a>
-                    {{#editurl}}<label class="ll-imgbtn" title="{{#str}}ci_change, theme_lmslabs{{/str}}"><input type="file" accept="image/*" data-ll-courseimage="{{id}}" aria-label="{{#str}}ci_change, theme_lmslabs{{/str}}">{{{i.image}}}</label>{{/editurl}}
-                    {{#canorder}}<span class="ll-ccourse-grip" title="{{#str}}cm_drag, theme_lmslabs{{/str}}" aria-hidden="true">{{{i.grip}}}</span>{{/canorder}}
-                    <span class="ll-ccourse-status" data-cm-status>
-                        <i class="ll-cm-sdot"></i><span class="ll-on">{{#str}}cm_visible, theme_lmslabs{{/str}}</span><span class="ll-off">{{#str}}cm_hidden, theme_lmslabs{{/str}}</span>
-                    </span>
-                    <div class="ll-ccourse-body">
-                        <a class="ll-ccourse-name" href="{{viewurl}}">{{{name}}}</a>
-                        <span class="ll-ccourse-code">{{{code}}}</span>
-                        <div class="ll-ccourse-people">
-                            {{#teachers.0}}<span class="ll-avatars">{{#teachers}}<span class="ll-avatar ll-avatar-xs ll-tint-{{tint}}" title="{{{name}}}">{{initials}}</span>{{/teachers}}</span>{{/teachers.0}}
-                            <span class="ll-ccourse-learners">{{{i.users}}}{{learnerslabel}}</span>
-                        </div>
-                        {{#hasprograms}}
-                        <div class="ll-ccourse-programs">
-                            {{#programs}}
-                            <a class="ll-ccourse-program" href="{{url}}" title="{{#hasrule}}{{rule}}{{/hasrule}}">{{{i.layers}}}<span>{{{name}}}</span><em>{{#str}}cm_step, theme_lmslabs, {{step}}{{/str}}</em>{{#hasrule}}{{{i.lock}}}{{/hasrule}}</a>
-                            {{/programs}}
-                        </div>
-                        {{/hasprograms}}
-                    </div>
-                    <footer class="ll-ccourse-foot">
-                        {{#canvisibility}}
-                        <label class="ll-switch" title="{{#str}}cm_visibletip, theme_lmslabs{{/str}}">
-                            <input data-ll-tip="{{#str}}tip_cm_t_vis, theme_lmslabs{{/str}}" type="checkbox" role="switch" data-cm-visibility{{#visible}} checked{{/visible}} aria-label="{{#str}}cm_visiblelearners, theme_lmslabs{{/str}}: {{{name}}}">
-                            <span class="ll-switch-track" aria-hidden="true"></span>
-                            <span class="ll-switch-label">{{#str}}cm_visible, theme_lmslabs{{/str}}</span>
-                        </label>
-                        {{/canvisibility}}
-                        <span class="ll-fb-spacer"></span>
-                        {{#editurl}}<a class="ll-iconbtn" href="{{editurl}}" title="{{#str}}cm_settings, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_settings, theme_lmslabs{{/str}}: {{{name}}}">{{{i.pencil}}}</a>{{/editurl}}
-                        <a class="ll-ccourse-open" href="{{viewurl}}">{{#str}}cm_open, theme_lmslabs{{/str}}{{{i.arrow}}}</a>
-                    </footer>
-                </article>
-                {{/courses}}
-                {{#addurl}}
-                <a data-ll-tip="{{#str}}tip_cm_t_addcourse, theme_lmslabs{{/str}}" class="ll-ccourse-add" href="{{addurl}}">
-                    <span class="ll-ccourse-addico">{{{i.plus}}}</span>
-                    <span>{{{addlabel}}}</span>
-                </a>
-                {{/addurl}}
-            </div>
-            <p class="ll-cm-nomatch" data-cm-nomatch hidden>{{#str}}cm_nomatch, theme_lmslabs{{/str}}</p>
-        </div>
-    </section>
-    {{/sections}}
-    {{^hassections}}
-    <div class="ll-empty">
-        <div class="ll-empty-ico">{{{i.folder}}}</div>
-        <h2>{{#str}}cm_nocats, theme_lmslabs{{/str}}</h2>
-        <p>{{#str}}cm_nocats_desc, theme_lmslabs{{/str}}</p>
+    <div class="ll-bulkbar" data-cm-bulkbar hidden>
+        <span class="ll-bulk-count" data-cm-bulkcount></span>
+        <button type="button" class="ll-pill" data-cm-bulk="show">{{{i.eye}}}<span>{{#str}}cm_bulkshow, theme_lmslabs{{/str}}</span></button>
+        <button type="button" class="ll-pill" data-cm-bulk="hide">{{{i.eyeoff}}}<span>{{#str}}cm_bulkhide, theme_lmslabs{{/str}}</span></button>
+        {{#canmove}}<button type="button" class="ll-pill" data-cm-bulk="move">{{{i.move}}}<span>{{#str}}cm_moveto, theme_lmslabs{{/str}}</span></button>{{/canmove}}
+        <button type="button" class="ll-iconbtn" data-cm-bulk="clear" aria-label="{{#str}}bulk_clear, theme_lmslabs{{/str}}" title="{{#str}}bulk_clear, theme_lmslabs{{/str}}">{{{i.x}}}</button>
     </div>
-    {{/hassections}}
-    <div class="ll-toastline" data-cm-toast role="status" aria-live="polite" hidden></div>
+
+    <div class="ll-picker ll-cm-move" data-cm-movedlg hidden>
+        <div class="ll-picker-backdrop" data-cm-moveclose></div>
+        <div class="ll-picker-panel" role="dialog" aria-modal="true" aria-labelledby="ll-cm-move-title">
+            <div class="ll-picker-head">
+                <h2 id="ll-cm-move-title" data-cm-movetitle>{{#str}}cm_moveto, theme_lmslabs{{/str}}</h2>
+                <button type="button" class="ll-iconbtn" data-cm-moveclose aria-label="{{#str}}closebuttontitle{{/str}}">{{{i.x}}}</button>
+            </div>
+            <label class="ll-picker-search">{{{i.search}}}<input type="search" data-cm-moveq placeholder="{{#str}}cm_findcategory, theme_lmslabs{{/str}}" aria-label="{{#str}}cm_findcategory, theme_lmslabs{{/str}}" autocomplete="off"></label>
+            <ul class="ll-cm-movelist" role="listbox" data-cm-movelist aria-labelledby="ll-cm-move-title"></ul>
+            <div class="ll-cm-movefoot">
+                <button type="button" class="ll-pill" data-cm-moveclose>{{#str}}cancel{{/str}}</button>
+                <button type="button" class="mds-btn btn btn-primary" data-cm-movego disabled>{{#str}}cm_move, theme_lmslabs{{/str}}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ll-toastline" data-cm-toast role="status" aria-live="polite" hidden><span data-cm-toasttext></span><button type="button" class="ll-toast-undo" data-cm-undo hidden>{{{i.undo}}}<span>{{#str}}cm_undo, theme_lmslabs{{/str}}</span></button></div>
     <script type="application/json" data-cm-str>{{{strjson}}}</script>
+    <script type="application/json" data-cm-targets>{{{targetsjson}}}</script>
     <p class="ll-classic"><a href="{{classicurl}}">{{#str}}classicview, theme_lmslabs{{/str}}</a></p>
 </div>

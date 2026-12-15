@@ -51,15 +51,17 @@ class catalogue {
         $teachers = self::teachers(array_keys($courses));
         $inprograms = self::programs();
         $canprograms = has_capability('theme/lmslabs:manageprograms', \context_system::instance());
+        $sesskey = sesskey();
 
         $bycat = [];
         foreach ($courses as $c) {
             $bycat[$c->category][] = $c;
         }
         $sections = [];
+        $targets = [];
         $total = $visible = $hidden = 0;
         $default = 0;
-        foreach ($cats as $catid => $path) {
+        foreach ($cats as $catid => $pathname) {
             $cat = core_course_category::get($catid, IGNORE_MISSING);
             if (!$cat) {
                 continue;
@@ -69,61 +71,69 @@ class catalogue {
                 $default = $catid;
             }
             $canorder = has_capability('moodle/category:manage', $catctx);
+            $catname = format_string($cat->name, true, ['context' => $catctx]);
+            if ($canorder) {
+                $targets[] = ['id' => (int)$catid, 'name' => $pathname];
+            }
             $cards = [];
-            foreach ($bycat[$catid] ?? [] as $i => $c) {
-                $cctx = context_course::instance($c->id);
-                $n = (int)($learners[$c->id] ?? 0);
-                $cards[] = [
-                    'id' => $c->id,
-                    'name' => format_string($c->fullname, true, ['context' => $cctx]),
-                    'code' => format_string($c->shortname, true, ['context' => $cctx]),
-                    'initials' => \core_text::strtoupper(\core_text::substr(preg_replace('/[^\pL\pN]/u', '', $c->shortname), 0, 2)),
-                    'tint' => $c->id % self::TINTS,
-                    'image' => self::image($c),
-                    'visible' => (bool)$c->visible,
-                    'learners' => $n,
-                    'nolearners' => $n === 0,
-                    'learnerslabel' => get_string($n === 1 ? 'cm_learner' : 'cm_learners', 'theme_lmslabs', $n),
-                    'teachers' => $teachers[$c->id] ?? [],
-                    'viewurl' => (new moodle_url('/course/view.php', ['id' => $c->id]))->out(false),
-                    'editurl' => has_capability('moodle/course:update', $cctx) ?
-                        (new moodle_url('/course/edit.php', ['id' => $c->id]))->out(false) : null,
-                    'canvisibility' => has_capability('moodle/course:visibility', $cctx),
-                    'canorder' => $canorder,
-                    'search' => \core_text::strtolower($c->fullname . ' ' . $c->shortname),
-                    'programs' => $inprograms[$c->id] ?? [],
-                    'hasprograms' => !empty($inprograms[$c->id]),
-                ];
+            foreach ($bycat[$catid] ?? [] as $c) {
+                // Hidden courses only for people who may see hidden courses (category-level users get in too).
+                if (!$c->visible && !has_capability('moodle/course:viewhiddencourses', context_course::instance($c->id))) {
+                    continue;
+                }
+                $cards[] = self::card($c, $catid, $catname, $pathname, $canorder, $learners, $teachers, $inprograms);
                 $total++;
                 $c->visible ? $visible++ : $hidden++;
             }
             $depth = substr_count($cat->path, '/') - 1;
-            $parts = explode(' / ', $path);
+            $parts = explode(' / ', $pathname);
             array_pop($parts);
             $children = $cat->get_children_count();
             $sections[] = [
                 'id' => $catid,
-                'name' => format_string($cat->name, true, ['context' => $catctx]),
+                'name' => $catname,
+                'pathname' => $pathname,
+                'path' => $cat->path . '/',
+                'parentid' => (int)$cat->parent,
                 'parent' => implode(' / ', $parts),
                 'hasparent' => (bool)$parts,
                 'depth' => min($depth, 3),
+                'treedepth' => $depth,
+                'haschildren' => $children > 0,
                 'visible' => (bool)$cat->visible,
                 'count' => count($cards),
                 'courses' => $cards,
                 'hascourses' => (bool)$cards,
+                'search' => \core_text::strtolower($catname),
                 'meta' => $children ? get_string($children === 1 ? 'cm_subcat' : 'cm_subcats', 'theme_lmslabs', $children) : null,
                 'tint' => $catid % self::TINTS,
                 'addurl' => has_capability('moodle/course:create', $catctx) ?
                     (new moodle_url('/course/edit.php', ['category' => $catid]))->out(false) : null,
                 'editurl' => $canorder ? (new moodle_url('/course/editcategory.php', ['id' => $catid]))->out(false) : null,
                 'subcaturl' => $canorder ? (new moodle_url('/course/editcategory.php', ['parent' => $catid]))->out(false) : null,
+                'deleteurl' => $canorder && $cat->can_delete() ? (new moodle_url(
+                    '/course/management.php',
+                    ['categoryid' => $catid, 'action' => 'deletecategory', 'sesskey' => $sesskey]
+                ))->out(false) : null,
                 'canorder' => $canorder,
-                'addlabel' => get_string('cm_addto', 'theme_lmslabs', $cat->get_formatted_name()),
+                'canhide' => $canorder,
+                'addlabel' => get_string('cm_addto', 'theme_lmslabs', $catname),
                 'programurl' => $canprograms && $cards ? (new moodle_url(
                     '/theme/lmslabs/program_from_category.php',
-                    ['category' => $catid, 'sesskey' => sesskey()]
+                    ['category' => $catid, 'sesskey' => $sesskey]
                 ))->out(false) : null,
             ];
+        }
+        // Tree totals: each category counts its own courses plus every sub-category's.
+        $totals = [];
+        foreach ($sections as $s) {
+            foreach (array_filter(explode('/', $s['path'])) as $ancestor) {
+                $totals[$ancestor] = ($totals[$ancestor] ?? 0) + $s['count'];
+            }
+        }
+        foreach ($sections as $i => $s) {
+            $sections[$i]['total'] = $totals[$s['id']] ?? 0;
+            $sections[$i]['hasmenu'] = $s['editurl'] || $s['subcaturl'] || $s['programurl'] || $s['deleteurl'] || $s['canhide'];
         }
         return [
             'sections' => $sections,
@@ -135,8 +145,115 @@ class catalogue {
                 ['value' => $hidden, 'label' => get_string('cm_hidden', 'theme_lmslabs'), 'dot' => 'off'],
             ],
             'counts' => ['all' => $total, 'visible' => $visible, 'hidden' => $hidden],
+            'targets' => $targets,
+            'canmove' => count($targets) > 1,
             'defaultcategory' => $default ?: (int)(core_course_category::get_default()->id ?? 1),
         ];
+    }
+
+    /**
+     * Whether the user can use Courses and categories: site-wide rights, or rights in at least one category
+     * (a manager or course creator given a single category), the same people Moodle's own page lets in.
+     *
+     * @return bool
+     */
+    public static function can_open(): bool {
+        global $DB, $USER;
+        static $cache = [];
+        if (isset($cache[$USER->id])) {
+            return $cache[$USER->id];
+        }
+        $caps = ['moodle/category:manage', 'moodle/course:create', 'moodle/course:visibility'];
+        $ok = has_any_capability($caps, \context_system::instance());
+        // Only people with a role in some category can have category-level rights; one cheap query rules out everyone else.
+        $incategory = !$ok && isloggedin() && !isguestuser() && $DB->record_exists_sql(
+            "SELECT 1 FROM {role_assignments} ra JOIN {context} ctx ON ctx.id = ra.contextid AND ctx.contextlevel = :lvl
+              WHERE ra.userid = :u",
+            ['lvl' => CONTEXT_COURSECAT, 'u' => $USER->id]
+        );
+        if ($incategory) {
+            $ok = (bool)core_course_category::make_categories_list('moodle/category:manage')
+                || (bool)core_course_category::make_categories_list('moodle/course:create');
+        }
+        return $cache[$USER->id] = $ok;
+    }
+
+    /**
+     * The first category the user can add courses to, for "Add a course" links.
+     *
+     * @return core_course_category|null
+     */
+    public static function first_creatable(): ?core_course_category {
+        $default = core_course_category::get_default();
+        if ($default && has_capability('moodle/course:create', context_coursecat::instance($default->id))) {
+            return $default;
+        }
+        $list = core_course_category::make_categories_list('moodle/course:create');
+        return $list ? core_course_category::get(array_key_first($list), IGNORE_MISSING) : null;
+    }
+
+    /**
+     * One course card (also used as a list row).
+     *
+     * @param \stdClass $c course record
+     * @param int $catid
+     * @param string $catname formatted category name
+     * @param string $pathname formatted full category path
+     * @param bool $canorder can manage the course's category (reorder and move)
+     * @param array $learners
+     * @param array $teachers
+     * @param array $inprograms
+     * @return array
+     */
+    protected static function card(
+        \stdClass $c,
+        int $catid,
+        string $catname,
+        string $pathname,
+        bool $canorder,
+        array $learners,
+        array $teachers,
+        array $inprograms
+    ): array {
+        $cctx = context_course::instance($c->id);
+        $catctx = context_coursecat::instance($catid);
+        $n = (int)($learners[$c->id] ?? 0);
+        $url = function (string $path, array $params) {
+            return (new moodle_url($path, $params))->out(false);
+        };
+        $cancopy = has_all_capabilities(['moodle/backup:backupcourse', 'moodle/restore:restorecourse'], $cctx)
+            && has_capability('moodle/course:create', $catctx);
+        $card = [
+            'id' => $c->id,
+            'category' => $catid,
+            'catname' => $catname,
+            'name' => format_string($c->fullname, true, ['context' => $cctx]),
+            'code' => format_string($c->shortname, true, ['context' => $cctx]),
+            'initials' => \core_text::strtoupper(\core_text::substr(preg_replace('/[^\pL\pN]/u', '', $c->shortname), 0, 2)),
+            'tint' => $c->id % self::TINTS,
+            'image' => self::image($c),
+            'visible' => (bool)$c->visible,
+            'learners' => $n,
+            'nolearners' => $n === 0,
+            'learnerslabel' => get_string($n === 1 ? 'cm_learner' : 'cm_learners', 'theme_lmslabs', $n),
+            'teachers' => $teachers[$c->id] ?? [],
+            'viewurl' => $url('/course/view.php', ['id' => $c->id]),
+            'editurl' => has_capability('moodle/course:update', $cctx) ? $url('/course/edit.php', ['id' => $c->id]) : null,
+            'participantsurl' => has_capability('moodle/course:viewparticipants', $cctx) ?
+                $url('/user/index.php', ['id' => $c->id]) : null,
+            'copyurl' => $cancopy ? $url('/backup/copy.php', ['id' => $c->id]) : null,
+            'backupurl' => has_capability('moodle/backup:backupcourse', $cctx) ?
+                $url('/backup/backup.php', ['id' => $c->id]) : null,
+            'deleteurl' => can_delete_course($c->id) ? $url('/course/delete.php', ['id' => $c->id]) : null,
+            'canvisibility' => has_capability('moodle/course:visibility', $cctx),
+            'canorder' => $canorder,
+            'canmove' => $canorder,
+            'search' => \core_text::strtolower($c->fullname . ' ' . $c->shortname . ' ' . $pathname),
+            'programs' => $inprograms[$c->id] ?? [],
+            'hasprograms' => !empty($inprograms[$c->id]),
+        ];
+        $card['canselect'] = $card['canvisibility'] || $card['canmove'];
+        return $card;
     }
 
     /**
