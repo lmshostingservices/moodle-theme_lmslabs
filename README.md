@@ -29,7 +29,7 @@ A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. From [LMS
 
 ## New in 1.3.0
 - **People** replaces Moodle's browse list of users: quick-filter cards, one row of filters (cohort, category, course, group, role, status, profile field), removable chips, saved views with a default, and a bulk bar (suspend, reactivate, add to cohort, Moodle bulk actions).
-- **Courses and categories** on one page: category sections with course cards, Visible/Hidden badges, a one-click visibility switch, drag to reorder, filters, and a **Make a program** button per category.
+- **Courses and categories** on one page: a category tree, search across courses and categories, Cards or List, a ⋯ menu on every course and category (settings, participants, move, copy, back up, delete, hide, Make a program), bulk show / hide / move, drag a course onto a category to move it, a one-click visibility switch, drag to reorder, filters, and Undo.
 - **Grading** page in every course: assignments and essay quizzes with counts waiting, one click into Fast Grade or AI Essay Grader when installed.
 - **AI Course Format sync**: courses in that format get Boost's own course index drawer, so the format's player and index work exactly as designed.
 - **Hosting provider** page (site administrators only): switch off the LMS Labs bar at a client's request.

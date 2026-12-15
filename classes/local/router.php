@@ -67,7 +67,10 @@ class router {
                 }
                 break;
             case '/course/management.php':
-                $url = $only(['categoryid']) ? new moodle_url('/theme/lmslabs/manage.php') : null;
+                $url = $only(['categoryid']) ? new moodle_url(
+                    '/theme/lmslabs/manage.php',
+                    $int('categoryid') ? ['category' => $int('categoryid')] : []
+                ) : null;
                 break;
             case '/course/edit.php':
                 if ($int('id') && $only(['id', 'returnto', 'returnurl'])) {

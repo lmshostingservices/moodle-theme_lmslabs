@@ -50,7 +50,13 @@ $name = get_string($string, 'theme_lmslabs');
 $PAGE->set_title($name);
 $PAGE->set_heading($name);
 
-$menus = ['users' => 'users', 'courses' => 'courses', 'training' => 'ad_traininggroup', 'admintools' => 'admintools'];
+// Menu group names: core strings for Users and Courses, theme strings for the others.
+$menus = [
+    'users' => get_string('users'),
+    'courses' => get_string('courses'),
+    'training' => get_string('ad_traininggroup', 'theme_lmslabs'),
+    'admintools' => get_string('admintools', 'theme_lmslabs'),
+];
 $features = [];
 foreach ([1, 2, 3] as $n) {
     $features[] = ['icon' => icons::svg('check'), 'name' => get_string("{$string}_f{$n}", 'theme_lmslabs'), 'text' => ''];
@@ -59,7 +65,7 @@ $data = [
     'icon' => icons::svg($icon),
     'name' => $name,
     'desc' => get_string("{$string}_desc", 'theme_lmslabs'),
-    'where' => get_string('ad_where', 'theme_lmslabs', get_string($menus[$group] ?? 'courses', 'theme_lmslabs')),
+    'where' => get_string('ad_where', 'theme_lmslabs', $menus[$group] ?? $menus['courses']),
     'url' => promo::LABS,
     'features' => $features,
     'quicklinks' => (bool)core_component::get_component_directory('block_aiplugin_nav'),

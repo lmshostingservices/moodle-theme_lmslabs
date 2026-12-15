@@ -2,6 +2,34 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.8.0] - 2026-12-15
+
+### Added
+- Courses and categories, rebuilt to be quicker to use:
+  - **Search finds categories as well as courses.** Type a course name, short name or category name. Matching categories appear as one-click chips above the results, the match is highlighted, and categories that are closed open while you search. When nothing matches, a clear message offers to reset the search and filters.
+  - **Category tree on the left** with course counts (including sub-categories). Click a category to see only its courses; the address keeps the choice, so a refresh or a shared link opens the same category. Branches fold and stay folded.
+  - **Cards or List.** List view fits a whole category on one screen and shows each course's category. The choice is remembered.
+  - **A ⋯ menu on every course:** Open, Course settings, Participants, Move to…, Copy course, Back up, Delete course. Each item shows only for people allowed to use it.
+  - **A ⋯ menu on every category:** Edit, Add sub-category, Hide or Show (with every course in it), Make a program, Delete.
+  - **Move courses** with Move to… (searchable list of categories), by ticking several and using the bulk bar, or by dragging a course onto a category in the tree.
+  - **Bulk actions:** tick courses to show, hide or move them together.
+  - **Undo** on the message after every show, hide and move.
+- Ctrl K search finds categories. Managers land on that category in Courses and categories; everyone else in the course catalogue.
+
+### Changed
+- Category sections in the main area line up instead of stepping in (the tree shows the nesting). Empty categories take one slim line instead of a large card; parent categories whose courses sit in sub-categories show no "empty" line.
+- Field tips on this page only appear once (search, filters, New category, New course) instead of on every category and course.
+- Help centre guide "Manage courses and categories" rewritten for the new page.
+
+### Fixed
+- Managers and course creators given rights in only some categories can open Courses and categories (as on Moodle's own page) and see it in the menu. Before, they got an error page. "Add a course" in the menu uses a category they can add to.
+- Opening Moodle's course management page for a category (`/course/management.php?categoryid=…`) now opens that category, not the whole list.
+- LMS Labs add-on pages showed a "missing string" debug message for add-ons in the Users and Courses groups.
+- Moodle 4.5 with developer debugging on: a JavaScript error on every page ("Reactive components needs a main DOM element"), because the footer printed Moodle's end-of-page scripts before the debug panel they look for.
+- The "add a course" tile used a solid accent fill on hover; it is now a thin outline, as everywhere else.
+
+Nothing to do after upgrading. No database changes.
+
 ## [v1.7.4] - 2026-12-12
 
 ### Added

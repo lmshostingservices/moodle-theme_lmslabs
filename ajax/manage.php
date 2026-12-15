@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Courses and categories actions: show/hide a course, reorder courses within a category.
+ * Courses and categories actions: show or hide courses, move them, reorder them, show or hide a category.
  *
  * @package    theme_lmslabs
  * @copyright  2026 LMS Hosting Services
@@ -35,11 +35,58 @@ $result = ['ok' => true];
 
 switch ($action) {
     case 'visibility':
-        $courseid = required_param('id', PARAM_INT);
+        // One course (id) or several (ids). Courses the user can't change are skipped and reported.
         $show = required_param('show', PARAM_BOOL);
-        require_capability('moodle/course:visibility', context_course::instance($courseid));
-        course_change_visibility($courseid, $show);
-        $result['visible'] = (bool)$DB->get_field('course', 'visible', ['id' => $courseid]);
+        $ids = theme_lmslabs_manage_ids();
+        $done = [];
+        foreach ($ids as $courseid) {
+            $ctx = context_course::instance($courseid, IGNORE_MISSING);
+            if (!$ctx || !has_capability('moodle/course:visibility', $ctx)) {
+                continue;
+            }
+            course_change_visibility($courseid, $show);
+            $done[] = $courseid;
+        }
+        if (!$done) {
+            throw new required_capability_exception(context_system::instance(), 'moodle/course:visibility', 'nopermissions', '');
+        }
+        $result['done'] = $done;
+        $result['visible'] = (bool)$show;
+        break;
+    case 'move':
+        // Move courses into another category. Needs category management in the target and in each course's
+        // current category, the same rule as Moodle's own course management page.
+        $target = required_param('category', PARAM_INT);
+        $targetcat = core_course_category::get($target);
+        require_capability('moodle/category:manage', context_coursecat::instance($targetcat->id));
+        $from = [];
+        foreach (theme_lmslabs_manage_ids() as $courseid) {
+            $catid = (int)$DB->get_field('course', 'category', ['id' => $courseid]);
+            if (!$catid || $catid === $target) {
+                continue;
+            }
+            if (!has_capability('moodle/category:manage', context_coursecat::instance($catid))) {
+                continue;
+            }
+            $from[$courseid] = $catid;
+        }
+        if ($from) {
+            move_courses(array_keys($from), $target);
+        }
+        $result['moved'] = array_keys($from);
+        $result['from'] = $from;
+        break;
+    case 'catvisibility':
+        $catid = required_param('id', PARAM_INT);
+        $show = required_param('show', PARAM_BOOL);
+        $cat = core_course_category::get($catid);
+        require_capability('moodle/category:manage', context_coursecat::instance($cat->id));
+        if ($show) {
+            $cat->show();
+        } else {
+            $cat->hide();
+        }
+        $result['visible'] = (bool)$show;
         break;
     case 'reorder':
         $categoryid = required_param('category', PARAM_INT);
@@ -62,3 +109,20 @@ switch ($action) {
         throw new invalid_parameter_exception('Unknown action');
 }
 echo json_encode($result);
+
+/**
+ * Course ids from the request: a single "id" or a JSON "ids" list.
+ *
+ * @return int[]
+ */
+function theme_lmslabs_manage_ids(): array {
+    $one = optional_param('id', 0, PARAM_INT);
+    if ($one) {
+        return [$one];
+    }
+    // Raw input on purpose, reviewed for the release pipeline (marker on the next line).
+    // phpcs:ignore moodle.Commenting.InlineComment.NotCapital
+    $json = optional_param('ids', '[]', PARAM_RAW); // pipeline-ignore: PARAM_RAW JSON, cleaned below.
+    $ids = json_decode($json, true);
+    return is_array($ids) ? array_values(array_unique(array_filter(array_map('intval', $ids)))) : [];
+}

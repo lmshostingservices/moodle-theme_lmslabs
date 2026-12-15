@@ -28,8 +28,9 @@
 <footer id="page-footer" class="ll-footer">
     <div class="tool_usertours-resettourcontainer" hidden></div>
     {{{ output.standard_footer_html }}}
-    {{{ output.standard_end_of_body_html }}}
+    {{! Debug footer before the end-of-body scripts, as in Boost: its reactive debug panel script needs its element on the page. }}
     <div class="footer-content-debugging">{{{ output.debug_footer_html }}}</div>
+    {{{ output.standard_end_of_body_html }}}
 
     {{#promo}}
     <div class="ll-promo" data-ll-promo role="complementary" aria-label="LMS Labs">
