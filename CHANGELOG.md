@@ -2,6 +2,13 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.8.3] - 2026-12-16
+
+Nothing to do after upgrading.
+
+### Fixed
+- The "AI" badge beside a nav item that opens an AI-powered plugin (e.g. the left-hand sidebar, the Grading page) could, in some cases, show its hidden explanatory text instead of hiding it — and since the badge and its row had no width limit, that text spilled over the nav item below it, hiding that item's label. The badge is now hard-capped in width and the row now clips anything that doesn't fit, so this can no longer happen.
+
 ## [v1.8.2] - 2026-12-16
 
 Moodle Marketplace terms for free plugins. Includes 1.8.1 (Dashboard defaults). Nothing to do after upgrading.

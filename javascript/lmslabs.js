@@ -786,6 +786,30 @@ var start = function() {
         });
     }
 
+    // "View as [Role]" Dashboard shortcut.
+    var viewas = document.querySelector('[data-ll-viewas]');
+    if (viewas) {
+        var viewasBtn = viewas.querySelector('[data-ll-viewas-toggle]');
+        var viewasMenu = viewas.querySelector('[data-ll-viewas-menu]');
+        viewasBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            viewasMenu.hidden = !viewasMenu.hidden;
+            viewasBtn.setAttribute('aria-expanded', viewasMenu.hidden ? 'false' : 'true');
+        });
+        document.addEventListener('click', function(e) {
+            if (!viewasMenu.hidden && !viewas.contains(e.target)) {
+                viewasMenu.hidden = true;
+                viewasBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+        viewas.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                viewasMenu.hidden = true;
+                viewasBtn.focus();
+            }
+        });
+    }
+
     // Avatar menu.
     var um = document.querySelector('[data-ll-um]');
     if (um) {

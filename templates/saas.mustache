@@ -178,6 +178,20 @@
                     <a class="ll-pill" href="{{url}}" title="{{#str}}studentview_help, theme_lmslabs{{/str}}">{{{i.eye}}}<span>{{#str}}studentview, theme_lmslabs{{/str}}</span></a>
                     {{/active}}
                 {{/studentview}}
+                {{#viewasrole}}
+                <div class="ll-viewas" data-ll-viewas>
+                    <button type="button" class="ll-pill ll-viewas-btn" aria-haspopup="true" aria-expanded="false"
+                            data-ll-viewas-toggle title="{{#str}}viewas_help, theme_lmslabs{{/str}}">
+                        {{{i.eye}}}<span>{{#str}}viewas, theme_lmslabs{{/str}}</span>{{{i.chevron}}}
+                    </button>
+                    <div class="ll-adm-menu ll-viewas-menu" hidden data-ll-viewas-menu role="menu">
+                        <div class="ll-adm-group">
+                            <div class="ll-um-title">{{#str}}viewas_help, theme_lmslabs{{/str}}</div>
+                            {{#roles}}<a role="menuitem" class="ll-um-item" href="{{url}}">{{{icon}}}<span>{{label}}</span></a>{{/roles}}
+                        </div>
+                    </div>
+                </div>
+                {{/viewasrole}}
                 {{#editswitch}}<div class="ll-editswitch">{{{editswitch}}}</div>{{/editswitch}}
 
                 {{#canaccent}}

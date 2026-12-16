@@ -10272,6 +10272,14 @@ body.ll-inboxpage {
 .ll-adm-group {
     padding-bottom: 6px;
 }
+// "View as [Role]" top-bar shortcut: reuses .ll-adm-menu's position/shadow/padding, but as a
+// single narrow column (3 role links), not the wide 2-column admin-menu grid.
+.ll-viewas {
+    position: relative;
+}
+.ll-viewas-menu {
+    grid-template-columns: 220px;
+}
 
 @media (max-width: 767.98px) {
     .ll-adm-btn span {
