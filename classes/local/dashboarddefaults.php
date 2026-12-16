@@ -238,7 +238,12 @@ class dashboarddefaults {
      * @param int $topageid
      * @param int $tocontextid
      */
-    protected static function copy_blocks_cross_context(int $frompageid, int $fromcontextid, int $topageid, int $tocontextid): void {
+    protected static function copy_blocks_cross_context(
+        int $frompageid,
+        int $fromcontextid,
+        int $topageid,
+        int $tocontextid
+    ): void {
         global $DB;
         $instances = $DB->get_records('block_instances', [
             'parentcontextid' => $fromcontextid,

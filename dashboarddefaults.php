@@ -61,7 +61,10 @@ if ($resetrole !== '' && in_array($resetrole, dashboarddefaults::ROLES, true)) {
     $count = dashboarddefaults::reset_role_for_all_users($resetrole, $progressbar);
     \core\session\manager::restart();
     echo $OUTPUT->notification(
-        get_string('dashdefaults_resetdone', 'theme_lmslabs', ['role' => dashboarddefaults::role_label($resetrole), 'count' => $count]),
+        get_string('dashdefaults_resetdone', 'theme_lmslabs', [
+            'role' => dashboarddefaults::role_label($resetrole),
+            'count' => $count,
+        ]),
         \core\output\notification::NOTIFY_SUCCESS
     );
     echo $OUTPUT->continue_button(new moodle_url('/theme/lmslabs/dashboarddefaults.php', ['role' => $resetrole]));
