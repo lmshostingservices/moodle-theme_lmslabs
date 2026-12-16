@@ -88,6 +88,7 @@ class observer {
         if (is_siteadmin($userid)) {
             \theme_lmslabs\local\aiformat::apply_if_pending();
         }
+        \theme_lmslabs\local\dashboarddefaults::apply_if_first_visit($userid);
     }
 
     /**

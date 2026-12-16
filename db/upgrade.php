@@ -237,5 +237,10 @@ function xmldb_theme_lmslabs_upgrade($oldversion) {
         theme_reset_all_caches();
         upgrade_plugin_savepoint(true, 2026120301, 'theme', 'lmslabs');
     }
+    if ($oldversion < 2026121600) {
+        // Dashboard defaults: Site Owners get the new capability automatically.
+        \theme_lmslabs\local\siteowner::ensure_role();
+        upgrade_plugin_savepoint(true, 2026121600, 'theme', 'lmslabs');
+    }
     return true;
 }

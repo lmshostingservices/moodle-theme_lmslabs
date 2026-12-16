@@ -970,6 +970,14 @@ class nav {
                 'palette',
                 $brand
             ),
+            $this->item(
+                'dashdefaults',
+                self::str('dashdefaults_title'),
+                '/theme/lmslabs/dashboarddefaults.php',
+                [],
+                'layout-dashboard',
+                'theme/lmslabs:managedashboarddefaults'
+            ),
             is_siteadmin() ? $this->item(
                 'hosting',
                 self::str('hostingsettings'),

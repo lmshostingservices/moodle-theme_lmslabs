@@ -1,0 +1,46 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lmslabs/dashboarddefaults_chrome
+
+    Tabs and the "save as default" button above the three role Dashboards.
+
+    Example context (json):
+    {
+        "tabs": [
+            {"role": "student", "label": "Student", "url": "#", "active": true, "icon": "<svg></svg>"},
+            {"role": "teacher", "label": "Teacher", "url": "#", "active": false, "icon": "<svg></svg>"},
+            {"role": "siteowner", "label": "Site Owner", "url": "#", "active": false, "icon": "<svg></svg>"}
+        ],
+        "intro": "Add or remove blocks the way you want this role to see them.",
+        "resetlink": "<a href=\"#\">Save as default for all Students</a>"
+    }
+}}
+<div class="ll-pagebar">
+    <p class="ll-pagebar-text">{{intro}}</p>
+    <div class="ll-pagebar-actions">
+        {{{resetlink}}}
+    </div>
+</div>
+<div class="ll-dashdefaults-tabs" role="tablist">
+    {{#tabs}}
+    <a href="{{url}}" role="tab" aria-selected="{{#active}}true{{/active}}{{^active}}false{{/active}}"
+        class="ll-dashdefaults-tab{{#active}} is-on{{/active}}">
+        {{{icon}}}<span>{{label}}</span>
+    </a>
+    {{/tabs}}
+</div>
