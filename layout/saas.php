@@ -192,6 +192,29 @@ if ($incourse && isloggedin() && !isguestuser()) {
     }
 }
 
+// View-as-role top-bar shortcut to the per-role Dashboard editor (classes/local/dashboarddefaults.php),
+// available everywhere, not just inside a course. Site Owners get three distinct live Dashboards here -
+// a Student, a Teacher and a Site Owner never need the same layout.
+$viewasrole = null;
+if (isloggedin() && !isguestuser() && has_capability('theme/lmslabs:managedashboarddefaults', context_system::instance())) {
+    $roles = [];
+    foreach (\theme_lmslabs\local\dashboarddefaults::ROLES as $tabrole) {
+        $roleicon = 'shield-check';
+        if ($tabrole === 'student') {
+            $roleicon = 'graduation-cap';
+        } else if ($tabrole === 'teacher') {
+            $roleicon = 'users-round';
+        }
+        $roles[] = [
+            'role' => $tabrole,
+            'label' => \theme_lmslabs\local\dashboarddefaults::role_label($tabrole),
+            'url' => (new moodle_url('/theme/lmslabs/dashboarddefaults.php', ['role' => $tabrole]))->out(false),
+            'icon' => icons::svg($roleicon),
+        ];
+    }
+    $viewasrole = ['roles' => $roles];
+}
+
 // One course format in this theme.
 $formatlock = null;
 if ($PAGE->url->get_path(false) === '/course/edit.php') {
@@ -338,6 +361,7 @@ $templatecontext = [
     'addblockbutton' => $addblockbutton,
     'editswitch' => $PAGE->user_allowed_editing() ? $OUTPUT->edit_switch() : '',
     'studentview' => $studentview,
+    'viewasrole' => $viewasrole,
     'immersive' => $immersive,
     'formatsync' => $formatsync,
     'courseindex' => $formatsync ? $courseindex : false,
