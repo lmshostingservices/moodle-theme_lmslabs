@@ -422,6 +422,7 @@ html.ll-collapsed .ll-brand-link.has-logo {
     font-size: var(--mds-font-size-paragraph-small);
     font-weight: 500;
     white-space: nowrap;
+    overflow: hidden;
     border: 1px solid transparent;
     transition: background-color .12s ease, color .12s ease;
     .ll-ico {
@@ -431,6 +432,7 @@ html.ll-collapsed .ll-brand-link.has-logo {
     .ll-link-text {
         overflow: hidden;
         text-overflow: ellipsis;
+        min-width: 0;
     }
     &:hover {
         background: var(--ll-hover);
