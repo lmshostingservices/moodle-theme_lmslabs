@@ -2,6 +2,13 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.8.4] - 2026-12-16
+
+Nothing to do after upgrading.
+
+### Fixed
+- Clicking "Save as default for all [Role]" on the Dashboard defaults page (Site administration, or the new "View as" shortcut from 1.8.3) crashed with "Call to undefined method core\session\manager::restart()". That method doesn't exist in Moodle core; it's now the real one, restart_with_write_lock().
+
 ## [v1.8.3] - 2026-12-16
 
 Nothing to do after upgrading.

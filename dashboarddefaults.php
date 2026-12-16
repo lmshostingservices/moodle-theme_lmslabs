@@ -59,7 +59,11 @@ if ($resetrole !== '' && in_array($resetrole, dashboarddefaults::ROLES, true)) {
     raise_memory_limit(MEMORY_EXTRA);
     \core\session\manager::write_close();
     $count = dashboarddefaults::reset_role_for_all_users($resetrole, $progressbar);
-    \core\session\manager::restart();
+    // There is no manager::restart() in Moodle core - the real method is
+    // restart_with_write_lock(), which both core and third-party session handlers
+    // (database, redis, memcached) provide. false: what follows (the notification,
+    // the continue button) is ordinary page output, not a read-only web service call.
+    \core\session\manager::restart_with_write_lock(false);
     echo $OUTPUT->notification(
         get_string('dashdefaults_resetdone', 'theme_lmslabs', [
             'role' => dashboarddefaults::role_label($resetrole),
