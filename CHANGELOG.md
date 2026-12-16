@@ -2,6 +2,14 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.8.1] - 2026-12-16
+
+### Added
+- **Dashboard defaults** (Site admin › Appearance › Site › Dashboard defaults, Site Owners): three tabs, Students, Teachers and Site Owners, each a real, live-editable Dashboard. Add, remove and drag blocks exactly as that role should see them — it saves the moment you change it, the same as any Dashboard.
+- **Save as default for all Students / Teachers / Site Owners**: pushes the layout shown on a tab out to everyone currently holding that role, replacing their Dashboard (including anyone who had customised their own) with it. Confirms first.
+- A person's very first Dashboard visit now starts from their own role's default (Student, Teacher or Site Owner) instead of Moodle's single built-in default. Anyone who already has a personal Dashboard, auto-seeded or hand-built, keeps it untouched.
+- New capability `theme/lmslabs:managedashboarddefaults`, granted to Site Owner by default.
+
 ## [v1.8.0] - 2026-12-15
 
 ### Added

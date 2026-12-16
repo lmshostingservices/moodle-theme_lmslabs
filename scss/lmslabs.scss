@@ -3159,6 +3159,50 @@ body.ll-login.pagelayout-login {
     color: #b42318 !important;
     background: #fef3f2 !important;
 }
+// Dashboard defaults: Student / Teacher / Site Owner tabs.
+.ll-dashdefaults-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin: 0 0 24px;
+    background: var(--ll-subtle);
+    border: 1px solid var(--ll-line);
+    border-radius: var(--mds-border-radius-lg);
+    width: fit-content;
+}
+.ll-dashdefaults-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--mds-border-radius-md);
+    color: var(--ll-muted);
+    font-size: var(--mds-font-size-paragraph-small);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color .12s ease, color .12s ease, box-shadow .12s ease;
+    .ll-ico {
+        width: 16px;
+        height: 16px;
+    }
+    &:hover {
+        color: var(--ll-ink);
+        text-decoration: none;
+    }
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--ll-accent-ring);
+    }
+    &.is-on {
+        background: var(--ll-surface);
+        color: var(--ll-ink);
+        box-shadow: var(--ll-shadow-xs);
+        .ll-ico {
+            color: var(--ll-accent);
+        }
+    }
+}
 .ll-linkbtn {
     display: inline-flex;
     align-items: center;

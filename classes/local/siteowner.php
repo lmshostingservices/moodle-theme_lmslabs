@@ -32,6 +32,7 @@ class siteowner {
         'theme/lmslabs:managebrand',
         'theme/lmslabs:manageprograms',
         'theme/lmslabs:manageshortcuts',
+        'theme/lmslabs:managedashboarddefaults',
         'moodle/site:approvecourse',
     ];
 

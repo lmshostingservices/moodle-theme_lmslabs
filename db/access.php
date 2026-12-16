@@ -48,4 +48,12 @@ $capabilities = [
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => ['manager' => CAP_ALLOW],
     ],
+
+    // Set the default Dashboard blocks for Students, Teachers and Site Owners, and reset them for everyone.
+    'theme/lmslabs:managedashboarddefaults' => [
+        'riskbitmask' => RISK_CONFIG,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => ['manager' => CAP_ALLOW],
+    ],
 ];
