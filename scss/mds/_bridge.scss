@@ -834,9 +834,12 @@ body.mds-premium .ll-ai-badge,
 .ll-ai-badge {
     display: inline-flex;
     align-items: center;
+    flex: 0 1 auto;
     gap: 3px;
     margin-left: auto;
     padding: 1px 6px;
+    max-width: 56px;
+    overflow: hidden;
     border: var(--mds-stroke-weight-sm) solid var(--mds-border-feedback-info, rgba(0, 129, 150, .35));
     border-radius: var(--mds-border-radius-sm);
     background: var(--mds-bg-feedback-info-light, #e6f3f5);
@@ -847,9 +850,28 @@ body.mds-premium .ll-ai-badge,
     line-height: 1.4;
     letter-spacing: .02em;
     white-space: nowrap;
+    text-overflow: clip;
     .ll-ico {
         width: 11px;
         height: 11px;
+        flex: 0 0 auto;
+    }
+    // Belt and braces: the explanatory text is also carried in the title
+    // attribute, so if the visually-hidden span is ever rendered (a broken
+    // or overridden utility class upstream), it still can't make the pill
+    // widen past its own clipped box and spill into the row below.
+    .visually-hidden,
+    .sr-only,
+    .accesshide {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
     }
 }
 html.ll-collapsed .ll-ai-badge {
