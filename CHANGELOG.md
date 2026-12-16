@@ -2,6 +2,15 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.8.1] - 2026-12-16
+
+Moodle Marketplace terms for free plugins. Nothing to do after upgrading.
+
+### Changed
+- The LMS Labs bar in the footer is now off by default on new sites. Sites that upgrade keep what they had: the setting is now "Show the LMS Labs bar" (Site administration > Appearance > Premium SaaS > Hosting, or the Hosting page).
+- The bar no longer carries the "10% more AI credits" promo code link to lms-labs.com pricing.
+- The tip on the Grading page now links to LMS Labs on the Moodle Marketplace.
+
 ## [v1.8.0] - 2026-12-15
 
 ### Added

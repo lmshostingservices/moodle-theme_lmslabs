@@ -237,5 +237,13 @@ function xmldb_theme_lmslabs_upgrade($oldversion) {
         theme_reset_all_caches();
         upgrade_plugin_savepoint(true, 2026120301, 'theme', 'lmslabs');
     }
+    if ($oldversion < 2026121600) {
+        // The LMS Labs bar is now off unless switched on. Sites upgrading keep what they had:
+        // the old "Hide the LMS Labs bar" setting becomes "Show the LMS Labs bar".
+        set_config('showpromo', get_config('theme_lmslabs', 'hidepromo') ? 0 : 1, 'theme_lmslabs');
+        unset_config('hidepromo', 'theme_lmslabs');
+        theme_reset_all_caches();
+        upgrade_plugin_savepoint(true, 2026121600, 'theme', 'lmslabs');
+    }
     return true;
 }

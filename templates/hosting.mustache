@@ -19,7 +19,7 @@
     Hosting provider switches.
 
     Example context (json):
-    {"action": "#", "sesskey": "x", "hidepromo": false, "useaiformat": true, "i": {} }
+    {"action": "#", "sesskey": "x", "showpromo": false, "useaiformat": true, "i": {} }
 }}
 <form class="ll-hs" method="post" action="{{action}}">
     <input type="hidden" name="sesskey" value="{{sesskey}}">
@@ -27,9 +27,9 @@
     <div class="ll-panel">
         <div class="ll-panel-body ll-hs-list">
             <div class="ll-hs-row">
-                <div><strong data-ll-tip="{{#str}}tip_hs_promo, theme_lmslabs{{/str}}">{{#str}}hidepromo, theme_lmslabs{{/str}}</strong>
+                <div><strong data-ll-tip="{{#str}}tip_hs_promo, theme_lmslabs{{/str}}">{{#str}}showpromo, theme_lmslabs{{/str}}</strong>
                     <p class="ll-muted">{{#str}}hs_promo_help, theme_lmslabs{{/str}}</p></div>
-                <label class="ll-toggle"><input type="hidden" name="hidepromo" value="0"><input type="checkbox" name="hidepromo" value="1"{{#hidepromo}} checked{{/hidepromo}} aria-label="{{#str}}hidepromo, theme_lmslabs{{/str}}"><span class="ll-switch-track"></span></label>
+                <label class="ll-toggle"><input type="hidden" name="showpromo" value="0"><input type="checkbox" name="showpromo" value="1"{{#showpromo}} checked{{/showpromo}} aria-label="{{#str}}showpromo, theme_lmslabs{{/str}}"><span class="ll-switch-track"></span></label>
             </div>
             <div class="ll-hs-row">
                 <div><strong data-ll-tip="{{#str}}tip_hs_ai, theme_lmslabs{{/str}}">{{#str}}useaiformat, theme_lmslabs{{/str}}</strong>

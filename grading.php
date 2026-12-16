@@ -42,7 +42,7 @@ $PAGE->set_heading(format_string($course->fullname, true, ['context' => $context
 $PAGE->navbar->add(get_string('gr_title', 'theme_lmslabs'));
 
 $data = grading::export($course);
-$data['labsurl'] = 'https://lms-labs.com/plugins';
+$data['labsurl'] = 'https://marketplace.moodle.com/user/31';
 $data['i'] = [
     'bolt' => icons::svg('zap'), 'sparkles' => icons::svg('sparkles'), 'check' => icons::svg('check'),
     'chart' => icons::svg('chart-pie'), 'inbox' => icons::svg('inbox'), 'arrow' => icons::svg('arrow-up-right'),

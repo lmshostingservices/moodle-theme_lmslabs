@@ -42,10 +42,6 @@
             <li><a class="{{class}}" href="{{url}}"{{#external}} target="_blank" rel="noopener"{{/external}}>{{{icon}}}<span>{{label}}</span></a></li>
             {{/links}}
         </ul>
-        <a class="ll-promo-deal" href="{{deal.url}}" target="_blank" rel="noopener" aria-describedby="ll-deal-tip{{#compact}}-c{{/compact}}">
-            {{{deal.gift}}}<span>{{#str}}promo_deal, theme_lmslabs{{/str}}</span><code>{{deal.code}}</code>
-            <span class="ll-promo-tip" role="tooltip" id="ll-deal-tip{{#compact}}-c{{/compact}}">{{#str}}promo_dealtip, theme_lmslabs, {{deal.code}}{{/str}}</span>
-        </a>
     </div>
     {{/promo}}
 </footer>

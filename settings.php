@@ -258,9 +258,9 @@ if ($ADMIN->fulltree) {
         )
     );
     $setting = new admin_setting_configcheckbox(
-        'theme_lmslabs/hidepromo',
-        get_string('hidepromo', 'theme_lmslabs'),
-        get_string('hidepromo_desc', 'theme_lmslabs'),
+        'theme_lmslabs/showpromo',
+        get_string('showpromo', 'theme_lmslabs'),
+        get_string('showpromo_desc', 'theme_lmslabs'),
         0
     );
     $setting->set_updatedcallback('theme_reset_all_caches');
