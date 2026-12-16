@@ -37,7 +37,7 @@ $PAGE->set_title(get_string('hostingsettings', 'theme_lmslabs'));
 $PAGE->set_heading(get_string('hostingsettings', 'theme_lmslabs'));
 
 if (data_submitted() && confirm_sesskey()) {
-    set_config('hidepromo', optional_param('hidepromo', 0, PARAM_BOOL) ? 1 : 0, 'theme_lmslabs');
+    set_config('showpromo', optional_param('showpromo', 0, PARAM_BOOL) ? 1 : 0, 'theme_lmslabs');
     $ai = optional_param('useaiformat', 0, PARAM_BOOL) ? 1 : 0;
     $changed = (int)get_config('theme_lmslabs', 'useaiformat') !== $ai;
     set_config('useaiformat', $ai, 'theme_lmslabs');
@@ -52,7 +52,7 @@ $ai = get_config('theme_lmslabs', 'useaiformat');
 $data = [
     'action' => $url->out(false),
     'sesskey' => sesskey(),
-    'hidepromo' => (bool)get_config('theme_lmslabs', 'hidepromo'),
+    'showpromo' => (bool)get_config('theme_lmslabs', 'showpromo'),
     'useaiformat' => $ai === false ? true : (bool)$ai,
     'classicurl' => \theme_lmslabs\local\router::classic('/admin/settings.php', ['section' => 'themesettinglmslabshosting']),
     'i' => ['server' => icons::svg('server'), 'check' => icons::svg('check')],

@@ -30,10 +30,6 @@ class promo {
     const HOSTING = 'https://lmshostingservices.com';
     /** YouTube channel. */
     const YOUTUBE = 'https://www.youtube.com/@LMSHostingServices';
-    /** LMS Labs AI credits promo code: 10% more credits, applied automatically by the link. */
-    const PROMOCODE = 'JANPRF2CE10';
-    /** Pricing page with the promo code already filled in. */
-    const PROMOURL = 'https://lms-labs.com/pricing?ref=JANPRF2CE10';
     /** Support email. */
     const SUPPORT = 'support@lmshostingservices.com';
 
@@ -68,21 +64,16 @@ class promo {
             ],
             'logo' => self::logo_url(),
             'mark' => self::mark_url(),
-            'deal' => [
-                'url' => self::PROMOURL,
-                'code' => self::PROMOCODE,
-                'gift' => icons::svg('gift'),
-            ],
         ];
     }
 
     /**
-     * Has the hosting provider switched the bar off for this site?
+     * Is the bar off on this site? It is off unless a site administrator turns it on.
      *
      * @return bool
      */
     public static function hidden(): bool {
-        return (bool)get_config('theme_lmslabs', 'hidepromo');
+        return empty(get_config('theme_lmslabs', 'showpromo'));
     }
 
     /**
