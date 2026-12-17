@@ -2,6 +2,13 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.8.5] - 2026-12-16
+
+Nothing to do after upgrading.
+
+### Fixed
+- The "View as" top-bar shortcut always jumped to the Dashboard editor, even when clicked from inside a course. "View as Student" and "View as Teacher" now switch your role in that course and keep you on the page you're on - the same real role-switch the "Student View" pill already uses, so "Return to my view" undoes this too. "View as Site Owner", and any of the three outside a course, still open that role's live Dashboard editor as before.
+
 ## [v1.8.4] - 2026-12-16
 
 Nothing to do after upgrading.

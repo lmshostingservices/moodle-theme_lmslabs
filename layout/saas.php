@@ -192,11 +192,25 @@ if ($incourse && isloggedin() && !isguestuser()) {
     }
 }
 
-// View-as-role top-bar shortcut to the per-role Dashboard editor (classes/local/dashboarddefaults.php),
-// available everywhere, not just inside a course. Site Owners get three distinct live Dashboards here -
-// a Student, a Teacher and a Site Owner never need the same layout.
+// View-as-role top-bar shortcut. Inside a course, Student and Teacher switch your role in that course
+// and keep you on the page you're on - the same real role-switch (course/switchrole.php) the Student
+// View pill already uses, so "Return to my view" also undoes this. There is no course role to switch to
+// for Site Owner, and outside a course there is nothing to switch role in at all, so those cases fall
+// back to opening that role's live Dashboard editor (classes/local/dashboarddefaults.php) instead - its
+// original purpose. Site Owners get three distinct live Dashboards there - a Student, a Teacher and a
+// Site Owner never need the same layout.
 $viewasrole = null;
 if (isloggedin() && !isguestuser() && has_capability('theme/lmslabs:managedashboarddefaults', context_system::instance())) {
+    $courseswitchable = [];
+    if ($incourse) {
+        $viewascoursecontext = context_course::instance($course->id);
+        if (has_capability('moodle/role:switchroles', $viewascoursecontext)) {
+            $courseswitchable = get_switchable_roles($viewascoursecontext);
+        }
+    }
+    // Dashboard-template role => Moodle role archetype eligible to switch to in a course.
+    $viewasarchetypes = ['student' => 'student', 'teacher' => 'editingteacher'];
+
     $roles = [];
     foreach (\theme_lmslabs\local\dashboarddefaults::ROLES as $tabrole) {
         $roleicon = 'shield-check';
@@ -205,10 +219,29 @@ if (isloggedin() && !isguestuser() && has_capability('theme/lmslabs:managedashbo
         } else if ($tabrole === 'teacher') {
             $roleicon = 'users-round';
         }
+
+        $courseswitchurl = null;
+        if ($courseswitchable && isset($viewasarchetypes[$tabrole])) {
+            foreach (get_archetype_roles($viewasarchetypes[$tabrole]) as $archetyperole) {
+                if (isset($courseswitchable[$archetyperole->id])) {
+                    $courseswitchurl = (new moodle_url('/course/switchrole.php', [
+                        'id' => $course->id,
+                        'switchrole' => $archetyperole->id,
+                        'sesskey' => sesskey(),
+                        'returnurl' => $PAGE->url->out_as_local_url(false),
+                    ]))->out(false);
+                    break;
+                }
+            }
+        }
+
         $roles[] = [
             'role' => $tabrole,
             'label' => \theme_lmslabs\local\dashboarddefaults::role_label($tabrole),
-            'url' => (new moodle_url('/theme/lmslabs/dashboarddefaults.php', ['role' => $tabrole]))->out(false),
+            'url' => $courseswitchurl ?? (new moodle_url(
+                '/theme/lmslabs/dashboarddefaults.php',
+                ['role' => $tabrole]
+            ))->out(false),
             'icon' => icons::svg($roleicon),
         ];
     }
