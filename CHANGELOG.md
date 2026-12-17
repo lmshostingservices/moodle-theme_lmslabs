@@ -2,6 +2,17 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.8.6] - 2026-12-17
+
+Nothing to do after upgrading.
+
+### Fixed
+- "View as" no longer throws you onto the Dashboard editor. Every choice now keeps you on the page you're on:
+  - Inside a course, Student and Teacher switch your role in that course and reload the same page, and Site Owner switches you back to your own role, still on that page. You can go straight from Student to Teacher and back without returning to your own role first.
+  - The role you're currently viewing as is ticked.
+  - On the Dashboard and the Dashboard defaults page, the three choices still open that role's live Dashboard, since that is what the Dashboard looks like to them.
+  - Elsewhere outside a course, Moodle can only switch roles inside a course, so Student and Teacher are greyed out with "Works inside a course" instead of sending you somewhere else.
+
 ## [v1.8.5] - 2026-12-16
 
 Nothing to do after upgrading.
