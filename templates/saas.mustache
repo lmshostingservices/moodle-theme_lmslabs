@@ -187,7 +187,10 @@
                     <div class="ll-adm-menu ll-viewas-menu" hidden data-ll-viewas-menu role="menu">
                         <div class="ll-adm-group">
                             <div class="ll-um-title">{{#str}}viewas_help, theme_lmslabs{{/str}}</div>
-                            {{#roles}}<a role="menuitem" class="ll-um-item" href="{{url}}">{{{icon}}}<span>{{label}}</span></a>{{/roles}}
+                            {{#roles}}
+                            {{#url}}<a role="menuitem" class="ll-um-item{{#current}} is-active{{/current}}" href="{{url}}"{{#current}} aria-current="true"{{/current}}>{{{icon}}}<span>{{label}}</span>{{#current}}{{{i.check}}}{{/current}}</a>{{/url}}
+                            {{^url}}<span role="menuitem" class="ll-um-item is-disabled" aria-disabled="true" title="{{hint}}">{{{icon}}}<span>{{label}}<small class="ll-viewas-hint">{{hint}}</small></span></span>{{/url}}
+                            {{/roles}}
                         </div>
                     </div>
                 </div>

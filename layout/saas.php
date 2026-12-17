@@ -192,19 +192,36 @@ if ($incourse && isloggedin() && !isguestuser()) {
     }
 }
 
-// View-as-role top-bar shortcut. Inside a course, Student and Teacher switch your role in that course
-// and keep you on the page you're on - the same real role-switch (course/switchrole.php) the Student
-// View pill already uses, so "Return to my view" also undoes this. There is no course role to switch to
-// for Site Owner, and outside a course there is nothing to switch role in at all, so those cases fall
-// back to opening that role's live Dashboard editor (classes/local/dashboarddefaults.php) instead - its
-// original purpose. Site Owners get three distinct live Dashboards there - a Student, a Teacher and a
-// Site Owner never need the same layout.
+// View-as-role top-bar shortcut. Every choice keeps you on the page you're on.
+// - Inside a course, Student and Teacher really switch your role in that course (course/switchrole.php, the
+// same switch the Student View pill uses) and reload this page; Site Owner switches you back to your own
+// role and reloads this page too.
+// - On the Dashboard and the Dashboard defaults editor, "this page as a Student" is that role's live
+// Dashboard, so the three choices open that role's Dashboard editor (classes/local/dashboarddefaults.php).
+// - Anywhere else outside a course Moodle has no role to switch to (roles are switched per course), so
+// Student and Teacher are shown greyed out with a hint, rather than jumping you to another page, and
+// Site Owner (you, as you are) is marked as the current view.
 $viewasrole = null;
 if (isloggedin() && !isguestuser() && has_capability('theme/lmslabs:managedashboarddefaults', context_system::instance())) {
+    $herelocal = $PAGE->url->out_as_local_url(false);
+    $onadashboard = !$incourse && in_array(
+        $PAGE->url->get_path(false),
+        ['/my/', '/my/index.php', '/theme/lmslabs/dashboarddefaults.php'],
+        true
+    );
+    $currentdashrole = $PAGE->url->get_path(false) === '/theme/lmslabs/dashboarddefaults.php'
+        ? optional_param('role', 'student', PARAM_ALPHA) : '';
+
     $courseswitchable = [];
+    $switchedroleid = 0;
     if ($incourse) {
         $viewascoursecontext = context_course::instance($course->id);
-        if (has_capability('moodle/role:switchroles', $viewascoursecontext)) {
+        if (is_role_switched($course->id)) {
+            $switchedroleid = (int)($USER->access['rsw'][$viewascoursecontext->path] ?? 0);
+        }
+        // While switched you hold the switched role's capabilities, so Moodle can't list what you may switch
+        // to: offer the move anyway, and course/switchrole.php checks it once you are back in your own role.
+        if (!$switchedroleid && has_capability('moodle/role:switchroles', $viewascoursecontext)) {
             $courseswitchable = get_switchable_roles($viewascoursecontext);
         }
     }
@@ -220,28 +237,63 @@ if (isloggedin() && !isguestuser() && has_capability('theme/lmslabs:managedashbo
             $roleicon = 'users-round';
         }
 
-        $courseswitchurl = null;
-        if ($courseswitchable && isset($viewasarchetypes[$tabrole])) {
+        $url = null;
+        $current = false;
+        $hint = '';
+        if ($onadashboard) {
+            $url = (new moodle_url('/theme/lmslabs/dashboarddefaults.php', ['role' => $tabrole]))->out(false);
+            $current = $currentdashrole === $tabrole;
+        } else if ($tabrole === 'siteowner') {
+            if ($switchedroleid) {
+                $url = (new moodle_url('/course/switchrole.php', [
+                    'id' => $course->id,
+                    'switchrole' => 0,
+                    'sesskey' => sesskey(),
+                    'returnurl' => $herelocal,
+                ]))->out(false);
+            } else {
+                $current = true;
+                $url = $PAGE->url->out(false);
+            }
+        } else if ($incourse && isset($viewasarchetypes[$tabrole])) {
             foreach (get_archetype_roles($viewasarchetypes[$tabrole]) as $archetyperole) {
-                if (isset($courseswitchable[$archetyperole->id])) {
-                    $courseswitchurl = (new moodle_url('/course/switchrole.php', [
+                if ($switchedroleid === (int)$archetyperole->id) {
+                    $current = true;
+                    $url = $PAGE->url->out(false);
+                    break;
+                }
+                if ($switchedroleid || isset($courseswitchable[$archetyperole->id])) {
+                    $switchto = new moodle_url('/course/switchrole.php', [
                         'id' => $course->id,
                         'switchrole' => $archetyperole->id,
                         'sesskey' => sesskey(),
-                        'returnurl' => $PAGE->url->out_as_local_url(false),
-                    ]))->out(false);
+                        'returnurl' => $herelocal,
+                    ]);
+                    if ($switchedroleid) {
+                        // Already switched: a switched role can't switch again, so go back to your own role
+                        // first, then on to this one, and land back on this page.
+                        $switchto = new moodle_url('/course/switchrole.php', [
+                            'id' => $course->id,
+                            'switchrole' => 0,
+                            'sesskey' => sesskey(),
+                            'returnurl' => $switchto->out_as_local_url(false),
+                        ]);
+                    }
+                    $url = $switchto->out(false);
                     break;
                 }
             }
+        }
+        if ($url === null) {
+            $hint = get_string($incourse ? 'viewas_cantswitch' : 'viewas_needcourse', 'theme_lmslabs');
         }
 
         $roles[] = [
             'role' => $tabrole,
             'label' => \theme_lmslabs\local\dashboarddefaults::role_label($tabrole),
-            'url' => $courseswitchurl ?? (new moodle_url(
-                '/theme/lmslabs/dashboarddefaults.php',
-                ['role' => $tabrole]
-            ))->out(false),
+            'url' => $url,
+            'current' => $current,
+            'hint' => $hint,
             'icon' => icons::svg($roleicon),
         ];
     }
