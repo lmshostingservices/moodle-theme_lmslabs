@@ -48,7 +48,7 @@ $data = [
     'icon' => icons::svg('chart-pie'),
     'arrow' => icons::svg('arrow-up-right'),
     'mail' => icons::svg('mail'),
-    'url' => \theme_lmslabs\local\promo::LABS,
+    'url' => \theme_lmslabs\local\promo::MARKETPLACE,
     'support' => 'mailto:' . \theme_lmslabs\local\promo::SUPPORT,
     'features' => [
         ['icon' => icons::svg('layout-dashboard'), 'name' => get_string('beacon_stats', 'theme_lmslabs'),

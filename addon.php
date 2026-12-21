@@ -66,7 +66,7 @@ $data = [
     'name' => $name,
     'desc' => get_string("{$string}_desc", 'theme_lmslabs'),
     'where' => get_string('ad_where', 'theme_lmslabs', $menus[$group] ?? $menus['courses']),
-    'url' => promo::LABS,
+    'url' => promo::MARKETPLACE,
     'features' => $features,
     'quicklinks' => (bool)core_component::get_component_directory('block_aiplugin_nav'),
 ];

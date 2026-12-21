@@ -270,7 +270,7 @@ if ($ADMIN->fulltree) {
             'theme_lmslabs/showaddons',
             get_string('showaddons', 'theme_lmslabs'),
             get_string('showaddons_desc', 'theme_lmslabs'),
-            1
+            0
         )
     );
     $setting = new admin_setting_configcheckbox(

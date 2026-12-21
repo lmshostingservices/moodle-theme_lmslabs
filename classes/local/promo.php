@@ -26,6 +26,8 @@ namespace theme_lmslabs\local;
 class promo {
     /** LMS Labs website. */
     const LABS = 'https://lms-labs.com';
+    /** LMS Labs plugins on the Moodle Marketplace. */
+    const MARKETPLACE = 'https://marketplace.moodle.com/user/31';
     /** Hosting website. */
     const HOSTING = 'https://lmshostingservices.com';
     /** YouTube channel. */

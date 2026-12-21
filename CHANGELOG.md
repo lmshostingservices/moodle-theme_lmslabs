@@ -2,6 +2,14 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.8.7] - 2026-12-21
+
+Nothing to do after upgrading. Sites that already switched the add-ons menu on keep it.
+
+### Changed
+- The "LMS Labs add-ons" menu (plugins this site does not have yet) is now off by default. Switch it on in the theme's Hosting settings ("Show LMS Labs add-ons in the menu").
+- The add-on and Beacon Reports explainer pages now link to LMS Labs on the Moodle Marketplace instead of lms-labs.com.
+
 ## [v1.8.6] - 2026-12-17
 
 Nothing to do after upgrading.
