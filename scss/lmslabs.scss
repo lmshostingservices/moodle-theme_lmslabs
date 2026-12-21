@@ -1248,7 +1248,6 @@ body.ll-app,
 body.ll-login {
     color: var(--mds-text-default);
 
-
     // Buttons, fields, menus, alerts and badges follow the Moodle Design System: see scss/mds/_bridge.scss.
 
     .text-primary {
@@ -1581,8 +1580,6 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
 .footer-content-debugging:empty {
     display: none;
 }
-
-
 
 // ---------------------------------------------------------------------
 // Command search
@@ -14420,7 +14417,6 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     }
 }
 
-
 /* Course badges */
 .ll-cb-head {
     display: flex;
@@ -15326,7 +15322,6 @@ body.ll-app.ll-formatsync.aicourse-player-on #theme_boost-drawers-courseindex {
         padding-inline-end: 0;
     }
 }
-
 
 /* AI course format regions keep the format's own base size (16px / 1.5, as under Boost), so every
    rem and em measurement in the format renders at the size it was designed for. */
@@ -16430,7 +16425,6 @@ body.ll-app .ll-main .trainingmatrix-container .tm-header {
 .path-local-aiquizremedial #region-main {
     padding-top: 14px;
 }
-
 
 // LMS Labs plugin tool pages (Cohort branding, Training matrix, Recertification...): plain Moodle tables
 // use the full content width and sit in the same soft card as the theme's own tables, so they never
