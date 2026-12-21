@@ -761,7 +761,7 @@ class nav {
      * The add-ons the site does not have yet, as one quiet group for site admins.
      */
     protected function add_missing_group(): void {
-        if (!is_siteadmin() || get_config('theme_lmslabs', 'showaddons') === '0' || !$this->missing) {
+        if (!is_siteadmin() || empty(get_config('theme_lmslabs', 'showaddons')) || !$this->missing) {
             return;
         }
         $items = [];
