@@ -29,6 +29,5 @@
  */
 function xmldb_theme_lmslabs_install() {
     \theme_lmslabs\local\siteowner::ensure_role();
-    \theme_lmslabs\local\aiformat::apply();
     return true;
 }

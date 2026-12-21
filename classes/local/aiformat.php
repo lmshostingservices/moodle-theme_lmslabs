@@ -31,13 +31,12 @@ class aiformat {
     const FORMAT = 'aicourse';
 
     /**
-     * Whether the theme should put every course on the AI course format.
+     * Whether the administrator chose the AI course format for new courses. Off unless switched on.
      *
      * @return bool
      */
     public static function enabled(): bool {
-        $value = get_config('theme_lmslabs', 'useaiformat');
-        return ($value === false || (int)$value === 1) && self::installed();
+        return (int)get_config('theme_lmslabs', 'useaiformat') === 1 && self::installed();
     }
 
     /**
@@ -52,75 +51,52 @@ class aiformat {
     }
 
     /**
-     * Make the AI course format the default and move every existing course onto it.
+     * Make the AI course format the default for new courses. Existing courses are not touched.
+     */
+    public static function set_default(): void {
+        if (!self::enabled()) {
+            return;
+        }
+        set_config('format', self::FORMAT, 'moodlecourse');
+        set_config('defaultplayerindex', 1, 'format_' . self::FORMAT);
+    }
+
+    /**
+     * Courses that are not on the AI course format yet.
+     *
+     * @return int
+     */
+    public static function count_other(): int {
+        global $DB;
+        return $DB->count_records_select('course', 'id <> :site AND format <> :f', ['site' => SITEID, 'f' => self::FORMAT]);
+    }
+
+    /**
+     * Move every existing course onto the AI course format. Only run when an administrator confirms it.
+     *
+     * Uses the course API (update_course), so events, caches and format options are handled by Moodle.
      *
      * @return int number of courses moved
      */
-    public static function apply(): int {
+    public static function convert_existing(): int {
         global $DB, $CFG;
         if (!self::enabled()) {
             return 0;
         }
-        set_config('format', self::FORMAT, 'moodlecourse');
-        // The player course index ("fancy" index with progress) is on by default, and courses that were
-        // explicitly set to the plain index follow the site default from now on.
-        set_config('defaultplayerindex', 1, 'format_' . self::FORMAT);
-        set_config('forceplayerindex', 1, 'format_' . self::FORMAT);
+        require_once($CFG->dirroot . '/course/lib.php');
         $moved = 0;
         $ids = $DB->get_fieldset_select('course', 'id', 'id <> :site AND format <> :f', ['site' => SITEID, 'f' => self::FORMAT]);
         foreach ($ids as $id) {
-            $moved += self::convert((int)$id) ? 1 : 0;
+            update_course((object)['id' => (int)$id, 'format' => self::FORMAT]);
+            $moved++;
         }
-        $DB->set_field_select(
-            'course_format_options',
-            'value',
-            -1,
-            "format = :f AND name = 'playerindex' AND value = '0'",
-            ['f' => self::FORMAT]
-        );
-        if ($moved || $ids) {
-            require_once($CFG->dirroot . '/course/lib.php');
-            rebuild_course_cache(0, true);
-        }
-        set_config('aiformatapplied', 1, 'theme_lmslabs');
         return $moved;
     }
 
     /**
-     * Move one course onto the AI course format.
-     *
-     * @param int $courseid
-     * @return bool true when it changed
-     */
-    public static function convert(int $courseid): bool {
-        global $DB, $CFG;
-        if ($courseid == SITEID || !self::enabled()) {
-            return false;
-        }
-        $format = $DB->get_field('course', 'format', ['id' => $courseid]);
-        if ($format === false || $format === self::FORMAT) {
-            return false;
-        }
-        $DB->set_field('course', 'format', self::FORMAT, ['id' => $courseid]);
-        require_once($CFG->dirroot . '/course/lib.php');
-        rebuild_course_cache($courseid, true);
-        return true;
-    }
-
-    /**
-     * Run once after the format turns up on a site that already had the theme.
-     */
-    public static function apply_if_pending(): void {
-        if (!get_config('theme_lmslabs', 'aiformatapplied') && self::enabled()) {
-            self::apply();
-        }
-    }
-
-    /**
-     * Setting callback.
+     * Setting callback: switching it on only changes the default for new courses.
      */
     public static function setting_updated(): void {
-        set_config('aiformatapplied', 0, 'theme_lmslabs');
-        self::apply();
+        self::set_default();
     }
 }

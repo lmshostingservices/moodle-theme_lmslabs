@@ -1,3 +1,18 @@
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 /**
  * Course badges: create, switch on or off, award by hand.
  *
@@ -23,7 +38,11 @@
         var send = function(body) {
             body.set('courseid', root.getAttribute('data-course'));
             body.set('sesskey', root.getAttribute('data-sesskey'));
-            return fetch(root.getAttribute('data-ajax'), {method: 'POST', body: body, credentials: 'same-origin'})
+            // Creating a badge uploads its picture, so it is a form post; everything else is a web service.
+            var request = body.get('action') === 'create'
+                ? fetch(root.getAttribute('data-ajax'), {method: 'POST', body: body, credentials: 'same-origin'})
+                : window.LLApi.call('badges', body);
+            return request
                 .then(function(r) {
                     return r.json();
                 }).then(function(r) {

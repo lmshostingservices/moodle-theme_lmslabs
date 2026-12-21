@@ -98,8 +98,6 @@ class nav {
     const POPULAR = ['adduser', 'users', 'uploadusers', 'bulkusers', 'addcohort', 'cohorts', 'managecourses', 'addcourse',
         'uploadcourses', 'restoresite', 'programs', 'installaddon', 'adminnotifs', 'themesettings', 'purge'];
 
-    /** @var array add-ons that are not installed, collected while the menu is built */
-    protected $missing = [];
 
     /** @var moodle_page */
     protected $page;
@@ -358,7 +356,6 @@ class nav {
     public function catalogue(): array {
         global $CFG;
         $this->groups = [];
-        $this->missing = [];
         if (!isloggedin() || isguestuser()) {
             return [];
         }
@@ -412,10 +409,6 @@ class nav {
 
         $flat = [];
         foreach ($this->groups as $group) {
-            // Add-ons the site does not have are adverts, not destinations.
-            if ($group['key'] === 'addons') {
-                continue;
-            }
             $incourse = in_array($group['key'], ['course', 'coursereuse'], true);
             foreach ($group['items'] as $item) {
                 $list = $item['haschildren'] ? $item['children'] : [$item];
@@ -435,7 +428,6 @@ class nav {
             }
         }
         $this->groups = [];
-        $this->missing = [];
 
         // Popular admin tasks come first, for whoever can open them.
         $sys = context_system::instance();
@@ -687,8 +679,7 @@ class nav {
 
 
     /**
-     * Menu items for the add-ons that belong to a group. Installed ones are real links; missing ones are collected
-     * for the "LMS Labs add-ons" group, which only site admins see.
+     * Menu items for the installed add-ons that belong to a group. Plugins that are not installed are left out.
      *
      * @param string $group users, courses, training or admintools
      * @return array
@@ -700,7 +691,6 @@ class nav {
                 continue;
             }
             if (!\core_component::get_component_directory($component)) {
-                $this->missing[] = [$key, $string, $icon];
                 continue;
             }
             if (!get_capability_info($cap)) {
@@ -755,26 +745,6 @@ class nav {
             $out[] = $this->item('addon_' . $key, $label, $path, $params, $icon, $cap);
         }
         return $out;
-    }
-
-    /**
-     * The add-ons the site does not have yet, as one quiet group for site admins.
-     */
-    protected function add_missing_group(): void {
-        if (!is_siteadmin() || empty(get_config('theme_lmslabs', 'showaddons')) || !$this->missing) {
-            return;
-        }
-        $items = [];
-        foreach ($this->missing as [$key, $string, $icon]) {
-            $item = $this->item('addonmissing_' . $key, self::str($string), '/theme/lmslabs/addon.php', ['plugin' => $key], $icon);
-            $item['tag'] = self::str('ad_tag');
-            $item['hint'] = get_string('ad_hint', 'theme_lmslabs', self::str($string));
-            $item['addon'] = true;
-            $items[] = $item;
-        }
-        $this->group('addons', self::str('ad_group'), $items);
-        $last = count($this->groups) - 1;
-        $this->groups[$last]['startclosed'] = true;
     }
 
     /**
@@ -883,17 +853,15 @@ class nav {
 
         $this->group('training', self::str('ad_traininggroup'), $this->addon_items('training'));
 
-        // Beacon Reports (LMS Labs). Without it, the links explain what's missing.
+        // Beacon Reports (LMS Labs), only when it is installed.
         $installed = (bool)\core_component::get_component_directory('local_beacon');
         $caps = ['moodle/site:viewreports', 'theme/lmslabs:managebrand'];
         $children = [];
-        foreach (self::BEACON_VIEWS as $view => [$string, $path, $params, $icon]) {
+        foreach ($installed ? self::BEACON_VIEWS : [] as $view => [$string, $path, $params, $icon]) {
             // Report Studio arrived in Beacon 2.14; skip it on older installs.
-            if ($installed && $view === 'studio' && !file_exists($CFG->dirroot . '/local/beacon/studio.php')) {
+            if ($view === 'studio' && !file_exists($CFG->dirroot . '/local/beacon/studio.php')) {
                 continue;
             }
-            // Without Beacon, each link opens a page explaining what's missing.
-            [$path, $params] = $installed ? [$path, $params] : ['/theme/lmslabs/beacon.php', ['view' => $view]];
             $children[] = $this->item('beacon' . $view, self::str($string), $path, $params, $icon, $caps);
         }
         $children = array_values(array_filter($children));
@@ -955,7 +923,6 @@ class nav {
             $brand
         );
         $this->group('admintools', self::str('admintools'), $tools);
-        $this->add_missing_group();
 
         $this->group(
             'site',

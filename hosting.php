@@ -36,8 +36,24 @@ $PAGE->set_pagelayout('admin');
 $PAGE->set_title(get_string('hostingsettings', 'theme_lmslabs'));
 $PAGE->set_heading(get_string('hostingsettings', 'theme_lmslabs'));
 
+// Moving existing courses onto the AI course format happens only when an administrator asks and confirms.
+$convert = optional_param('convert', '', PARAM_ALPHA);
+if ($convert === 'confirm' && confirm_sesskey() && \theme_lmslabs\local\aiformat::enabled()) {
+    $moved = \theme_lmslabs\local\aiformat::convert_existing();
+    redirect($url, get_string('hs_converted', 'theme_lmslabs', $moved), null, \core\output\notification::NOTIFY_SUCCESS);
+}
+if ($convert === 'ask' && \theme_lmslabs\local\aiformat::enabled()) {
+    echo $OUTPUT->header();
+    echo $OUTPUT->confirm(
+        get_string('hs_convert_confirm', 'theme_lmslabs', \theme_lmslabs\local\aiformat::count_other()),
+        new moodle_url($url, ['convert' => 'confirm', 'sesskey' => sesskey()]),
+        $url
+    );
+    echo $OUTPUT->footer();
+    die;
+}
+
 if (data_submitted() && confirm_sesskey()) {
-    set_config('showpromo', optional_param('showpromo', 0, PARAM_BOOL) ? 1 : 0, 'theme_lmslabs');
     $ai = optional_param('useaiformat', 0, PARAM_BOOL) ? 1 : 0;
     $changed = (int)get_config('theme_lmslabs', 'useaiformat') !== $ai;
     set_config('useaiformat', $ai, 'theme_lmslabs');
@@ -52,8 +68,9 @@ $ai = get_config('theme_lmslabs', 'useaiformat');
 $data = [
     'action' => $url->out(false),
     'sesskey' => sesskey(),
-    'showpromo' => (bool)get_config('theme_lmslabs', 'showpromo'),
-    'useaiformat' => $ai === false ? true : (bool)$ai,
+    'useaiformat' => (int)$ai === 1,
+    'canconvert' => \theme_lmslabs\local\aiformat::enabled() && \theme_lmslabs\local\aiformat::count_other() > 0,
+    'converturl' => (new moodle_url($url, ['convert' => 'ask']))->out(false),
     'classicurl' => \theme_lmslabs\local\router::classic('/admin/settings.php', ['section' => 'themesettinglmslabshosting']),
     'i' => ['server' => icons::svg('server'), 'check' => icons::svg('check')],
 ];

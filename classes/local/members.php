@@ -80,18 +80,41 @@ class members {
      * @param string $q
      * @return array [sql, params]
      */
-    protected static function search_sql(string $q): array {
+    protected function search_sql(string $q): array {
         global $DB;
         $q = trim($q);
         if ($q === '') {
             return ['', []];
         }
-        $full = $DB->sql_fullname('u.firstname', 'u.lastname');
-        $like1 = $DB->sql_like($full, ':q1', false, false);
-        $like2 = $DB->sql_like('u.email', ':q2', false, false);
-        $like3 = $DB->sql_like('u.idnumber', ':q3', false, false);
         $param = '%' . $DB->sql_like_escape($q) . '%';
-        return [" AND ($like1 OR $like2 OR $like3)", ['q1' => $param, 'q2' => $param, 'q3' => $param]];
+        $full = $DB->sql_fullname('u.firstname', 'u.lastname');
+        $where = [$DB->sql_like($full, ':q1', false, false)];
+        $params = ['q1' => $param];
+        // Email and ID number are only searched when the viewer may see them in this context.
+        $identity = $this->identity();
+        if (in_array('email', $identity)) {
+            $where[] = $DB->sql_like('u.email', ':q2', false, false);
+            $params['q2'] = $param;
+        }
+        if (in_array('idnumber', $identity)) {
+            $where[] = $DB->sql_like('u.idnumber', ':q3', false, false);
+            $params['q3'] = $param;
+        }
+        return [' AND (' . implode(' OR ', $where) . ')', $params];
+    }
+
+    /**
+     * Identity fields the current user may see here (Moodle's showuseridentity and viewuseridentity rules).
+     *
+     * @return string[]
+     */
+    protected function identity(): array {
+        static $cache = [];
+        $key = $this->context->id;
+        if (!isset($cache[$key])) {
+            $cache[$key] = \core_user\fields::get_identity_fields($this->context, false);
+        }
+        return $cache[$key];
     }
 
     /**
@@ -100,10 +123,11 @@ class members {
      * @param \stdClass $u
      * @return array
      */
-    protected static function shape(\stdClass $u): array {
+    protected function shape(\stdClass $u): array {
         $name = fullname($u);
         $initials = \core_text::strtoupper(\core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1));
-        return ['id' => (int)$u->id, 'name' => $name, 'email' => $u->email, 'initials' => $initials,
+        $email = in_array('email', $this->identity()) ? $u->email : '';
+        return ['id' => (int)$u->id, 'name' => $name, 'email' => $email, 'initials' => $initials,
             'tint' => $u->id % 6];
     }
 
@@ -115,7 +139,7 @@ class members {
      */
     public function members(string $q = ''): array {
         global $DB;
-        [$search, $params] = self::search_sql($q);
+        [$search, $params] = $this->search_sql($q);
         $fields = 'u.id, u.firstname, u.lastname, u.email, ' . implode(
             ', ',
             array_map(function ($f) {
@@ -131,7 +155,7 @@ class members {
         $params['id'] = $this->record->id;
         $total = $DB->count_records_sql("SELECT COUNT(1) $from $search", $params);
         $users = $DB->get_records_sql("SELECT $fields $from $search ORDER BY u.lastname, u.firstname", $params, 0, self::LIMIT);
-        return ['users' => array_values(array_map([self::class, 'shape'], $users)), 'total' => $total];
+        return ['users' => array_values(array_map([$this, 'shape'], $users)), 'total' => $total];
     }
 
     /**
@@ -142,7 +166,7 @@ class members {
      */
     public function candidates(string $q = ''): array {
         global $DB, $CFG;
-        [$search, $params] = self::search_sql($q);
+        [$search, $params] = $this->search_sql($q);
         $namefields = \core_user\fields::get_name_fields();
         $fields = implode(
             ', ',
@@ -167,7 +191,7 @@ class members {
         $params['id'] = $this->record->id;
         $total = $DB->count_records_sql("SELECT COUNT(1) $from $search", $params);
         $users = $DB->get_records_sql("SELECT $fields $from $search ORDER BY u.lastname, u.firstname", $params, 0, self::LIMIT);
-        return ['users' => array_values(array_map([self::class, 'shape'], $users)), 'total' => $total];
+        return ['users' => array_values(array_map([$this, 'shape'], $users)), 'total' => $total];
     }
 
     /**

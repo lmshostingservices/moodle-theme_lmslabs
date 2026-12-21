@@ -219,6 +219,7 @@ class overrides {
         if (!$values) {
             throw new \invalid_parameter_exception(get_string('ov_nothing', 'theme_lmslabs'));
         }
+        self::check_targets($cm, $userids, $groupid);
         $targets = $groupid ? [['groupid' => $groupid]] : array_map(function ($u) {
             return ['userid' => (int)$u];
         }, $userids);
@@ -244,6 +245,37 @@ class overrides {
             $n++;
         }
         return $n;
+    }
+
+    /**
+     * Refuse overrides for people or groups outside this activity, or outside the teacher's own groups.
+     *
+     * @param cm_info $cm
+     * @param int[] $userids
+     * @param int $groupid
+     * @throws \invalid_parameter_exception
+     */
+    public static function check_targets(cm_info $cm, array $userids, int $groupid): void {
+        global $USER;
+        $course = $cm->get_course();
+        $allgroups = has_capability('moodle/site:accessallgroups', $cm->context);
+        $separate = groups_get_activity_groupmode($cm, $course) == SEPARATEGROUPS && !$allgroups;
+        $mine = $separate ? array_map('intval', array_keys(groups_get_all_groups($course->id, $USER->id))) : null;
+        if ($groupid) {
+            $group = groups_get_group($groupid);
+            if (!$group || (int)$group->courseid !== (int)$course->id || ($mine !== null && !in_array($groupid, $mine))) {
+                throw new \invalid_parameter_exception('Group not allowed');
+            }
+            return;
+        }
+        foreach ($userids as $uid) {
+            if (!is_enrolled($cm->context, $uid, 'mod/' . $cm->modname . ':view', true)) {
+                throw new \invalid_parameter_exception('User not allowed');
+            }
+            if ($mine !== null && !array_intersect($mine, array_keys(groups_get_all_groups($course->id, $uid)))) {
+                throw new \invalid_parameter_exception('User not allowed');
+            }
+        }
     }
 
     /**
@@ -305,8 +337,17 @@ class overrides {
      * @param int[] $ids
      */
     public static function delete(cm_info $cm, array $ids): void {
-        global $CFG;
+        global $CFG, $DB;
         $inst = self::instance($cm);
+        // Only overrides of this activity.
+        $table = $cm->modname === 'quiz' ? 'quiz_overrides' : 'assign_overrides';
+        $key = $cm->modname === 'quiz' ? 'quiz' : 'assignid';
+        $ids = array_values(array_filter($ids, function ($id) use ($DB, $table, $key, $inst) {
+            return $DB->record_exists($table, ['id' => $id, $key => $inst->id]);
+        }));
+        if (!$ids) {
+            return;
+        }
         if ($cm->modname === 'quiz') {
             (new \mod_quiz\local\override_manager($inst, $cm->context))->delete_overrides_by_id($ids);
             return;

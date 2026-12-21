@@ -29,6 +29,11 @@ class observer {
     /** @var array notification ids already forwarded in this request */
     protected static $forwarded = [];
 
+    /** Core notification types that hold nothing sensitive and may be copied to Site Owners. */
+    const SAFE_NOTIFICATIONS = [
+        'moodle' => ['availableupdate', 'backup', 'asyncbackupnotification', 'courserequested'],
+    ];
+
     /**
      * Copy notifications sent to a site administrator on to every Site Owner by email.
      *
@@ -36,7 +41,8 @@ class observer {
      */
     public static function notification_sent(\core\event\notification_sent $event): void {
         global $DB;
-        if (get_config('theme_lmslabs', 'forwardadminmail') === '0') {
+        // Opt-in: only when a site administrator switched it on.
+        if ((int)get_config('theme_lmslabs', 'forwardadminmail') !== 1) {
             return;
         }
         $recipientid = (int)$event->relateduserid;
@@ -44,7 +50,7 @@ class observer {
             return;
         }
         $notification = $DB->get_record('notifications', ['id' => $event->objectid]);
-        if (!$notification) {
+        if (!$notification || !in_array($notification->eventtype, self::SAFE_NOTIFICATIONS[$notification->component] ?? [], true)) {
             return;
         }
         // The same notice usually goes to every admin; send each Site Owner one copy.
@@ -85,28 +91,7 @@ class observer {
             $SESSION->theme = 'boost';
             $SESSION->theme_lmslabs_boostview = 1;
         }
-        if (is_siteadmin($userid)) {
-            \theme_lmslabs\local\aiformat::apply_if_pending();
-        }
         \theme_lmslabs\local\dashboarddefaults::apply_if_first_visit($userid);
-    }
-
-    /**
-     * New courses use the AI course format.
-     *
-     * @param \core\event\course_created $event
-     */
-    public static function course_created(\core\event\course_created $event): void {
-        \theme_lmslabs\local\aiformat::convert((int)$event->courseid);
-    }
-
-    /**
-     * Restored courses use the AI course format.
-     *
-     * @param \core\event\course_restored $event
-     */
-    public static function course_restored(\core\event\course_restored $event): void {
-        \theme_lmslabs\local\aiformat::convert((int)$event->courseid);
     }
 
     /**

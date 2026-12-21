@@ -169,6 +169,11 @@ if (data_submitted() && confirm_sesskey()) {
             $errors['enddate'] = get_string('enddatebeforestartdate', 'error');
         }
     }
+    $hasimage = !empty($_FILES['image']['tmp_name']);
+    $imagecourse = $editcourse ? $editcourse->id : SITEID;
+    if ($hasimage && !\theme_lmslabs\local\courseimage::valid_upload($imagecourse, $_FILES['image'])) {
+        $errors['image'] = get_string('ci_badfile', 'theme_lmslabs');
+    }
     if (!$errors && $editcourse) {
         $summary = $editcourse->summary;
         if ($posted['summary'] !== trim(html_to_text($editcourse->summary, 0, false))) {
@@ -191,6 +196,24 @@ if (data_submitted() && confirm_sesskey()) {
             'showactivitydates' => $switches['activitydates'],
             'lang' => $posted['lang'],
         ];
+        // Each field changes only if this user holds Moodle's own capability for it, as on the core course form.
+        $guards = [
+            'fullname' => 'moodle/course:changefullname',
+            'shortname' => 'moodle/course:changeshortname',
+            'category' => 'moodle/course:changecategory',
+            'idnumber' => 'moodle/course:changeidnumber',
+            'summary' => 'moodle/course:changesummary',
+            'visible' => 'moodle/course:visibility',
+            'lang' => 'moodle/course:setforcedlanguage',
+        ];
+        foreach ($guards as $field => $cap) {
+            if (!has_capability($cap, $coursecontext)) {
+                $update->$field = $editcourse->$field;
+            }
+        }
+        if (!has_capability('moodle/course:changecategory', context_coursecat::instance($update->category))) {
+            $update->category = $editcourse->category;
+        }
         update_course($update);
         if ($aifopts) {
             $fopt = new stdClass();
@@ -199,10 +222,11 @@ if (data_submitted() && confirm_sesskey()) {
             }
             course_get_format($editcourse->id)->update_course_format_options($fopt);
         }
-        if (!empty($_FILES['image']['tmp_name']) && is_uploaded_file($_FILES['image']['tmp_name'])) {
-            \theme_lmslabs\local\courseimage::store($editcourse->id, $_FILES['image']['tmp_name'], $_FILES['image']['name']);
+        if ($hasimage) {
+            // Checked above: a real web image within the course's upload limit.
+            \theme_lmslabs\local\courseimage::store_upload($editcourse->id, $_FILES['image']);
         }
-        if (enrol_is_enabled('self')) {
+        if (enrol_is_enabled('self') && has_capability('enrol/self:config', $coursecontext)) {
             $self = enrol_get_plugin('self');
             $instance = $DB->get_record('enrol', ['courseid' => $editcourse->id, 'enrol' => 'self'], '*', IGNORE_MULTIPLE);
             if ($switches['selfenrol'] && !$instance) {
@@ -244,9 +268,9 @@ if (data_submitted() && confirm_sesskey()) {
         $context = context_course::instance($course->id);
 
         // Course image.
-        if (!empty($_FILES['image']['tmp_name']) && is_uploaded_file($_FILES['image']['tmp_name'])) {
+        if ($hasimage) {
             $name = clean_filename($_FILES['image']['name']);
-            if (file_mimetype_in_typegroup(mimeinfo('type', $name), 'web_image')) {
+            if (\theme_lmslabs\local\courseimage::valid_upload($course->id, $_FILES['image'])) {
                 get_file_storage()->create_file_from_pathname([
                     'contextid' => $context->id, 'component' => 'course', 'filearea' => 'overviewfiles',
                     'itemid' => 0, 'filepath' => '/', 'filename' => $name,
@@ -255,7 +279,7 @@ if (data_submitted() && confirm_sesskey()) {
         }
 
         // Self enrolment on or off.
-        if ($switches['selfenrol'] && enrol_is_enabled('self')) {
+        if ($switches['selfenrol'] && enrol_is_enabled('self') && has_capability('enrol/self:config', $context)) {
             $self = enrol_get_plugin('self');
             $instance = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'self'], '*', IGNORE_MULTIPLE);
             if ($instance) {
@@ -265,14 +289,9 @@ if (data_submitted() && confirm_sesskey()) {
             }
         }
 
-        // The creator teaches the course they just made, if they couldn't otherwise see it.
-        if (!is_enrolled($context) && !has_capability('moodle/course:view', $context)) {
-            $manual = enrol_get_plugin('manual');
-            $instance = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'manual'], '*', IGNORE_MULTIPLE);
-            $teacher = $DB->get_record('role', ['shortname' => 'editingteacher']);
-            if ($manual && $instance && $teacher) {
-                $manual->enrol_user($instance, $USER->id, $teacher->id);
-            }
+        // Same as Moodle's own course form: the site's "Creators' role in new courses", or nothing when unset.
+        if (!empty($CFG->creatornewroleid) && !is_enrolled($context) && !has_capability('moodle/course:view', $context)) {
+            enrol_try_internal_enrol($course->id, $USER->id, $CFG->creatornewroleid);
         }
 
         // Remember everything except the names for next time.

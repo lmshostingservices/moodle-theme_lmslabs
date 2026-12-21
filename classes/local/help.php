@@ -76,6 +76,21 @@ class help {
     }
 
     /**
+     * Is the plugin a help link points to installed? Guides for other plugins only show when it is.
+     *
+     * @param string $url site-relative link
+     * @return bool
+     */
+    protected static function plugin_installed(string $url): bool {
+        if (!preg_match('~^/(local|admin/tool|enrol|blocks|mod|report)/([a-z0-9_]+)/~', $url, $m)) {
+            return true;
+        }
+        $types = ['local' => 'local', 'admin/tool' => 'tool', 'enrol' => 'enrol', 'blocks' => 'block', 'mod' => 'mod',
+            'report' => 'report'];
+        return (bool)\core_component::get_component_directory($types[$m[1]] . '_' . $m[2]);
+    }
+
+    /**
      * Help centre articles: the video-aligned guides when present, otherwise the built-in topics.
      *
      * @return array
@@ -85,6 +100,9 @@ class help {
         if ($g = self::guides()) {
             $items = [];
             foreach ($g['guides'] as $x) {
+                if (!self::plugin_installed($x['url'])) {
+                    continue;
+                }
                 $shot = '/theme/lmslabs/pix/help/' . $x['shot'] . '.jpg';
                 $pins = [];
                 foreach ($x['pins'] as $p) {
@@ -269,14 +287,13 @@ class help {
                 'You only see learners enrolled in your own courses. Site administrators see everyone.',
                 '/local/trainingmatrix/index.php', 'training matrix pathways compliance expiry overdue sign off staff report'],
             ['addons', 'Admin', 'admin', 'puzzle',
-                'LMS Labs add-ons in the left menu',
-                'Every installed LMS Labs plugin sits in the left menu, grouped by what it does.',
+                'Other plugins in the left menu',
+                'Supported plugins installed on this site sit in the left menu, grouped by what they do.',
                 ['Group management, Course availability, Recertification, Auto-suspend and Course prerequisites sit under Courses.',
                  'Training matrix, Training pathways and Evidence export sit under Training.',
-                 'Plugins you have not installed appear once, under LMS Labs add-ons, with a short description.',
-                 'Hide that group in Theme settings if you do not want it.'],
-                'Some plugins need an unlock from lms-labs.com before they work.',
-                '/theme/lmslabs/addon.php', 'plugins add-ons lms labs menu group management recertification training unlock'],
+                 'A plugin that is not installed does not appear in the menu.'],
+                'Each link only shows for people who hold that plugin\'s own permission.',
+                '/admin/plugins.php', 'plugins add-ons menu group management recertification training'],
             ['setup', 'Admin', 'admin', 'sparkles',
                 'Get started checklist',
                 'Seven steps to a finished site, ticked off as you go.',
@@ -485,7 +502,7 @@ class help {
                      'course, and Beacon draws the chart and table. It uses no AI.'],
                 'Every Beacon number, including Report Studio, comes from curated read-only queries, so it is grain-correct ' .
                     'and ready to trust.',
-                '/theme/lmslabs/beacon.php', 'beacon reports analytics progress completion marking queue funding audit ' .
+                '/local/beacon/index.php', 'beacon reports analytics progress completion marking queue funding audit ' .
                     'export csv pdf filter dashboard studio plain ' .
                     'english tutorial full'],
             ['tut_beacon_schedule', 'Full tutorials', 'admin', 'mail',
@@ -502,7 +519,7 @@ class help {
                  'Open My reports to see your own saved views and schedules in one place.',
                  'Change or delete a schedule at any time from the same screen.'],
                 'Make sure your Moodle outgoing email works first. Send a test from Site administration if unsure.',
-                '/theme/lmslabs/beacon.php', 'beacon schedule email deliveries weekly report recipients csv pdf automatic'],
+                '/local/beacon/index.php', 'beacon schedule email deliveries weekly report recipients csv pdf automatic'],
             ['tut_newsite', 'Full tutorials', 'admin', 'sparkles',
                 'Set up a new site in about 15 minutes',
                 'The fastest route from an empty Moodle to a branded site with people, courses and programs.',
@@ -525,6 +542,9 @@ class help {
         $allpins = json_decode((string) @file_get_contents($CFG->dirroot . '/theme/lmslabs/pix/help/pins.json'), true) ?: [];
         $items = [];
         foreach ($rows as [$key, $topic, $aud, $icon, $title, $summary, $steps, $tip, $url, $keywords]) {
+            if (!self::plugin_installed($url)) {
+                continue;
+            }
             $shot = '/theme/lmslabs/pix/help/' . $key . '.jpg';
             $pins = [];
             foreach (($allpins[$key] ?? []) as $p) {

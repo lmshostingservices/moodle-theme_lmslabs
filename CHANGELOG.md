@@ -2,6 +2,33 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.0] - 2026-12-21
+
+Fixes from the Moodle Marketplace review. Nothing to do after upgrading, but read the changes to defaults below.
+
+### Removed
+- The LMS Labs footer bar, the "LMS Labs add-ons" menu and its explainer pages, and the Beacon Reports explainer page. Menu links to other plugins only appear when that plugin is installed. Their settings are deleted on upgrade.
+- The YouTube link in the help centre. Help guides for other plugins only show when that plugin is installed.
+
+### Security
+- People page bulk messaging needs moodle/site:sendmessage and moodle/course:bulkmessaging, and respects each person's messaging privacy.
+- The Participants page respects separate groups, email identity settings, hidden last access and the report/progress capabilities. Learners no longer see other people's emails or progress.
+- Bulk enrol only offers roles the teacher may assign in that course.
+- The course edit page checks Moodle's capability for each field (names, category, ID number, summary, visibility, language, self enrolment). Course images are checked as real images within the upload limit.
+- The outgoing mail server settings are for site administrators only.
+- The message panel, member search, badge pages and teacher bios only show details the viewer may see.
+- Activity overrides only target groups and learners in the teacher's own groups and in that activity.
+- Course backup clean-up only deletes course backups.
+
+### Changed
+- All ajax pages are now Moodle web services (db/services.php) called through core/ajax.
+- Site Owners use the theme's own role (lmslabssiteowner). An existing "siteowner" role is only adopted if it already has the theme's capability.
+- Copying admin notices to Site Owners is now opt-in and only covers safe notice types; it is switched off on upgrade.
+- The AI course format is opt-in. Existing courses are no longer converted automatically: site administrators can convert them from the Hosting provider page after a confirmation.
+- Course creators are only enrolled in their new course when a creator role is configured.
+- Privacy export covers every user preference the theme stores.
+- Missing strings, GPL headers on JavaScript files.
+
 ## [v1.8.7] - 2026-12-21
 
 Nothing to do after upgrading. Sites that already switched the add-ons menu on keep it.

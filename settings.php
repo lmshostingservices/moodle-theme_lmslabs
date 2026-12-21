@@ -161,85 +161,88 @@ if ($ADMIN->fulltree) {
             PARAM_NOTAGS
         )
     );
-    $settings->add(
-        new admin_setting_configcheckbox(
-            'theme_lmslabs/forwardadminmail',
-            get_string('forwardadminmail', 'theme_lmslabs'),
-            get_string('forwardadminmail_desc', 'theme_lmslabs'),
-            1
-        )
-    );
 
-    // Outgoing email (SMTP). These write to Moodle's own core settings, so there is one source of truth.
-    $testurl = new moodle_url('/admin/testoutgoingmailconf.php');
-    $settings->add(
-        new admin_setting_heading(
-            'theme_lmslabs/smtpheading',
-            get_string('smtpheading', 'theme_lmslabs'),
-            get_string('smtpheading_desc', 'theme_lmslabs', $testurl->out(false))
-        )
-    );
-    $settings->add(
-        new \theme_lmslabs\admin\coresetting(
-            'smtphosts',
-            new lang_string('smtphosts', 'admin'),
-            new lang_string('configsmtphosts', 'admin'),
-            'smtphosts'
-        )
-    );
-    $settings->add(
-        new \theme_lmslabs\admin\coreselect(
-            'smtpsecure',
-            new lang_string('smtpsecure', 'admin'),
-            new lang_string('configsmtpsecure', 'admin'),
-            'smtpsecure',
-            '',
-            ['' => new lang_string('none', 'admin'), 'ssl' => 'SSL', 'tls' => 'TLS']
-        )
-    );
-    $settings->add(
-        new \theme_lmslabs\admin\coreselect(
-            'smtpauthtype',
-            new lang_string('smtpauthtype', 'admin'),
-            new lang_string('configsmtpauthtype', 'admin'),
-            'smtpauthtype',
-            'LOGIN',
-            ['LOGIN' => 'LOGIN', 'PLAIN' => 'PLAIN', 'NTLM' => 'NTLM', 'CRAM-MD5' => 'CRAM-MD5']
-        )
-    );
-    $settings->add(
-        new \theme_lmslabs\admin\coresetting(
-            'smtpuser',
-            new lang_string('smtpuser', 'admin'),
-            new lang_string('configsmtpuser', 'admin'),
-            'smtpuser',
-            false,
-            PARAM_NOTAGS
-        )
-    );
-    $settings->add(
-        new \theme_lmslabs\admin\corepassword(
-            'smtppass',
-            new lang_string('smtppass', 'admin'),
-            new lang_string('configsmtpuser', 'admin'),
-            'smtppass'
-        )
-    );
-    $noreply = 'noreply@' . get_host_from_url($CFG->wwwroot);
-    if (!validate_email($noreply)) {
-        $noreply = '';
+    // Outgoing email (SMTP) and copying notices to Site Owners are for site administrators only (moodle/site:config).
+    if (has_capability('moodle/site:config', context_system::instance())) {
+        $settings->add(
+            new admin_setting_configcheckbox(
+                'theme_lmslabs/forwardadminmail',
+                get_string('forwardadminmail', 'theme_lmslabs'),
+                get_string('forwardadminmail_desc', 'theme_lmslabs'),
+                0
+            )
+        );
+        // Outgoing email (SMTP). These write to Moodle's own core settings, so there is one source of truth.
+        $testurl = new moodle_url('/admin/testoutgoingmailconf.php');
+        $settings->add(
+            new admin_setting_heading(
+                'theme_lmslabs/smtpheading',
+                get_string('smtpheading', 'theme_lmslabs'),
+                get_string('smtpheading_desc', 'theme_lmslabs', $testurl->out(false))
+            )
+        );
+        $settings->add(
+            new \theme_lmslabs\admin\coresetting(
+                'smtphosts',
+                new lang_string('smtphosts', 'admin'),
+                new lang_string('configsmtphosts', 'admin'),
+                'smtphosts'
+            )
+        );
+        $settings->add(
+            new \theme_lmslabs\admin\coreselect(
+                'smtpsecure',
+                new lang_string('smtpsecure', 'admin'),
+                new lang_string('configsmtpsecure', 'admin'),
+                'smtpsecure',
+                '',
+                ['' => new lang_string('none', 'admin'), 'ssl' => 'SSL', 'tls' => 'TLS']
+            )
+        );
+        $settings->add(
+            new \theme_lmslabs\admin\coreselect(
+                'smtpauthtype',
+                new lang_string('smtpauthtype', 'admin'),
+                new lang_string('configsmtpauthtype', 'admin'),
+                'smtpauthtype',
+                'LOGIN',
+                ['LOGIN' => 'LOGIN', 'PLAIN' => 'PLAIN', 'NTLM' => 'NTLM', 'CRAM-MD5' => 'CRAM-MD5']
+            )
+        );
+        $settings->add(
+            new \theme_lmslabs\admin\coresetting(
+                'smtpuser',
+                new lang_string('smtpuser', 'admin'),
+                new lang_string('configsmtpuser', 'admin'),
+                'smtpuser',
+                false,
+                PARAM_NOTAGS
+            )
+        );
+        $settings->add(
+            new \theme_lmslabs\admin\corepassword(
+                'smtppass',
+                new lang_string('smtppass', 'admin'),
+                new lang_string('configsmtpuser', 'admin'),
+                'smtppass'
+            )
+        );
+        $noreply = 'noreply@' . get_host_from_url($CFG->wwwroot);
+        if (!validate_email($noreply)) {
+            $noreply = '';
+        }
+        $settings->add(
+            new \theme_lmslabs\admin\coresetting(
+                'noreplyaddress',
+                new lang_string('noreplyaddress', 'admin'),
+                new lang_string('confignoreplyaddress', 'admin'),
+                'noreplyaddress',
+                false,
+                PARAM_EMAIL,
+                $noreply
+            )
+        );
     }
-    $settings->add(
-        new \theme_lmslabs\admin\coresetting(
-            'noreplyaddress',
-            new lang_string('noreplyaddress', 'admin'),
-            new lang_string('confignoreplyaddress', 'admin'),
-            'noreplyaddress',
-            false,
-            PARAM_EMAIL,
-            $noreply
-        )
-    );
 }
 
 // Hosting provider only. The LMS Labs bar can be switched off at a client's request; this page needs
@@ -258,26 +261,10 @@ if ($ADMIN->fulltree) {
         )
     );
     $setting = new admin_setting_configcheckbox(
-        'theme_lmslabs/showpromo',
-        get_string('showpromo', 'theme_lmslabs'),
-        get_string('showpromo_desc', 'theme_lmslabs'),
-        0
-    );
-    $setting->set_updatedcallback('theme_reset_all_caches');
-    $hosting->add($setting);
-    $hosting->add(
-        new admin_setting_configcheckbox(
-            'theme_lmslabs/showaddons',
-            get_string('showaddons', 'theme_lmslabs'),
-            get_string('showaddons_desc', 'theme_lmslabs'),
-            0
-        )
-    );
-    $setting = new admin_setting_configcheckbox(
         'theme_lmslabs/useaiformat',
         get_string('useaiformat', 'theme_lmslabs'),
         get_string('useaiformat_desc', 'theme_lmslabs'),
-        1
+        0
     );
     $setting->set_updatedcallback('\\theme_lmslabs\\local\\aiformat::setting_updated');
     $hosting->add($setting);

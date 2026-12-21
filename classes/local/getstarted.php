@@ -67,7 +67,7 @@ class getstarted {
                 return trim((string)get_config('theme_lmslabs', 'contactemail')) !== ''
                     || trim((string)get_config('theme_lmslabs', 'contactphone')) !== '';
             }],
-            ['email', 'mail', $appearance, 'admin-smtphosts', self::CAP, function () use ($CFG) {
+            ['email', 'mail', $appearance, 'admin-smtphosts', 'moodle/site:config', function () use ($CFG) {
                 return trim((string)($CFG->smtphosts ?? '')) !== '';
             }],
             ['people', 'users', '/theme/lmslabs/uploadusers.php', '', 'moodle/site:uploadusers', function () use ($DB, $CFG) {

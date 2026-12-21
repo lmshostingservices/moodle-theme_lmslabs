@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
-    // Change site colour, logo, contact details and outgoing email; purge caches.
+    // Change site colour, logo and contact details; purge caches.
     'theme/lmslabs:managebrand' => [
         'riskbitmask' => RISK_CONFIG,
         'captype' => 'write',

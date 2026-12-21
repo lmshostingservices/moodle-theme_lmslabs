@@ -1,3 +1,18 @@
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 /**
  * Overrides: pick people or a group, set what differs, apply.
  *
@@ -28,7 +43,7 @@
             b.set('action', action);
             b.set('cmid', root.getAttribute('data-cmid'));
             b.set('sesskey', root.getAttribute('data-sesskey'));
-            return fetch(root.getAttribute('data-ajax'), {method: 'POST', body: b, credentials: 'same-origin'})
+            return window.LLApi.call('overrides', b)
                 .then(function(r) {
                     return r.json();
                 }).then(function(r) {

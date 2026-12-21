@@ -46,7 +46,6 @@ $PAGE->requires->js(new moodle_url('/theme/lmslabs/javascript/programs.js'));
 $PAGE->requires->strings_for_js(['savefailed', 'confirmdeleteprogram'], 'theme_lmslabs');
 
 $data += [
-    'saveurl' => (new moodle_url('/theme/lmslabs/ajax/programs.php'))->out(false),
     'doneurl' => $listurl->out(false),
     'sesskey' => sesskey(),
     'i' => [

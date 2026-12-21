@@ -69,7 +69,6 @@ $config = [
     'withuser' => $withuser,
     'withname' => $withname,
     'convid' => $convid,
-    'ajax' => (new moodle_url('/theme/lmslabs/ajax/messages.php'))->out(false),
     'str' => [
         'today' => get_string('today', 'calendar'),
         'yesterday' => get_string('yesterday', 'calendar'),

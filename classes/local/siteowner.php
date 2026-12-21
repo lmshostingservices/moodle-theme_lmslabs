@@ -24,8 +24,14 @@ namespace theme_lmslabs\local;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class siteowner {
-    /** Role short name. */
+    /** Preferred role short name. */
     const SHORTNAME = 'siteowner';
+
+    /** Short name used when another role already took SHORTNAME. */
+    const FALLBACK = 'lmslabssiteowner';
+
+    /** Theme setting that records the id of the role this theme created. */
+    const CONFIG = 'siteownerroleid';
 
     /** Capabilities added on top of the Manager defaults. */
     const EXTRA = [
@@ -47,11 +53,14 @@ class siteowner {
     public static function ensure_role(): int {
         global $DB;
         $syscontext = \context_system::instance();
-        $role = $DB->get_record('role', ['shortname' => self::SHORTNAME]);
+        self::adopt_existing();
+        $role = self::role();
         if (!$role) {
+            // Never take over a role someone else made: only use the short name when it is free.
+            $shortname = $DB->record_exists('role', ['shortname' => self::SHORTNAME]) ? self::FALLBACK : self::SHORTNAME;
             $roleid = create_role(
                 get_string('siteowner', 'theme_lmslabs'),
-                self::SHORTNAME,
+                $shortname,
                 get_string('siteowner_desc', 'theme_lmslabs'),
                 'manager'
             );
@@ -72,6 +81,7 @@ class siteowner {
                     }
                 }
             }
+            set_config(self::CONFIG, $roleid, 'theme_lmslabs');
         } else {
             $roleid = (int)$role->id;
         }
@@ -91,13 +101,47 @@ class siteowner {
     }
 
     /**
+     * The Site Owner role this theme created, or null.
+     *
+     * @return \stdClass|null
+     */
+    public static function role(): ?\stdClass {
+        global $DB;
+        $id = (int)get_config('theme_lmslabs', self::CONFIG);
+        $role = $id ? $DB->get_record('role', ['id' => $id]) : false;
+        return $role ?: null;
+    }
+
+    /**
+     * Record which role is the theme's own, for sites that created it before the id was stored.
+     *
+     * The old role is adopted only if it already carries a theme capability (so this theme set it up);
+     * any other role called siteowner is left alone.
+     */
+    public static function adopt_existing(): void {
+        global $DB;
+        if (self::role()) {
+            return;
+        }
+        $role = $DB->get_record('role', ['shortname' => self::SHORTNAME]);
+        if (
+            $role && $DB->record_exists('role_capabilities', [
+                'roleid' => $role->id,
+                'capability' => 'theme/lmslabs:managebrand',
+                'contextid' => \context_system::instance()->id,
+            ])
+        ) {
+            set_config(self::CONFIG, $role->id, 'theme_lmslabs');
+        }
+    }
+
+    /**
      * Users holding the Site Owner role at site level.
      *
      * @return array of user records
      */
     public static function users(): array {
-        global $DB;
-        $role = $DB->get_record('role', ['shortname' => self::SHORTNAME]);
+        $role = self::role();
         if (!$role) {
             return [];
         }

@@ -1,3 +1,18 @@
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 /**
  * LMS Labs theme interactions: sidebar, command search, one-click site colour, blocks panel.
  *
@@ -228,7 +243,7 @@ var start = function() {
             var data = new FormData();
             data.append('sesskey', cfg.sesskey);
             data.append('hex', hex);
-            fetch(cfg.accentUrl, {method: 'POST', body: data, credentials: 'same-origin'})
+            window.LLApi.call('accent', data)
                 .then(function(r) {
                     return r.json();
                 })
@@ -360,7 +375,7 @@ var start = function() {
             return;
         }
         var body = new URLSearchParams({q: raw, scope: scope, courseid: cfg.course ? cfg.course.id : 0, sesskey: cfg.sesskey});
-        fetch(cfg.searchAjax, {method: 'POST', body: body, credentials: 'same-origin'}).then(function(r) {
+        window.LLApi.call('search', body).then(function(r) {
             return r.json();
         }).then(function(r) {
             if (seq !== liveSeq || !r.items) {
@@ -889,7 +904,7 @@ var start = function() {
                 fd.append('i[' + n + ']', s.i);
                 fd.append('t[' + n + ']', s.t || '');
             });
-            return fetch(cfg.shortcuts.url, {method: 'POST', body: fd, credentials: 'same-origin'})
+            return window.LLApi.call('shortcuts', fd)
                 .then(function(r) {
                     return r.json();
                 })

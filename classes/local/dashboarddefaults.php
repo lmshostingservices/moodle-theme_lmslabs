@@ -63,7 +63,7 @@ class dashboarddefaults {
      * @return string one of self::ROLES
      */
     public static function role_for(?int $userid = null): string {
-        global $USER, $DB;
+        global $USER;
         $userid = $userid ?? (int)$USER->id;
         if (is_siteadmin($userid)) {
             return 'siteowner';
@@ -72,7 +72,7 @@ class dashboarddefaults {
         // and upgrade, not on every check here (this runs once per user when resetting a role for everyone).
         static $roleid = null;
         if ($roleid === null) {
-            $role = $DB->get_record('role', ['shortname' => siteowner::SHORTNAME]);
+            $role = siteowner::role();
             $roleid = $role ? (int)$role->id : 0;
         }
         if ($roleid && user_has_role_assignment($userid, $roleid, context_system::instance()->id)) {

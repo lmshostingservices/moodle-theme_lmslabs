@@ -76,6 +76,7 @@
                 </div>
             </div>
         </section>
+        {{#cansmtp}}
         <section class="ll-fcard" id="admin-smtphosts">
             <header class="ll-fcard-head"><span class="ll-fcard-ico">{{{i.mail}}}</span><div><h2>{{#str}}ap_smtp, theme_lmslabs{{/str}}</h2><p>{{#str}}ap_smtp_desc, theme_lmslabs{{/str}}</p></div></header>
             <div class="ll-fcard-body">
@@ -93,6 +94,7 @@
                 <p class="ll-fhint"><a href="{{testurl}}" data-ll-tip="{{#str}}tip_ap_smtptest, theme_lmslabs{{/str}}">{{#str}}ap_smtp_test, theme_lmslabs{{/str}}</a></p>
             </div>
         </section>
+        {{/cansmtp}}
         <div class="ll-rt-bar"><button type="submit" class="mds-btn btn btn-primary ll-btn-icon">{{{i.check}}}<span>{{#str}}savechanges{{/str}}</span></button></div>
     </div>
 

@@ -91,7 +91,6 @@ $data = [
     'backurl' => $backurl->out(false),
     'editurl' => $editurl,
     'classicurl' => $classicurl,
-    'ajaxurl' => (new moodle_url('/theme/lmslabs/ajax/members.php'))->out(false),
     'sesskey' => sesskey(),
     'i' => [
         'search' => icons::svg('search'), 'back' => icons::svg('arrow-left'), 'plus' => icons::svg('plus'),

@@ -34,12 +34,8 @@ $courseid = required_param('courseid', PARAM_INT);
 $context = context_course::instance($courseid);
 require_capability('moodle/course:update', $context);
 
-if (empty($_FILES['image']['tmp_name']) || !is_uploaded_file($_FILES['image']['tmp_name'])) {
-    throw new invalid_parameter_exception('No file');
-}
-$name = clean_filename($_FILES['image']['name']);
-if (!file_mimetype_in_typegroup(mimeinfo('type', $name), 'web_image') || $_FILES['image']['size'] > 10 * 1024 * 1024) {
+$url = empty($_FILES['image']) ? null : \theme_lmslabs\local\courseimage::store_upload($courseid, $_FILES['image']);
+if ($url === null) {
     throw new invalid_parameter_exception(get_string('ci_badfile', 'theme_lmslabs'));
 }
-$url = \theme_lmslabs\local\courseimage::store($courseid, $_FILES['image']['tmp_name'], $name);
 echo json_encode(['ok' => true, 'url' => $url, 'message' => get_string('ci_saved', 'theme_lmslabs')]);

@@ -47,7 +47,6 @@ $weekstart = (int)\core_calendar\type_factory::get_calendar_instance()->get_star
 
 $config = [
     'sesskey' => sesskey(),
-    'ajax' => (new moodle_url('/theme/lmslabs/ajax/calendar.php'))->out(false),
     'courses' => $courses,
     'weekstart' => $weekstart,
     'feeds' => calendar::feeds(),

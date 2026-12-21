@@ -406,6 +406,24 @@ class landing {
     }
 
     /**
+     * Whether the current visitor may read this teacher's profile description.
+     *
+     * @param \stdClass $user
+     * @param \stdClass $course
+     * @return bool
+     */
+    protected static function can_see_bio(\stdClass $user, \stdClass $course): bool {
+        global $CFG;
+        require_once($CFG->dirroot . '/user/lib.php');
+        if (!user_can_view_profile($user, $course)) {
+            return false;
+        }
+        $hidden = array_filter(array_map('trim', explode(',', (string)($CFG->hiddenuserfields ?? ''))));
+        return !in_array('description', $hidden) ||
+            has_capability('moodle/course:viewhiddenuserfields', \context_course::instance($course->id));
+    }
+
+    /**
      * The course's teachers (Moodle's course contacts), with a short bio.
      *
      * @param \stdClass $course
@@ -449,7 +467,8 @@ class landing {
             }
             $usercontext = \context_user::instance($uid, IGNORE_MISSING);
             $bio = '';
-            if ($usercontext && trim((string)$u->description) !== '') {
+            // The bio is part of the profile: show it only to visitors who may view that profile.
+            if ($usercontext && trim((string)$u->description) !== '' && self::can_see_bio($u, $course)) {
                 $desc = file_rewrite_pluginfile_urls($u->description, 'pluginfile.php', $usercontext->id, 'user', 'profile', null);
                 $bio = shorten_text(
                     trim(html_to_text(format_text($desc, $u->descriptionformat, ['context' => $usercontext]), 0, false)),

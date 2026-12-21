@@ -103,7 +103,7 @@
         var post = function(params) {
             var body = new URLSearchParams(params);
             body.append('sesskey', sesskey);
-            return fetch(ajax, {method: 'POST', body: body, credentials: 'same-origin'}).then(function(r) {
+            return window.LLApi.call('manage', body).then(function(r) {
                 return r.json();
             }).then(function(j) {
                 if (!j || !j.ok) {
