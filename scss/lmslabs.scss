@@ -17154,3 +17154,11 @@ body.ll-app.ll-formatsync .ll-ci-toggle[aria-expanded="true"] {
     background: var(--ll-accent-soft, rgba(15, 108, 191, .12));
     color: var(--ll-accent, #0f6cbf);
 }
+
+// v1.9.12: the course grade badge (e.g. 50/100) is wider than its 32px ring box and ran over the
+// activity title. Let the box grow to the badge and keep a gap before the title.
+body.ll-app header.ll-topbar .ll-cz-completion.aicourse-ring-container-grade {
+    width: auto !important;
+    min-width: 32px;
+    margin-right: 12px;
+}

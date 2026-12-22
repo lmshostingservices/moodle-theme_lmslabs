@@ -2,6 +2,10 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.12] - 2026-12-22
+
+Nothing to do after upgrading. The grade badge in the top bar no longer touches the activity title.
+
 ## [v1.9.11] - 2026-12-22
 
 Nothing to do after upgrading. The top bar course index button now uses Moodle's standard course index icon.
