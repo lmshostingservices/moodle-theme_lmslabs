@@ -112,3 +112,6 @@ Released and distributed entirely through the LMS Labs pipeline: GitHub (source 
 `lms-labs-plugin-release` pipeline → `lms-labs.com` storefront/docs/Replit → Quick Links
 (`block_aiplugin_nav`) → Moodle Marketplace (separately). See `moodle-plugin-live-everywhere` for
 the full checklist of places a release has to reach.
+
+## Before every release: Moodle's own checks
+Moodle Plugin CI runs stylelint on `scss/` and fails on any error (1.9.14 failed on one missing blank line before `@media`). Run Moodle's `npx grunt stylelint` on the theme, and wait for a green CI run before a Marketplace upload.
