@@ -2,6 +2,18 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.13] - 2026-12-22
+
+Nothing to do after upgrading. Restores page padding that an earlier change today removed from
+every page, not just the full-screen activity player it was meant for.
+
+- An "every page runs edge to edge" change earlier today zeroed the page's own margin everywhere,
+  including this theme's admin pages (Courses and categories, People, Programs...), which ended up
+  flush against the browser edge on every side. Real padding (top, bottom, left and right) is back
+  as the default on every ordinary page, desktop and mobile. Only the course home and the activity
+  player itself stay edge to edge, since that's where format_aicourse's own hero banner and the
+  course-index drawer are actually designed to meet the frame's edges directly.
+
 ## [v1.9.12] - 2026-12-22
 
 Nothing to do after upgrading. The grade badge in the top bar no longer touches the activity title.

@@ -1299,14 +1299,15 @@ body.ll-app .main-inner {
     width: 100%;
     max-width: none;
     margin: 0;
-    // "No padding whatsoever, right to the edge everywhere" was about the outer frame -- the
-    // gap/rounded-corner "floating card" treatment against the window edges, fixed above on
-    // .ll-main/.stickyfooter. It was never about the content itself touching the top bar: with
-    // every side zeroed here too, the page heading sat flush against the bar's bottom edge, no
-    // breathing room at all. Left/right/bottom stay flush (format_aicourse's own hero and the
-    // course-index drawer already run edge to edge below this bar); only the top gets space back,
-    // since it's the one edge every page's own heading actually touches.
-    padding: var(--mds-spacing-xl) 0 0;
+    // "No padding whatsoever, right to the edge everywhere" (22 Dec 2026) was meant for the outer
+    // frame -- the gap/rounded-corner "floating card" treatment against the window edges, fixed
+    // above on .ll-main/.stickyfooter -- but this rule zeroes every page's content on every side,
+    // admin pages (Courses and categories, People...) included, so ordinary pages lost their
+    // margin entirely (Jamie, 22 Dec 2026). Real padding on every side by default; the format's
+    // own course/activity pages, which do need to run edge to edge for the hero banner and the
+    // course-index drawer, zero it back out below (body.ll-app.ll-formatsync.path-course-view,
+    // .path-mod).
+    padding: var(--mds-spacing-xl);
     background: transparent;
     border-radius: 0;
     box-shadow: none;
@@ -2047,7 +2048,9 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
         padding: 0 9px;
     }
     body.ll-app .main-inner {
-        padding: 0;
+        // Same restore as the desktop rule above: real padding by default on a small screen too,
+        // not just zeroed everywhere (Jamie, 22 Dec 2026).
+        padding: 18px 16px 24px;
     }
     .ll-footer {
         padding: 0 16px 16px;
@@ -4921,9 +4924,18 @@ body.ll-app.ll-formatsync #page-wrapper .ll-body > #theme_boost-drawers-coursein
     border-right-width: 0;
 }
 // Pages other than the course home (grader report, participants...) sit under the format's hero bar:
-// give their heading room to breathe instead of touching the bar.
+// give their heading room to breathe instead of touching the bar. They are ordinary pages
+// otherwise, so they keep real left/right/bottom padding from the sitewide .main-inner rule.
 body.ll-app.ll-formatsync:not(.path-course-view):not(.path-mod) #page .main-inner {
     padding-top: 20px !important;
+}
+// The course home and the activity player itself are the two places that actually need to run edge
+// to edge: format_aicourse's own hero banner and the course-index drawer are both designed to meet
+// the frame's edges directly, not sit inside a margin. Scoped to just these two so every other page
+// -- including this theme's own admin pages when opened inside a course -- keeps its padding.
+body.ll-app.ll-formatsync.path-course-view #page .main-inner,
+body.ll-app.ll-formatsync.path-mod #page .main-inner {
+    padding: var(--mds-spacing-xl) 0 0 !important;
 }
 body.ll-app.ll-formatsync {
     // The format resets heights and overflow on #page so themes with fixed-height containers don't
@@ -13893,16 +13905,24 @@ body.ll-app #region-main > [role='main'] {
     }
 }
 
-// Theme pages inside a course keep the theme's own (edge-to-edge) spacing, whatever the
-// course format sets.
+// Theme's own pages (Courses and categories, People, Programs...) keep the theme's real padding
+// on every side, whatever the course format sets around them when one is open inside a course --
+// restored after a wider "every page runs edge to edge" change (22 Dec 2026) zeroed this too and
+// left these admin pages flush against the browser edge on every side (Jamie, 22 Dec 2026).
 body.ll-app.path-theme-lmslabs #page #topofscroll.main-inner {
-    padding: 0 !important;
+    padding: 24px 32px 32px !important;
     max-width: none !important;
 }
 body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #region-main) {
     padding: 0 !important;
     margin: 0 !important;
     max-width: none !important;
+}
+
+@media (max-width: 767.98px) {
+    body.ll-app.path-theme-lmslabs #page #topofscroll.main-inner {
+        padding: 18px 16px 24px !important;
+    }
 }
 .ll-fnotice {
     display: flex;
