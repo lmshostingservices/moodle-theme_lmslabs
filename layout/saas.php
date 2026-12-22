@@ -67,17 +67,22 @@ $immersive = $incourse && isloggedin() && !isguestuser() &&
     (!$showcoursesidebar ||
         !has_any_capability(['moodle/course:update', 'moodle/course:manageactivities'], context_course::instance($course->id)));
 
-// Calling core_course_drawer() queues the course index scripts, so it is skipped (not just discarded)
-// on theme tool pages and whenever the immersive view is in force — otherwise its drawer, and the
-// icon-rail toggle that opens it, would still show behind a hidden side menu.
-$courseindex = ($isthemetool || $immersive) ? '' : core_course_drawer();
+// Calling core_course_drawer() queues the course index scripts, so it is skipped only on theme tool
+// pages, exactly as before the immersive view applied to teachers and admins too (v1.9.1 made this
+// conditional on $immersive as well, which also skipped the format renderer's own JS — including the
+// course content editor's drag-and-drop and scroll wiring — on every immersive course page, breaking
+// page scroll for teachers/admins. The side menu and the drawer below are still hidden, but only with
+// CSS, the same way .ll-sidebar itself is hidden: nothing server-side is skipped for being immersive.
+$courseindex = $isthemetool ? '' : core_course_drawer();
 $forceblockdraweropen = $OUTPUT->firstview_fakeblocks();
 
 // Course formats that drive Boost's own course index drawer (our AI course format moves its controls,
 // opens and closes it, and lays the course out around it) get that drawer exactly as Boost renders it,
-// instead of the index being folded into our sidebar.
+// instead of the index being folded into our sidebar. While immersive, the drawer is hidden with CSS
+// (see .ll-immersive in scss/lmslabs.scss) rather than left out here, so its "currently open" state is
+// also forced closed to avoid reserving layout space for a drawer nobody can see.
 $formatsync = $incourse && $courseindex && in_array($course->format, theme_lmslabs_drawer_formats(), true);
-$courseindexopen = $formatsync && get_user_preferences('drawer-open-index', true) == true;
+$courseindexopen = $formatsync && !$immersive && get_user_preferences('drawer-open-index', true) == true;
 
 $extraclasses = ['uses-drawers', 'll-app'];
 if ($immersive) {

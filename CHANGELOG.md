@@ -2,6 +2,13 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.2] - 2026-12-22
+
+Hotfix for v1.9.1. Nothing to do after upgrading.
+
+### Fixed
+- Page scrolling inside a course (for example the course home in editing mode, where the drag-and-drop "Add content" controls live) stopped working for teachers and site administrators after v1.9.1. v1.9.1 skipped loading the course index entirely while the side menu was hidden, which also skipped JavaScript the course content editor depends on. The side menu and course index drawer (icon rail included) are still hidden by default, now purely with CSS, the same way the side menu itself always was — nothing server-side is skipped any more.
+
 ## [v1.9.1] - 2026-12-22
 
 Nothing to do after upgrading, but read the new default below.

@@ -576,11 +576,16 @@ html.ll-collapsed {
     }
 }
 
-// Immersive course view for learners.
+// Immersive course view: learners always, teachers and site admins too unless
+// theme_lmslabs/showcoursesidebar is on. core_course_drawer() still runs normally (see
+// layout/saas.php) so its JS keeps working; the drawer and its icon-rail toggle are hidden here
+// with CSS, the same way the side menu itself is.
 body.ll-immersive {
     .ll-sidebar,
     .ll-mobile-search,
-    .ll-menu-btn {
+    .ll-menu-btn,
+    #theme_boost-drawers-courseindex,
+    .drawer-toggles {
         display: none !important;
     }
     .ll-main {
