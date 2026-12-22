@@ -7,6 +7,17 @@ All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 Nothing to do after upgrading — this only does anything on a course using the AI Course Format,
 and is on by default there. **Not yet verified against a live Moodle site** (see note below).
 
+Fixed during first-round live testing: the original hero banner wasn't actually disappearing —
+format_aicourse's sticky-hero CSS sets its own `display` with `!important` for the sticky
+behaviour, which beat the plain `hidden` attribute. Now hidden with an inline `!important` as
+well, which always wins. Also: an activity with completion tracking switched off ("No completion
+tracking") was being misread as a course/section page, since it was detected by the presence of
+a completion indicator rather than something every activity page has — fixed to detect by the
+section-name label instead. Also: the AI Tutor toggle (and, in editing mode, the banner
+generate/remove buttons) were keeping their own accent-filled hero styling, so they stood out
+much larger and more colourful than the icons beside them — all four are now the same plain,
+34px icon-button style as the rest of the top bar.
+
 ### Added
 - On a course using the AI Course Format (format_aicourse), the course's own Course home, Grades,
   AI Tutor, progress and (on an activity page) previous/next activity controls now move into the

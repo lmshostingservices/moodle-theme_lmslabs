@@ -700,14 +700,6 @@ body.ll-immersive {
             outline-offset: 1px;
         }
     }
-    .ll-cz-icon-ai {
-        color: var(--ll-accent);
-        background: var(--ll-accent-soft);
-        &:hover {
-            background: var(--ll-accent-soft);
-            color: var(--ll-accent);
-        }
-    }
 
     // The course/section progress ring. format_aicourse draws its background circle and arc
     // with inline stroke colours meant for a dark banner; override both by their own classes

@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_lmslabs';
-$plugin->version   = 2026122204;
+$plugin->version   = 2026122205;
 $plugin->release   = '1.9.5';
 $plugin->release_prev = '1.9.4';
 $plugin->maturity  = MATURITY_STABLE;

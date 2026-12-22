@@ -843,9 +843,18 @@ var start = function() {
                     (coursezone.getAttribute('style') || '') + ';' + hero.getAttribute('style'));
             }
 
-            var home = hero.querySelector('.aicourse-hero-home');
-            var grades = hero.querySelector('.aicourse-hero-grades');
-            var aitutor = hero.querySelector('.aicourse-ai-toggle');
+            // These three arrive from format_aicourse styled for its own dark hero banner —
+            // some with their own inline size/colour (the AI Tutor toggle in particular has an
+            // inline accent-filled background). Strip that so all three end up the same small,
+            // plain icon button as everything else already in the top bar, not a one-off.
+            var stripInlineLook = function(el) {
+                if (el) { el.removeAttribute('style'); }
+                return el;
+            };
+
+            var home = stripInlineLook(hero.querySelector('.aicourse-hero-home'));
+            var grades = stripInlineLook(hero.querySelector('.aicourse-hero-grades'));
+            var aitutor = stripInlineLook(hero.querySelector('.aicourse-ai-toggle'));
             var manualToggle = hero.querySelector('.aicourse-hero-completion-toggle');
             var staticCompletion = !manualToggle ? hero.querySelector('.aicourse-completion-ring-container') : null;
             var courseRing = hero.querySelector('.aicourse-progress-ring-container');
@@ -854,15 +863,19 @@ var start = function() {
             var titleEl = hero.querySelector('.aicourse-hero-title');
             var sectionLabelEl = hero.querySelector('.aicourse-hero-section-label');
             var completionLabelEl = hero.querySelector('.aicourse-completion-label');
-            var generateBtn = hero.querySelector('.aicourse-ai-generate-banner');
-            var removeBtn = hero.querySelector('.aicourse-ai-delete-banner');
+            var generateBtn = stripInlineLook(hero.querySelector('.aicourse-ai-generate-banner'));
+            var removeBtn = stripInlineLook(hero.querySelector('.aicourse-ai-delete-banner'));
 
             // Left cluster: Course home, Grades, AI Tutor — same on every page this appears on.
             if (home) { home.classList.add('ll-cz-icon'); coursezone.appendChild(home); }
             if (grades) { grades.classList.add('ll-cz-icon'); coursezone.appendChild(grades); }
-            if (aitutor) { aitutor.classList.add('ll-cz-icon', 'll-cz-icon-ai'); coursezone.appendChild(aitutor); }
+            if (aitutor) { aitutor.classList.add('ll-cz-icon'); coursezone.appendChild(aitutor); }
 
-            var isActivity = !!(manualToggle || staticCompletion);
+            // Detect by the section-name label, not by completion state: an activity with
+            // completion tracking off ("No completion tracking") has none of the four completion
+            // variants, which would otherwise misread it as a course/section page and silently
+            // drop its prev/next activity controls. Only activity_hero.mustache has this label.
+            var isActivity = !!sectionLabelEl;
 
             if (isActivity) {
                 // One combined tooltip (section name + completion condition), built from text
@@ -905,8 +918,13 @@ var start = function() {
             if (removeBtn) { removeBtn.classList.add('ll-cz-icon'); coursezone.appendChild(removeBtn); }
 
             // Nothing left in the original banner needs to be seen — everything useful in it has
-            // been relocated, not duplicated.
+            // been relocated, not duplicated. The plain `hidden` attribute isn't enough here:
+            // format_aicourse's sticky hero wrapper sets its own display (for the sticky
+            // behaviour) with !important, which otherwise beats the UA [hidden] rule and leaves
+            // it visible — as it did on the activity-creation screen. An inline !important wins
+            // over that every time, so set both.
             hero.hidden = true;
+            hero.style.setProperty('display', 'none', 'important');
         }
     }
 
