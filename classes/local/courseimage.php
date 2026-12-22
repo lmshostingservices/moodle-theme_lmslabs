@@ -145,6 +145,49 @@ class courseimage {
     }
 
     /**
+     * Whether an uploaded file may become a course image: a real web image within the course's upload limit.
+     *
+     * @param int $courseid
+     * @param array $file one entry of $_FILES
+     * @return bool
+     */
+    public static function valid_upload(int $courseid, array $file): bool {
+        global $CFG;
+        if (empty($file['tmp_name']) || !is_uploaded_file($file['tmp_name'])) {
+            return false;
+        }
+        $name = clean_filename((string)($file['name'] ?? ''));
+        if (!file_mimetype_in_typegroup(mimeinfo('type', $name), 'web_image')) {
+            return false;
+        }
+        $course = get_course($courseid);
+        $limit = min(10 * 1024 * 1024, get_user_max_upload_file_size(
+            context_course::instance($courseid),
+            $CFG->maxbytes,
+            $course->maxbytes
+        ));
+        if ((int)$file['size'] <= 0 || (int)$file['size'] > $limit) {
+            return false;
+        }
+        // The content must really be an image, whatever the file name says.
+        return pathinfo($name, PATHINFO_EXTENSION) === 'svg' ? false : (bool)@getimagesize($file['tmp_name']);
+    }
+
+    /**
+     * Replace the course image with a checked upload. Nothing changes when the file is not a valid image.
+     *
+     * @param int $courseid
+     * @param array $file one entry of $_FILES
+     * @return string|null new URL, or null when the file was refused
+     */
+    public static function store_upload(int $courseid, array $file): ?string {
+        if (!self::valid_upload($courseid, $file)) {
+            return null;
+        }
+        return self::store($courseid, $file['tmp_name'], clean_filename($file['name']));
+    }
+
+    /**
      * Replace the course image with an uploaded file.
      *
      * @param int $courseid

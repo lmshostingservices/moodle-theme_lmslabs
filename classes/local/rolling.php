@@ -263,12 +263,15 @@ class rolling {
      */
     public static function run_all(): void {
         global $DB;
-        foreach ($DB->get_records_select('config_plugins', "plugin = 'theme_lmslabs' AND name LIKE 'rolling\\_%'") as $row) {
-            $cfg = json_decode($row->value, true);
+        foreach ((array)get_config('theme_lmslabs') as $name => $value) {
+            if (strpos($name, 'rolling_') !== 0 || !ctype_digit(substr($name, 8))) {
+                continue;
+            }
+            $cfg = json_decode((string)$value, true);
             if (empty($cfg['on'])) {
                 continue;
             }
-            $course = $DB->get_record('course', ['id' => (int)substr($row->name, 8)]);
+            $course = $DB->get_record('course', ['id' => (int)substr($name, 8)]);
             if ($course) {
                 self::run_course($course);
             }

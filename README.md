@@ -1,12 +1,12 @@
 # Premium SaaS theme for Moodle (by LMS Labs)
 
-A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. From [LMS Labs](https://lms-labs.com).
+A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. By LMS Labs.
 
 ## What it does
 
 - **Left sidebar navigation** with only the daily work: users, cohorts, courses, Beacon Reports, site settings.
 - **Ctrl K / ⌘K search** to jump to any page, search courses, or (site admins) search every setting.
-- **Get started checklist** for Site Owners: logo and colour, site details, support contact, outgoing email, people, first course, first program. Steps tick themselves off; a small sidebar card shows progress until it's done or hidden.
+- **Get started checklist** for Site Owners: logo and colour, site details, support contact, outgoing email (site administrators), people, first course, first program. Steps tick themselves off; a small sidebar card shows progress until it's done or hidden.
 - **One-click site colour** from the dot in the top bar. Applies to everyone instantly, no cache purge.
 - **One-click Student view** inside a course, and one click back.
 - **Programs**: create as many as you need and target each by cohort, course category, course, course group name, or any standard or custom profile field (any/all). Learners see every program they belong to.
@@ -32,7 +32,7 @@ A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. From [LMS
 - **Courses and categories** on one page: a category tree, search across courses and categories, Cards or List, a ⋯ menu on every course and category (settings, participants, move, copy, back up, delete, hide, Make a program), bulk show / hide / move, drag a course onto a category to move it, a one-click visibility switch, drag to reorder, filters, and Undo.
 - **Grading** page in every course: assignments and essay quizzes with counts waiting, one click into Fast Grade or AI Essay Grader when installed.
 - **AI Course Format sync**: courses in that format get Boost's own course index drawer, so the format's player and index work exactly as designed.
-- **Hosting provider** page (site administrators only): switch off the LMS Labs bar at a client's request.
+- **Hosting provider** page (site administrators only): the AI course format setting and converting existing courses.
 - Browser tab icon is the LMS Labs flask (a site favicon under Appearance > Logos still takes priority).
 - Programs: a "completed" unlock rule on a course without completion tracking now falls back to "everything submitted"; trainers in Student view are never locked out.
 - Site Owners can open Speed Up (read-only) when it is installed.
@@ -46,7 +46,7 @@ A clean, fast admin-panel theme for Moodle 4.5 to 5.3, built on Boost. From [LMS
 
 ## Companion plugins
 
-- **Beacon Reports** (`local_beacon`) powers Reports › Beacon Reports: Overview, Stat cards, KPI gauges, Reports, Charts. Without it, those links explain how to get it.
+- **Beacon Reports** (`local_beacon`) powers Reports › Beacon Reports: Overview, Stat cards, KPI gauges, Reports, Charts. Without it, that menu does not appear.
 - **Admin Tools** lists installed LMS Labs tools (Speed Up: `tool_speedup`; Site Shield: `tool_siteshield`) plus Purge caches. Add more in `classes/local/nav.php` (`ADMIN_TOOLS`).
 
 ## Licence

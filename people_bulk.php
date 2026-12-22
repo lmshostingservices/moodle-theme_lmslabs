@@ -30,6 +30,8 @@ require_once($CFG->libdir . '/enrollib.php');
 require_login(null, false);
 require_sesskey();
 $context = context_system::instance();
+$PAGE->set_context($context);
+$PAGE->set_url(new moodle_url('/theme/lmslabs/people_bulk.php'));
 
 $action = required_param('action', PARAM_ALPHA);
 $userids = array_filter(array_map('intval', optional_param_array('users', [], PARAM_INT)));
@@ -89,25 +91,35 @@ switch ($action) {
         break;
     case 'cohort':
         $cohort = $DB->get_record('cohort', ['id' => required_param('cohortid', PARAM_INT), 'component' => ''], '*', MUST_EXIST);
-        require_capability('moodle/cohort:assign', context::instance_by_id($cohort->contextid));
+        $cohortctx = context::instance_by_id($cohort->contextid);
+        require_capability('moodle/cohort:assign', $cohortctx);
         foreach ($userids as $id) {
             if (!$DB->record_exists('cohort_members', ['cohortid' => $cohort->id, 'userid' => $id])) {
                 cohort_add_member($cohort->id, $id);
                 $done++;
             }
         }
-        $message = get_string('bulk_cohort', 'theme_lmslabs', ['n' => $done, 'cohort' => format_string($cohort->name)]);
+        $message = get_string(
+            'bulk_cohort',
+            'theme_lmslabs',
+            ['n' => $done, 'cohort' => format_string($cohort->name, true, ['context' => $cohortctx])]
+        );
         break;
     case 'uncohort':
         $cohort = $DB->get_record('cohort', ['id' => required_param('cohortid', PARAM_INT), 'component' => ''], '*', MUST_EXIST);
-        require_capability('moodle/cohort:assign', context::instance_by_id($cohort->contextid));
+        $cohortctx = context::instance_by_id($cohort->contextid);
+        require_capability('moodle/cohort:assign', $cohortctx);
         foreach ($userids as $id) {
             if ($DB->record_exists('cohort_members', ['cohortid' => $cohort->id, 'userid' => $id])) {
                 cohort_remove_member($cohort->id, $id);
                 $done++;
             }
         }
-        $message = get_string('bk_uncohorted', 'theme_lmslabs', ['n' => $done, 'cohort' => format_string($cohort->name)]);
+        $message = get_string(
+            'bk_uncohorted',
+            'theme_lmslabs',
+            ['n' => $done, 'cohort' => format_string($cohort->name, true, ['context' => $cohortctx])]
+        );
         break;
     case 'enrol':
         $courseid = required_param('courseid', PARAM_INT);
@@ -115,7 +127,8 @@ switch ($action) {
         $course = get_course($courseid);
         $cctx = context_course::instance($course->id);
         require_capability('enrol/manual:enrol', $cctx);
-        if (!in_array($DB->get_field('role', 'shortname', ['id' => $roleid]), ['student', 'teacher', 'editingteacher'])) {
+        // Only roles this user may assign in the course, as Moodle's own enrolment screen allows.
+        if (!array_key_exists($roleid, get_assignable_roles($cctx, ROLENAME_ALIAS, false))) {
             throw new invalid_parameter_exception('Role not allowed');
         }
         $manual = enrol_get_plugin('manual');
@@ -129,10 +142,16 @@ switch ($action) {
                 $done++;
             }
         }
-        $message = get_string('bk_enrolled', 'theme_lmslabs', ['n' => $done, 'course' => format_string($course->fullname)]);
+        $message = get_string(
+            'bk_enrolled',
+            'theme_lmslabs',
+            ['n' => $done, 'course' => format_string($course->fullname, true, ['context' => $cctx])]
+        );
         break;
     case 'message':
+        // Messaging many people at once is a staff action, and each person's messaging privacy still applies.
         require_capability('moodle/site:sendmessage', $context);
+        require_capability('moodle/course:bulkmessaging', $context);
         require_once($CFG->dirroot . '/message/lib.php');
         $text = trim(required_param('message', PARAM_TEXT));
         if ($text === '') {
@@ -140,6 +159,9 @@ switch ($action) {
         }
         foreach ($userids as $id) {
             if ($id == $USER->id || !($to = $DB->get_record('user', ['id' => $id, 'deleted' => 0]))) {
+                continue;
+            }
+            if (!\core_message\api::can_send_message($to->id, $USER->id)) {
                 continue;
             }
             message_post_message($USER, $to, $text, FORMAT_PLAIN);

@@ -95,7 +95,8 @@ if (data_submitted() && confirm_sesskey()) {
         $DB->set_field('course', 'summaryformat', FORMAT_PLAIN, ['id' => SITEID]);
     }
     // Outgoing email (same settings as Site administration > Server > Outgoing mail configuration).
-    if (optional_param('smtp_sent', 0, PARAM_BOOL)) {
+    // Only site administrators (moodle/site:config) may change the mail server, as in core.
+    if (optional_param('smtp_sent', 0, PARAM_BOOL) && has_capability('moodle/site:config', $context)) {
         set_config('smtphosts', trim(optional_param('smtphosts', '', PARAM_TEXT)));
         $secure = optional_param('smtpsecure', '', PARAM_ALPHA);
         set_config('smtpsecure', in_array($secure, ['ssl', 'tls']) ? $secure : '');
@@ -176,6 +177,7 @@ $data = [
     'hasloginimage' => !empty($theme->settings->loginimage),
     'initial' => core_text::strtoupper(core_text::substr($site->shortname, 0, 1)),
     'summary' => trim(strip_tags((string)$site->summary)),
+    'cansmtp' => has_capability('moodle/site:config', $context),
     'smtphosts' => (string)($CFG->smtphosts ?? ''),
     'smtpsecures' => array_map(function ($v, $l) use ($CFG) {
         return ['value' => $v, 'label' => $l, 'selected' => (string)($CFG->smtpsecure ?? '') === $v];

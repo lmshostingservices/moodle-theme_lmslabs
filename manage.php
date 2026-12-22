@@ -47,7 +47,6 @@ $data = \theme_lmslabs\local\catalogue::export();
 $data['sesskey'] = sesskey();
 $data['selected'] = $category;
 $data['targetsjson'] = json_encode($data['targets'], JSON_HEX_TAG | JSON_HEX_AMP);
-$data['ajaxurl'] = (new moodle_url('/theme/lmslabs/ajax/manage.php'))->out(false);
 $data['newcategoryurl'] = (new moodle_url('/course/editcategory.php', ['parent' => 0]))->out(false);
 $data['newcourseurl'] = (new moodle_url('/course/edit.php', ['category' => $data['defaultcategory']]))->out(false);
 $data['classicurl'] = (new moodle_url('/course/management.php', ['classic' => 1]))->out(false);

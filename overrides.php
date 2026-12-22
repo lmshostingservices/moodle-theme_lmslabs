@@ -53,7 +53,6 @@ $acts = overrides::activities($course);
 $data = [
     'courseid' => $course->id,
     'sesskey' => sesskey(),
-    'ajax' => (new moodle_url('/theme/lmslabs/ajax/overrides.php'))->out(false),
     'activities' => array_map(function ($a) use ($cm, $PAGE) {
         $a['selected'] = $cm && $a['cmid'] == $cm->id;
         $a['icon'] = icons::svg($a['type'] === 'quiz' ? 'file-question' : 'file-text');

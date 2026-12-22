@@ -42,7 +42,6 @@ $PAGE->requires->js(new moodle_url('/theme/lmslabs/javascript/gradebook.js'));
 
 $data = gradebook::export($course);
 $data['sesskey'] = sesskey();
-$data['ajax'] = (new moodle_url('/theme/lmslabs/ajax/gradebook.php'))->out(false);
 $data['i'] = [
     'search' => icons::svg('search'), 'download' => icons::svg('download'), 'inbox' => icons::svg('inbox'),
     'settings' => icons::svg('settings'), 'chart' => icons::svg('chart-column'), 'link' => icons::svg('external-link'),

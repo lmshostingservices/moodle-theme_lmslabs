@@ -94,7 +94,8 @@ $data = [
     'hascourses' => (bool)$courses,
     'roles' => $roles,
     'filterquery' => http_build_query($fb->params()),
-    'canmessage' => !empty($CFG->messaging) && has_capability('moodle/site:sendmessage', $context),
+    'canmessage' => !empty($CFG->messaging) && has_capability('moodle/site:sendmessage', $context) &&
+        has_capability('moodle/course:bulkmessaging', $context),
     'candelete' => has_capability('moodle/user:delete', $context),
     'selectallmatching' => get_string('bk_allmatching', 'theme_lmslabs', $total),
     'countone' => get_string('bk_count_one', 'theme_lmslabs'),

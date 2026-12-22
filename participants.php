@@ -75,7 +75,6 @@ unset($a);
 $data = [
     'courseid' => $course->id,
     'sesskey' => sesskey(),
-    'ajax' => (new moodle_url('/theme/lmslabs/ajax/participants.php'))->out(false),
     'rows' => $rows,
     'hasrows' => (bool)$rows,
     'counts' => $counts,

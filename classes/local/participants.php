@@ -37,19 +37,31 @@ class participants {
      * @return array
      */
     public static function rows(\stdClass $course): array {
-        global $DB, $CFG;
+        global $DB, $CFG, $USER;
         require_once($CFG->libdir . '/completionlib.php');
         $ctx = context_course::instance($course->id);
+        $view = self::viewer($course);
         $fields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
+        $groupsql = '';
+        $params = ['c' => $course->id];
+        if ($view['groupids'] !== null) {
+            // Separate groups: only people who share one of the viewer's groups.
+            if (!$view['groupids']) {
+                return [];
+            }
+            [$gin, $gp] = $DB->get_in_or_equal($view['groupids'], SQL_PARAMS_NAMED, 'vg');
+            $groupsql = " AND EXISTS (SELECT 1 FROM {groups_members} vgm WHERE vgm.userid = u.id AND vgm.groupid $gin)";
+            $params += $gp;
+        }
         $users = $DB->get_records_sql(
             "SELECT DISTINCT u.id, $fields, u.email, u.picture, u.imagealt, u.lastaccess AS sitelast,
                                               u.suspended AS usersuspended
                                          FROM {user} u
                                          JOIN {user_enrolments} ue ON ue.userid = u.id
                                          JOIN {enrol} e ON e.id = ue.enrolid
-                                        WHERE e.courseid = :c AND u.deleted = 0
+                                        WHERE e.courseid = :c AND u.deleted = 0$groupsql
                                      ORDER BY u.lastname, u.firstname",
-            ['c' => $course->id],
+            $params,
             0,
             self::LIMIT
         );
@@ -83,7 +95,9 @@ class participants {
                                            JOIN {groups} g ON g.id = gm.groupid
                                           WHERE g.courseid = :c AND gm.userid $in", $p + ['c' => $course->id]) as $r
         ) {
-            $groups[$r->userid][$r->gid] = format_string($r->name);
+            if ($view['groupids'] === null || in_array((int)$r->gid, $view['groupids']) || $view['allgroups']) {
+                $groups[$r->userid][$r->gid] = format_string($r->name, true, ['context' => $ctx]);
+            }
         }
         $completion = new \completion_info($course);
         $tracked = $completion->is_enabled();
@@ -101,14 +115,19 @@ class participants {
             }
             $active = $active && !$u->usersuspended;
             $lastaccess = (int)($last[$u->id] ?? 0);
-            $pct = $tracked ? \core_completion\progress::get_course_progress_percentage($course, $u->id) : null;
+            $ownrow = $u->id == $USER->id;
+            $pct = $tracked && ($view['progress'] || $ownrow)
+                ? \core_completion\progress::get_course_progress_percentage($course, $u->id) : null;
+            if (!$view['lastaccess'] && !$ownrow) {
+                $lastaccess = 0;
+            }
             $userroles = $roles[$u->id] ?? [];
             $islearner = (bool)array_intersect(array_keys($userroles), array_keys(get_archetype_roles('student')));
             $status = !$active ? 'suspended' : (!$lastaccess ? 'never' : ($lastaccess < $now - 14 * DAYSECS ? 'idle' : 'active'));
             $out[] = [
                 'id' => (int)$u->id,
                 'name' => fullname($u),
-                'email' => $u->email,
+                'email' => $view['email'] || $ownrow ? $u->email : '',
                 'initials' => \core_text::strtoupper(
                     \core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)
                 ),
@@ -123,7 +142,7 @@ class participants {
                 }, array_values($groups[$u->id] ?? [])),
                 'groupids' => implode(' ', array_keys($groups[$u->id] ?? [])),
                 'progress' => $pct === null || !$islearner ? null : (int)round($pct),
-                'last' => $lastaccess ? self::ago($lastaccess) : get_string('never'),
+                'last' => $lastaccess ? self::ago($lastaccess) : ($view['lastaccess'] || $ownrow ? get_string('never') : ''),
                 'lastts' => $lastaccess,
                 'status' => $status,
                 'statuslabel' => get_string('pt_status_' . $status, 'theme_lmslabs'),
@@ -144,6 +163,33 @@ class participants {
             ];
         }
         return $out;
+    }
+
+    /**
+     * What the current user may see on the participants page, following Moodle's own rules.
+     *
+     * groupids is null when every group is visible, otherwise the viewer's own groups (separate groups).
+     *
+     * @param \stdClass $course
+     * @return array
+     */
+    public static function viewer(\stdClass $course): array {
+        global $CFG, $USER;
+        $ctx = context_course::instance($course->id);
+        $allgroups = has_capability('moodle/site:accessallgroups', $ctx);
+        $groupids = null;
+        if (groups_get_course_groupmode($course) == SEPARATEGROUPS && !$allgroups) {
+            $groupids = array_map('intval', array_keys(groups_get_all_groups($course->id, $USER->id)));
+        }
+        $hidden = array_filter(array_map('trim', explode(',', (string)($CFG->hiddenuserfields ?? ''))));
+        $viewhidden = has_capability('moodle/course:viewhiddenuserfields', $ctx);
+        return [
+            'groupids' => $groupids,
+            'allgroups' => $allgroups,
+            'email' => in_array('email', \core_user\fields::get_identity_fields($ctx, false)),
+            'lastaccess' => $viewhidden || !in_array('lastaccess', $hidden),
+            'progress' => has_capability('report/progress:view', $ctx) || has_capability('moodle/grade:viewall', $ctx),
+        ];
     }
 
     /**
@@ -170,9 +216,11 @@ class participants {
         if (\core_text::strlen($term) < 2) {
             return [];
         }
+        $canemail = in_array('email', \core_user\fields::get_identity_fields(context_course::instance($course->id), false));
         $like1 = $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ':t1', false);
-        $like2 = $DB->sql_like('u.email', ':t2', false);
-        $like3 = $DB->sql_like('u.username', ':t3', false);
+        // Email and username are only searched when the viewer may see them.
+        $like2 = $canemail ? $DB->sql_like('u.email', ':t2', false) : '1 = 0';
+        $like3 = $canemail ? $DB->sql_like('u.username', ':t3', false) : '1 = 0';
         $t = '%' . $DB->sql_like_escape($term) . '%';
         $fields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
         $rs = $DB->get_records_sql(
@@ -182,13 +230,13 @@ class participants {
                                            AND NOT EXISTS (SELECT 1 FROM {user_enrolments} ue JOIN {enrol} e ON e.id = ue.enrolid
                                                             WHERE e.courseid = :c AND ue.userid = u.id)
                                   ORDER BY u.lastname, u.firstname",
-            ['t1' => $t, 't2' => $t, 't3' => $t, 'c' => $course->id, 'guest' => $CFG->siteguest],
+            ['t1' => $t, 'c' => $course->id, 'guest' => $CFG->siteguest] + ($canemail ? ['t2' => $t, 't3' => $t] : []),
             0,
             20
         );
         return array_values(
-            array_map(function ($u) {
-                return ['id' => (int)$u->id, 'name' => fullname($u), 'email' => $u->email,
+            array_map(function ($u) use ($canemail) {
+                return ['id' => (int)$u->id, 'name' => fullname($u), 'email' => $canemail ? $u->email : '',
                 'initials' => \core_text::strtoupper(
                     \core_text::substr($u->firstname, 0, 1) . \core_text::substr($u->lastname, 0, 1)
                 ),

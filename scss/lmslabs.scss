@@ -1248,7 +1248,6 @@ body.ll-app,
 body.ll-login {
     color: var(--mds-text-default);
 
-
     // Buttons, fields, menus, alerts and badges follow the Moodle Design System: see scss/mds/_bridge.scss.
 
     .text-primary {
@@ -1579,169 +1578,6 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
     }
 }
 .footer-content-debugging:empty {
-    display: none;
-}
-
-.ll-promo {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: relative !important;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    padding: 10px 10px 10px 12px;
-    border: 1px solid var(--ll-line);
-    border-radius: var(--mds-border-radius-lg);
-    background: var(--ll-subtle);
-    font-size: var(--mds-font-size-paragraph-small);
-}
-.ll-promo-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex: 1 1 260px;
-    min-width: 0;
-    color: var(--ll-ink) !important;
-    &:hover {
-        text-decoration: none;
-        strong {
-            color: var(--ll-accent);
-        }
-    }
-}
-.ll-promo-mark {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    flex: 0 0 auto;
-    border-radius: var(--mds-border-radius-md);
-    background: var(--mds-bg-surface-default);
-    box-shadow: 0 0 0 1px var(--ll-line);
-    img {
-        width: 22px;
-        height: 22px;
-    }
-}
-.ll-promo-copy {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.3;
-    min-width: 0;
-    strong {
-        font-weight: 600;
-        font-size: var(--mds-font-size-paragraph-small);
-        transition: color .12s ease;
-    }
-    span {
-        color: var(--ll-muted);
-        font-size: var(--ll-font-size-caption);
-    }
-}
-.ll-promo-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    a {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        height: 30px;
-        padding: 0 10px;
-        border-radius: var(--mds-border-radius-md);
-        color: var(--ll-ink-2) !important;
-        font-weight: 500;
-        font-size: var(--ll-font-size-caption);
-        .ll-ico {
-            width: 15px;
-            height: 15px;
-            color: var(--ll-muted);
-        }
-        &:hover {
-            background: var(--ll-surface);
-            box-shadow: var(--ll-shadow-xs), 0 0 0 1px var(--ll-line);
-            text-decoration: none;
-        }
-    }
-}
-
-// LMS Labs AI credits promo: one click to pricing with the code applied.
-.ll-promo-deal {
-    position: relative;
-    display: inline-flex !important;
-    align-items: center;
-    gap: 7px;
-    height: 32px;
-    padding: 0 5px 0 10px;
-    border-radius: var(--mds-border-radius-md);
-    background: linear-gradient(135deg, #7f10f9, #c6007f);
-    color: #fff !important;
-    font-size: var(--ll-font-size-caption);
-    font-weight: 600;
-    white-space: nowrap;
-    text-decoration: none !important;
-    box-shadow: 0 4px 12px -4px rgba(127, 16, 249, .5);
-    transition: transform .15s ease, box-shadow .15s ease;
-    .ll-ico {
-        width: 15px;
-        height: 15px;
-    }
-    code {
-        padding: 2px 6px;
-        border-radius: var(--mds-border-radius-sm);
-        background: rgba(255, 255, 255, .2);
-        color: #fff;
-        font-size: var(--ll-font-size-caption);
-        font-weight: 600;
-        letter-spacing: .04em;
-    }
-    &:hover,
-    &:focus-visible {
-        transform: translateY(-1px);
-        box-shadow: 0 8px 18px -6px rgba(127, 16, 249, .6);
-        .ll-promo-tip {
-            opacity: 1;
-            visibility: visible;
-            transform: translate(-50%, 0);
-        }
-    }
-}
-.ll-promo-tip {
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    z-index: 40;
-    width: 260px;
-    padding: 9px 12px;
-    border-radius: var(--mds-border-radius-md);
-    background: var(--mds-color-gray-900);
-    color: #fff;
-    font-size: var(--ll-font-size-caption);
-    font-weight: 400;
-    line-height: 1.4;
-    white-space: normal;
-    text-align: left;
-    box-shadow: var(--ll-shadow-pop);
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 4px);
-    transition: opacity .15s ease, transform .15s ease, visibility .15s;
-    pointer-events: none;
-    &::after {
-        content: "";
-        position: absolute;
-        top: 100%;
-        left: 50%;
-        margin-left: -6px;
-        border: 6px solid transparent;
-        border-top-color: var(--mds-color-gray-900);
-    }
-}
-.ll-promo-compact .ll-promo-deal code {
     display: none;
 }
 
@@ -2355,20 +2191,6 @@ body.ll-login.pagelayout-login {
     font-size: var(--ll-font-size-caption);
     color: var(--ll-faint);
     text-align: center;
-    > .ll-promo {
-        margin-top: 14px;
-        text-align: left;
-    }
-}
-.ll-promo-compact {
-    padding: 8px 8px 8px 10px;
-    .ll-promo-brand {
-        flex: 0 1 auto;
-    }
-    .ll-promo-mark {
-        width: 28px;
-        height: 28px;
-    }
 }
 
 @media (max-width: 991.98px) {
@@ -14595,58 +14417,6 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
     }
 }
 
-// LMS Labs bar: real logo and coloured link icons.
-.ll-promo-logo {
-    display: block;
-    height: 40px;
-    width: auto;
-}
-.ll-promo-compact .ll-promo-logo {
-    height: 32px;
-}
-.ll-promo-brand .ll-promo-copy > span {
-    font-size: var(--ll-font-size-caption);
-    color: var(--ll-muted);
-}
-.ll-promo-links a {
-    &.is-labs .ll-ico {
-        color: #7f10f9;
-    }
-    &.is-hosting .ll-ico {
-        color: #0e88ff;
-    }
-    &.is-support .ll-ico {
-        color: #f78e08;
-    }
-    .ll-ico {
-        width: 17px;
-        height: 17px;
-    }
-    .ll-ico-yt {
-        width: 20px;
-        height: 20px;
-    }
-}
-.ll-promo {
-    gap: 6px 14px;
-    .ll-promo-links {
-        flex: 1 1 auto;
-        justify-content: flex-end;
-        a {
-            padding: 0 8px;
-        }
-    }
-    .ll-promo-deal {
-        margin-left: 0;
-    }
-}
-.ll-promo .ll-promo-brand {
-    flex: 0 0 auto;
-}
-.ll-promo .ll-promo-links {
-    flex: 1 1 420px;
-}
-
 /* Course badges */
 .ll-cb-head {
     display: flex;
@@ -14900,36 +14670,6 @@ body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #regio
 }
 
 /* Sign-in page: the LMS Labs card as a tidy centred stack */
-body.ll-login .ll-promo.ll-promo-compact {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 14px 16px;
-    max-width: 440px;
-    margin-left: auto;
-    margin-right: auto;
-    .ll-promo-brand {
-        align-self: center;
-    }
-    .ll-promo-links {
-        flex: 0 0 auto;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px 12px;
-        justify-content: stretch;
-        a {
-            padding: 0;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-    }
-    .ll-promo-deal {
-        align-self: center;
-        margin: 0;
-    }
-}
 
 /* Question bank */
 .ll-qb-banks {
@@ -15582,7 +15322,6 @@ body.ll-app.ll-formatsync.aicourse-player-on #theme_boost-drawers-courseindex {
         padding-inline-end: 0;
     }
 }
-
 
 /* AI course format regions keep the format's own base size (16px / 1.5, as under Boost), so every
    rem and em measurement in the format renders at the size it was designed for. */
@@ -16686,7 +16425,6 @@ body.ll-app .ll-main .trainingmatrix-container .tm-header {
 .path-local-aiquizremedial #region-main {
     padding-top: 14px;
 }
-
 
 // LMS Labs plugin tool pages (Cohort branding, Training matrix, Recertification...): plain Moodle tables
 // use the full content width and sit in the same soft card as the theme's own tables, so they never

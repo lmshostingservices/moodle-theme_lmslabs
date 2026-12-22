@@ -175,7 +175,6 @@ $cards = [
 $data = [
     'cards' => $cards,
     'sesskey' => sesskey(),
-    'ajax' => (new moodle_url('/theme/lmslabs/ajax/prefs.php'))->out(false),
     'classicurl' => \theme_lmslabs\local\router::classic('/user/preferences.php'),
 ];
 echo $OUTPUT->header();

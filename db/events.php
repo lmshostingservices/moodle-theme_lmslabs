@@ -34,14 +34,6 @@ $observers = [
         'callback' => '\theme_lmslabs\observer::user_loggedin',
     ],
     [
-        'eventname' => '\core\event\course_created',
-        'callback' => '\theme_lmslabs\observer::course_created',
-    ],
-    [
-        'eventname' => '\core\event\course_restored',
-        'callback' => '\theme_lmslabs\observer::course_restored',
-    ],
-    [
         'eventname' => '\core\event\course_deleted',
         'callback' => '\theme_lmslabs\observer::course_deleted',
     ],

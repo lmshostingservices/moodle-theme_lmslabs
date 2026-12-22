@@ -150,8 +150,8 @@ function xmldb_theme_lmslabs_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026110109, 'theme', 'lmslabs');
     }
     if ($oldversion < 2026110300) {
-        // Every course uses the AI course format with its player course index.
-        \theme_lmslabs\local\aiformat::apply();
+        // This step used to move every course onto the AI course format. Courses are no longer changed
+        // automatically: an administrator does that on the Hosting page, after confirming.
         upgrade_plugin_savepoint(true, 2026110300, 'theme', 'lmslabs');
     }
     if ($oldversion < 2026110400) {
@@ -243,12 +243,22 @@ function xmldb_theme_lmslabs_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121600, 'theme', 'lmslabs');
     }
     if ($oldversion < 2026121601) {
-        // The LMS Labs bar is now off unless switched on. Sites upgrading keep what they had:
-        // the old "Hide the LMS Labs bar" setting becomes "Show the LMS Labs bar".
-        set_config('showpromo', get_config('theme_lmslabs', 'hidepromo') ? 0 : 1, 'theme_lmslabs');
+        // This step once carried over the old footer bar setting. The bar has since been removed (1.9.0).
         unset_config('hidepromo', 'theme_lmslabs');
-        theme_reset_all_caches();
         upgrade_plugin_savepoint(true, 2026121601, 'theme', 'lmslabs');
+    }
+    if ($oldversion < 2026122102) {
+        // Remember which Site Owner role is the theme's own, so it never takes over someone else's role.
+        \theme_lmslabs\local\siteowner::adopt_existing();
+        // Copying site notices to Site Owners is now opt-in, and only for a few safe notice types.
+        set_config('forwardadminmail', 0, 'theme_lmslabs');
+        // Courses are no longer moved onto the AI course format automatically.
+        unset_config('aiformatapplied', 'theme_lmslabs');
+        // The LMS Labs footer bar and the add-ons menu have been removed, so their settings go too.
+        unset_config('showpromo', 'theme_lmslabs');
+        unset_config('showaddons', 'theme_lmslabs');
+        theme_reset_all_caches();
+        upgrade_plugin_savepoint(true, 2026122102, 'theme', 'lmslabs');
     }
     return true;
 }

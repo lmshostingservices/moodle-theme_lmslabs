@@ -70,7 +70,6 @@ $data = [
     'mine' => $mine,
     'total' => count($articles),
     'support' => promo::SUPPORT,
-    'youtube' => promo::YOUTUBE,
     // EU AI Act Art 4 (AI literacy) and Art 50(1): what AI this site has and how to use it responsibly.
     'responsibleai' => responsibleai::panel(),
     'i' => [

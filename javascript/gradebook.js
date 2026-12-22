@@ -1,3 +1,18 @@
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 /**
  * Gradebook: filter, type-to-save marks, CSV.
  *
@@ -119,11 +134,11 @@
             b.addEventListener('click', function() {
                 root.setAttribute('data-scheme', b.getAttribute('data-gb-scheme'));
                 render();
-                window.fetch(root.getAttribute('data-ajax'), {method: 'POST', credentials: 'same-origin', body: new URLSearchParams({
+                window.LLApi.call('gradebook', new URLSearchParams({
                     sesskey: root.getAttribute('data-sesskey'), courseid: root.getAttribute('data-course'), colours: 1,
                     pass: root.style.getPropertyValue('--ll-gb-pass').trim(), fail: root.style.getPropertyValue('--ll-gb-fail').trim(),
                     scheme: b.getAttribute('data-gb-scheme')
-                })});
+                }));
             });
         });
         // Click an S / NYS badge to cycle the mark: none -> S -> NYS -> none.
@@ -166,7 +181,7 @@
                 sesskey: root.getAttribute('data-sesskey'), courseid: root.getAttribute('data-course'), colours: 1,
                 pass: root.style.getPropertyValue('--ll-gb-pass').trim(), fail: root.style.getPropertyValue('--ll-gb-fail').trim()
             });
-            window.fetch(root.getAttribute('data-ajax'), {method: 'POST', body: body, credentials: 'same-origin'});
+            window.LLApi.call('gradebook', body);
         };
         all('[data-gb-colour]').forEach(function(inp) {
             inp.addEventListener('input', function() {
@@ -318,7 +333,7 @@
                 itemid: inp.getAttribute('data-item'), userid: inp.getAttribute('data-user'), value: inp.value
             });
             td.classList.add('is-saving');
-            fetch(root.getAttribute('data-ajax'), {method: 'POST', body: body, credentials: 'same-origin'})
+            window.LLApi.call('gradebook', body)
                 .then(function(r) {
                     return r.json();
                 }).then(function(r) {

@@ -52,7 +52,9 @@ if (($del = optional_param('delete', '', PARAM_ALPHANUM)) && confirm_sesskey()) 
     $file = $fs->get_file_by_hash($del);
     $mine = $file && $file->get_contextid() == $userctx->id && $file->get_component() === 'user'
         && $file->get_filearea() === 'backup';
-    $coursefile = $file && $file->get_contextid() == $ctx->id && $file->get_component() === 'backup' && $canmanage;
+    // Same rules as the list below: only manual course backups and your own, never automated ones.
+    $coursefile = $file && $file->get_contextid() == $ctx->id && $file->get_component() === 'backup'
+        && $file->get_filearea() === 'course' && $canmanage;
     if ($mine || $coursefile) {
         $file->delete();
         redirect($url, get_string('bk_deleted', 'theme_lmslabs'), null, \core\output\notification::NOTIFY_SUCCESS);

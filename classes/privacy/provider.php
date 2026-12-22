@@ -39,7 +39,11 @@ class provider implements
 {
     /** Preferences the theme stores. */
     const PREFS = ['theme_lmslabs_adduser', 'theme_lmslabs_addcourse', 'theme_lmslabs_reminders', 'theme_lmslabs_remsent',
-        'theme_lmslabs_boostview', 'theme_lmslabs_setuphidden', 'theme_lmslabs_shortcuts'];
+        'theme_lmslabs_boostview', 'theme_lmslabs_setuphidden', 'theme_lmslabs_shortcuts', 'theme_lmslabs_backup',
+        'theme_lmslabs_gb_pass', 'theme_lmslabs_gb_fail', 'theme_lmslabs_gb_scheme'];
+
+    /** One preference per course: theme_lmslabs_rolling_<courseid> (rolling intake progress). */
+    const ROLLING = 'theme_lmslabs_rolling_';
 
     /**
      * Describe the data.
@@ -62,6 +66,7 @@ class provider implements
         foreach (self::PREFS as $pref) {
             $collection->add_user_preference($pref, 'privacy:metadata:pref:' . str_replace('theme_lmslabs_', '', $pref));
         }
+        $collection->add_user_preference(self::ROLLING . 'courseid', 'privacy:metadata:pref:rolling');
         return $collection;
     }
 
@@ -123,6 +128,22 @@ class provider implements
      * @param int $userid
      */
     public static function export_user_preferences(int $userid) {
+        global $DB;
+        $like = $DB->sql_like('name', ':name');
+        $rolling = $DB->get_records_select(
+            'user_preferences',
+            "userid = :userid AND $like",
+            ['userid' => $userid, 'name' => $DB->sql_like_escape(self::ROLLING) . '%'],
+            'name'
+        );
+        foreach ($rolling as $pref) {
+            writer::export_user_preference(
+                'theme_lmslabs',
+                $pref->name,
+                $pref->value,
+                get_string('privacy:metadata:pref:rolling', 'theme_lmslabs')
+            );
+        }
         foreach (self::PREFS as $pref) {
             $value = get_user_preferences($pref, null, $userid);
             if ($value !== null) {

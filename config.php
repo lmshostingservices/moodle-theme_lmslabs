@@ -46,6 +46,7 @@ $THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
 $THEME->haseditswitch = true;
 $THEME->usescourseindex = true;
 $THEME->enable_dock = false;
+$THEME->javascripts = ['api'];
 $THEME->javascripts_footer = ['lmslabs'];
 
 // Inherit Boost's layouts for the running Moodle version, swapping its main layout for ours.

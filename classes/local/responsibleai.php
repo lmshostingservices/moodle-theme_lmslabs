@@ -31,7 +31,7 @@ namespace theme_lmslabs\local;
  */
 class responsibleai {
     /** Menu item keys that open an AI-powered plugin. */
-    const NAV_KEYS = ['byok', 'addon_coursebuilder', 'addon_remedial', 'addonmissing_coursebuilder', 'addonmissing_remedial'];
+    const NAV_KEYS = ['byok', 'addon_coursebuilder', 'addon_remedial'];
 
     /** Known AI-powered LMS Labs components => what the AI does, as a lang string id. */
     const KNOWN = [

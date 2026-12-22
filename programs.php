@@ -43,7 +43,6 @@ $PAGE->requires->strings_for_js(['savefailed', 'confirmdeleteprogram'], 'theme_l
 $data = programs::export_list() + [
     'newurl' => (new moodle_url('/theme/lmslabs/program.php'))->out(false),
     'previewurl' => (new moodle_url('/theme/lmslabs/courses.php'))->out(false),
-    'saveurl' => (new moodle_url('/theme/lmslabs/ajax/programs.php'))->out(false),
     'sesskey' => sesskey(),
     'i' => [
         'plus' => icons::svg('plus'), 'users' => icons::svg('users'), 'book' => icons::svg('book-open'),

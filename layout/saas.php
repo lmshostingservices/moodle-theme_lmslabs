@@ -321,14 +321,13 @@ $sitename = format_string($SITE->shortname, true, ['context' => context_course::
 $jsconfig = [
     'palette' => $nav['palette'],
     'format' => $formatlock,
-    'accentUrl' => (new moodle_url('/theme/lmslabs/ajax/accent.php'))->out(false),
+    'accentUrl' => true,
     'sesskey' => sesskey(),
     'wwwroot' => $CFG->wwwroot,
     'courseSearch' => (new moodle_url('/course/search.php'))->out(false),
     'settingsSearch' => is_siteadmin() ? (new moodle_url('/admin/search.php'))->out(false) : '',
-    'searchAjax' => (new moodle_url('/theme/lmslabs/ajax/search.php'))->out(false),
+    'searchAjax' => true,
     'shortcuts' => isloggedin() && !isguestuser() ? [
-        'url' => (new moodle_url('/theme/lmslabs/ajax/shortcuts.php'))->out(false),
         'courseid' => $incourse ? (int)$course->id : 0,
     ] : null,
     'course' => ($PAGE->course && $PAGE->course->id != SITEID && isloggedin() && !isguestuser())
@@ -460,7 +459,6 @@ $templatecontext = [
     'accent' => theme_lmslabs_accent(),
     'navbarplugins' => $OUTPUT->navbar_plugin_output(),
     'breadcrumb' => $OUTPUT->navbar(),
-    'promo' => \theme_lmslabs\local\promo::export(),
     'setupcard' => class_exists('\\theme_lmslabs\\local\\getstarted') ? \theme_lmslabs\local\getstarted::card() : false,
     'i' => [
         'menu' => icons::svg('menu'),
