@@ -1493,6 +1493,34 @@ var start = function() {
         syncCi();
     }
 
+    // Format sync: format_aicourse builds its own close "X" for the merged course index header
+    // (class .aicourse-player-close, in its amd/src/player.js) rather than reusing core's drawer
+    // close button, so our mustache override of {{$closebuttontext}} never reaches it -- its label
+    // comes from format_aicourse's own `player_closeindex` string instead. We never edit
+    // format_aicourse's code or language file, so this corrects the label here, the same way
+    // (Jamie, 22 Dec 2026, wants both X's to read "Close the Course Index"). Copy the text straight
+    // off core's own close button (class .drawertoggle, set via our {{$closebuttontext}} override
+    // in saas.mustache) rather than requesting the string again, so the two labels can never drift.
+    // format_aicourse creates its button once, the first time the index merges into the top row, so
+    // a MutationObserver catching its insertion is enough -- nothing re-sets its label afterwards.
+    if (ciDrawer) {
+        var fixAicourseClose = function() {
+            var coreClose = ciDrawer.querySelector('.drawertoggle[aria-label]');
+            var btn = ciDrawer.querySelector('.aicourse-player-close');
+            if (btn && coreClose) {
+                var label = coreClose.getAttribute('aria-label');
+                if (label && btn.getAttribute('title') !== label) {
+                    btn.setAttribute('title', label);
+                    btn.setAttribute('aria-label', label);
+                }
+            }
+        };
+        fixAicourseClose();
+        if (window.MutationObserver) {
+            new MutationObserver(fixAicourseClose).observe(ciDrawer, {childList: true, subtree: true});
+        }
+    }
+
     // Format sync, small screens: Boost's backdrop sits under our frame, so a tap outside the
     // course index closes it here instead.
     if (body.classList.contains('ll-formatsync')) {

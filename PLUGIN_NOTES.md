@@ -127,3 +127,14 @@ the full checklist of places a release has to reach.
   setting a much lighter `0 2px 4px rgba(0,0,0,.08)` on `.ll-topbar` that would otherwise win; its
   source was never tracked down (not in this repo's own scss under a plain grep for "2px 4px") —
   worth finding properly if a future shadow change on the top bar doesn't take effect.
+- On an AI Course Format page, the course index drawer has TWO close buttons, not one (1.9.17,
+  Jamie 22 Dec 2026): core's own (class `.drawertoggle`, label from our `{{$closebuttontext}}`
+  override) and a second one format_aicourse builds itself (class `.aicourse-player-close`, in its
+  `amd/src/player.js`, "merged" into the top row — core's own button is left behind, hidden, in the
+  collapsed strip). format_aicourse's button takes its label from its own `player_closeindex`
+  string, which our mustache override never reaches. We never edit format_aicourse's code or lang
+  file, so `javascript/lmslabs.js` copies the label straight off core's close button (`.drawertoggle
+  [aria-label]`) onto `.aicourse-player-close` with a `MutationObserver` on the drawer (the button is
+  built once, the first time the index merges, so no re-sync is needed after that). If this label
+  ever looks wrong again, check the live DOM for `.aicourse-player-close` specifically — it is a
+  different element from the one `{{$closebuttontext}}` in `templates/saas.mustache` controls.
