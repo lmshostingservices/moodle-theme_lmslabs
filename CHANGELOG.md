@@ -2,6 +2,10 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.15] - 2026-12-22
+
+Nothing to do after upgrading. The theme font (Noto Sans, the Moodle Design System typeface, or the font you pick in the theme settings) now wins over a font another plugin publishes, so the whole site and the plugin players use one typeface.
+
 ## [v1.9.14] - 2026-12-22
 
 Nothing to do after upgrading. The course index no longer covers the section content (the page moves over to make room), and the extra arrow button beside the page is gone: the top bar button is the only one.

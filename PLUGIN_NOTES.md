@@ -112,3 +112,5 @@ Released and distributed entirely through the LMS Labs pipeline: GitHub (source 
 `lms-labs-plugin-release` pipeline → `lms-labs.com` storefront/docs/Replit → Quick Links
 (`block_aiplugin_nav`) → Moodle Marketplace (separately). See `moodle-plugin-live-everywhere` for
 the full checklist of places a release has to reach.
+
+- Font: another plugin can publish `--site-font-family` (Inter) and apply it to body, headings and controls; `scss/mds/_bridge.scss` redefines that variable to the theme font with `!important` (1.9.15).

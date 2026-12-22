@@ -26,6 +26,13 @@
 // ---------------------------------------------------------------------
 // 1. Type foundations
 // ---------------------------------------------------------------------
+// Another plugin on a site can publish its own --site-font-family (Inter) and apply it to body, headings
+// and controls. The theme font (Noto Sans, the MDS typeface, or the font chosen in the theme settings) wins.
+html:root,
+html body.mds-premium {
+    --site-font-family: var(--ll-font, var(--mds-font-family-base)), "Noto Sans", system-ui, sans-serif !important; // stylelint-disable-line declaration-no-important
+}
+
 :where(body.mds-premium) {
     font-family: var(--ll-font, var(--mds-font-family-base)), "Noto Sans", system-ui, sans-serif;
     color: var(--mds-text-default);
