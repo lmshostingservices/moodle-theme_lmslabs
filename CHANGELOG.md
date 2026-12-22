@@ -2,6 +2,27 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.6] - 2026-12-22
+
+Nothing to do after upgrading — this only does anything on a course using the AI Course Format
+with its player-style course index. **Not yet verified against a live Moodle site** (see note
+below).
+
+Two fixes to the left-hand course index's own header strip (course name, progress ring, course
+logo), reported live straight after v1.9.5 shipped:
+
+- The header could scroll out of view. Our own CSS makes the course index's content area scroll
+  as one box, and the format inserts this header as the very first thing inside that box, right
+  before the activity list — so expanding a section long enough to need scrolling carried the
+  header away with it, leaving the top of the sidebar blank. The header is now pinned to the top
+  of that scroll area, so it stays on screen no matter how far the list below it scrolls.
+- The header could also be stuck permanently blank for anyone who had ever collapsed the old
+  drop-down banner before this theme removed its chevron: the format sizes both from one shared
+  setting, and with the chevron gone there was no longer any control left to re-expand it. The
+  header's size is now forced back to the format's own normal, expanded geometry regardless of
+  that saved setting, since this theme's own top bar already shows the course name and progress
+  and the banner itself stays hidden either way.
+
 ## [v1.9.5] - 2026-12-22
 
 Nothing to do after upgrading — this only does anything on a course using the AI Course Format,

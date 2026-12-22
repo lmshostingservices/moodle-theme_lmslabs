@@ -15536,9 +15536,49 @@ body.ll-app.ll-formatsync.aicourse-player-on #theme_boost-drawers-courseindex {
     #aicourse-player-header {
         margin-inline: 0;
         border-radius: 0;
+        // Our own .drawercontent rule (further up this file) makes .drawercontent itself the
+        // scrolling box, and format_aicourse inserts this header as that same box's first child,
+        // immediately before .courseindex -- so header and section list are one scroll region.
+        // Expanding a section lengthens the list enough to scroll, and the header -- being plain,
+        // in-flow content at the top of that same box -- scrolls away with it instead of staying
+        // put: reported live as "the logo, progress and course title disappear" the moment a
+        // section with enough activities is opened. Pinned to the top of its own scroll
+        // container, it now stays on screen exactly like a sticky table header, whatever the list
+        // beneath it does. Needs its own opaque background (format_aicourse's own token, falling
+        // back to its default) so the scrolling list doesn't show through underneath it, and a
+        // z-index above the list so a hovered/focused row's own box-shadow doesn't paint over it.
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--acf-player-header-bg, var(--acf-player-header-default));
     }
     .drawerheader {
         padding-inline-end: 0;
+    }
+}
+
+// format_aicourse sizes the course index's own header band (course name, progress ring, the
+// course/site logo) from the SAME shared token the hero banner uses (--acf-topblock), and
+// collapses both together to zero height under one body class, aicourse-hero-collapsed, which
+// is set server-side from a saved per-user preference -- toggled, until now, only by the hero's
+// own chevron handle (.aicourse-hero-collapse). We hide that whole hero (its content is
+// relocated into our own top bar), chevron handle included, so once a user has ever collapsed
+// it, there is no control left anywhere to expand it again -- the drawer header stays shut
+// forever, which is the "blank dot where the course name/progress/logo used to be" fault. Since
+// our top bar already carries that course name/progress and we hide the hero regardless, the
+// hero's own collapsed state should never reach the drawer at all: force the header band back to
+// format_aicourse's own normal (expanded) geometry, matching its un-collapsed rule
+// (styles.css, body.aicourse-player-on .aicourse-player-header) property for property so it
+// looks identical to a never-collapsed header, just permanently so.
+body.ll-app.ll-formatsync.aicourse-player-on.aicourse-hero-collapsed {
+    --acf-topblock: 126px !important;
+    #aicourse-player-header {
+        block-size: calc(var(--acf-topblock) - var(--acf-drawerstrip)) !important;
+        min-block-size: calc(var(--acf-topblock) - var(--acf-drawerstrip)) !important;
+        padding: var(--acf-space-3) var(--acf-space-4) var(--acf-space-6) !important;
+        border-block-end: 1px solid var(--acf-player-line) !important;
+        overflow: visible !important;
+        visibility: visible !important;
     }
 }
 
