@@ -133,9 +133,8 @@
             <button type="button" class="ll-iconbtn ll-ci-toggle" data-toggler="drawers" data-action="toggle"
                     data-target="theme_boost-drawers-courseindex" aria-controls="theme_boost-drawers-courseindex"
                     aria-expanded="{{#courseindexopen}}true{{/courseindexopen}}{{^courseindexopen}}false{{/courseindexopen}}"
-                    data-open-label="{{#str}}opendrawerindex, core{{/str}}" data-close-label="{{#str}}closecourseindex, core{{/str}}"
-                    title="{{#courseindexopen}}{{#str}}closecourseindex, core{{/str}}{{/courseindexopen}}{{^courseindexopen}}{{#str}}opendrawerindex, core{{/str}}{{/courseindexopen}}"
-                    aria-label="{{#courseindexopen}}{{#str}}closecourseindex, core{{/str}}{{/courseindexopen}}{{^courseindexopen}}{{#str}}opendrawerindex, core{{/str}}{{/courseindexopen}}">
+                    title="{{#str}}courseindextoggle, theme_lmslabs{{/str}}"
+                    aria-label="{{#str}}courseindextoggle, theme_lmslabs{{/str}}">
                 {{{i.courseindex}}}
             </button>
             {{/courseindex}}
@@ -305,7 +304,7 @@
                     {{$drawerpreferencename}}drawer-open-index{{/drawerpreferencename}}
                     {{$drawerstate}}show-drawer-left{{/drawerstate}}
                     {{$tooltipplacement}}right{{/tooltipplacement}}
-                    {{$closebuttontext}}{{#str}}closecourseindex, core{{/str}}{{/closebuttontext}}
+                    {{$closebuttontext}}{{#str}}courseindexclose, theme_lmslabs{{/str}}{{/closebuttontext}}
                     {{$closebuttonicon}}{{{i.panelclose}}}{{/closebuttonicon}}
                 {{/ theme_boost/drawer}}
             {{/courseindex}}

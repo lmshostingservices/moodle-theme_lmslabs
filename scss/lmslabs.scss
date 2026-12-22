@@ -619,6 +619,10 @@ body.ll-immersive:not(.ll-formatsync) {
     height: var(--ll-topbar-h);
     padding: 0 16px 0 20px;
     border-bottom: 1px solid var(--ll-line);
+    // Same soft shading as the course index drawer's own shadow (Jamie, 22 Dec 2026), so the top
+    // bar reads as elevated above the page the same way the drawer reads as elevated over the course.
+    // !important: a lighter shadow (0 2px 4px) was coming from elsewhere in the cascade and winning.
+    box-shadow: 0 16px 40px rgba(15, 23, 42, .22) !important;
     background: var(--ll-surface);
     flex: 0 0 auto;
     position: relative;
@@ -17189,6 +17193,7 @@ body.ll-app header.ll-topbar .ll-cz-completion.aicourse-ring-container-grade {
 body.ll-app.ll-formatsync .drawer-toggles {
     display: none !important;
 }
+
 @media (min-width: 992px) {
     body.ll-app.ll-formatsync.path-course-view #page-wrapper .ll-body > #page.show-drawer-left {
         box-sizing: border-box;

@@ -114,3 +114,16 @@ Released and distributed entirely through the LMS Labs pipeline: GitHub (source 
 the full checklist of places a release has to reach.
 
 - Font: another plugin can publish `--site-font-family` (Inter) and apply it to body, headings and controls; `scss/mds/_bridge.scss` redefines that variable to the theme font with `!important` (1.9.15).
+- Course index tooltips are fixed strings, not dynamic (1.9.16, Jamie 22 Dec 2026): the top bar
+  `.ll-ci-toggle` button always says "Open/Close Course Index" (`theme_lmslabs/courseindextoggle`),
+  and the drawer's own native close "X" always says "Close the Course Index"
+  (`theme_lmslabs/courseindexclose`, wired through the `{{$closebuttontext}}` override block in
+  `theme_boost/drawer`). The JS `MutationObserver` on the drawer's `show` class only keeps
+  `aria-expanded` in sync now — it no longer swaps the title/aria-label text between an
+  open/close pair (that was the 1.9.9–1.9.12 behaviour; Jamie asked for a fixed label instead).
+- `.ll-topbar`'s bottom edge carries the same `box-shadow: 0 16px 40px rgba(15, 23, 42, .22)` as the
+  open course-index drawer (`#theme_boost-drawers-courseindex.show`), so the two read as similarly
+  "elevated" (1.9.16). Declared `!important` because something elsewhere in the cascade was already
+  setting a much lighter `0 2px 4px rgba(0,0,0,.08)` on `.ll-topbar` that would otherwise win; its
+  source was never tracked down (not in this repo's own scss under a plain grep for "2px 4px") —
+  worth finding properly if a future shadow change on the top bar doesn't take effect.

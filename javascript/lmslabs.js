@@ -1479,16 +1479,15 @@ var start = function() {
         window.location.href = cfg.wwwroot + '/theme/lmslabs/messages.php' + (id ? '?id=' + id : '');
     }, true);
 
-    // Format sync: keep the course index button's tooltip and label in step with the drawer, however it was toggled.
+    // Format sync: keep the course index button's aria-expanded in step with the drawer, however it was
+    // toggled. The button's own label is a fixed "Open/Close Course Index" (Jamie, 22 Dec 2026) -- only
+    // aria-expanded reflects state, not the title/aria-label text.
     var ciToggle = document.querySelector('.ll-ci-toggle');
     var ciDrawer = document.getElementById('theme_boost-drawers-courseindex');
     if (ciToggle && ciDrawer && window.MutationObserver) {
         var syncCi = function() {
             var open = ciDrawer.classList.contains('show');
-            var label = ciToggle.getAttribute(open ? 'data-close-label' : 'data-open-label');
             ciToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            ciToggle.setAttribute('title', label);
-            ciToggle.setAttribute('aria-label', label);
         };
         new MutationObserver(syncCi).observe(ciDrawer, {attributes: true, attributeFilter: ['class']});
         syncCi();

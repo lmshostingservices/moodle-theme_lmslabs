@@ -2,6 +2,10 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.16] - 2026-12-22
+
+Nothing to do after upgrading. Fixes the tooltip text on the course index's two buttons: the top bar button now always says "Open/Close Course Index" (it no longer switches wording depending on whether the index is open), and the X that closes the index drawer itself now says "Close the Course Index". The top bar's bottom edge now carries the same soft shadow as the course index drawer, so it reads as elevated the same way.
+
 ## [v1.9.15] - 2026-12-22
 
 Nothing to do after upgrading. The theme font (Noto Sans, the Moodle Design System typeface, or the font you pick in the theme settings) now wins over a font another plugin publishes, so the whole site and the plugin players use one typeface.
