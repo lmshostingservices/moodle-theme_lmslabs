@@ -49,6 +49,8 @@ MAP = {
     'log-in': 'right-to-bracket', 'user-cog': 'user-gear',
     # New for v1.6.0 (EU AI Act transparency).
     'robot': 'robot', 'circle-info': 'circle-info', 'scale': 'scale-balanced',
+    # New for v1.9.4 (Need help popover).
+    'circle-question': 'circle-question',
 }
 
 src = (THEME / 'classes/local/icons.php').read_text()

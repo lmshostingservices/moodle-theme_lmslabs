@@ -2,6 +2,31 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.5] - 2026-12-22
+
+Nothing to do after upgrading — this only does anything on a course using the AI Course Format,
+and is on by default there. **Not yet verified against a live Moodle site** (see note below).
+
+### Added
+- On a course using the AI Course Format (format_aicourse), the course's own Course home, Grades,
+  AI Tutor, progress and (on an activity page) previous/next activity controls now move into the
+  top bar, and the separate banner underneath it is hidden. The top bar's breadcrumb trail is
+  replaced by this while it's active. Any other course format is unaffected either way.
+- New setting: **Combine course navigation into the top bar** (Appearance → LMS Labs). On by
+  default; switch it off to keep the course format's own banner instead.
+- The activity-page completion indicator covers all three real states: the clickable manual
+  toggle, the static automatic tick/pending ring, and the graded-activity mark — each with a
+  hover tooltip naming the owning section and the completion condition.
+
+### Implementation note
+This moves the AI Course Format's own hero elements into the top bar with JavaScript (it doesn't
+touch format_aicourse's code), so its existing click handlers — the AI Tutor toggle, manual
+completion, banner generate/remove — keep working unchanged. It has been checked for syntax and
+against Moodle's own code-style checker, but **not yet exercised on a live Moodle course with the
+AI Course Format installed** — there wasn't one reachable to test against while building this.
+Please click through a real course (home page, a section, and an activity, in both a learner and
+a teacher/editing-mode view) before this goes out to anyone.
+
 ## [v1.9.4] - 2026-12-22
 
 Nothing to do after upgrading.

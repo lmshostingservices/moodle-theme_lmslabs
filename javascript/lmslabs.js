@@ -825,6 +825,91 @@ var start = function() {
         });
     }
 
+    // Course zone — on a course using the AI Course Format (format_aicourse), with the
+    // "Combine course navigation into the top bar" setting on, move that course format's own
+    // hero controls into the top bar and hide the original hero banner. Real DOM nodes are
+    // moved, not cloned or rebuilt, so any click handlers format_aicourse's own JS already bound
+    // to them (the AI Tutor toggle, the manual-completion toggle, the banner generate/remove
+    // buttons) keep working exactly as before — this theme never touches format_aicourse's code.
+    var coursezone = document.querySelector('[data-ll-coursezone]');
+    if (coursezone) {
+        var hero = document.querySelector('[data-aicourse-hero]');
+        if (hero) {
+            // The hero's own inline style carries the course's accent-colour custom properties.
+            // Copy it onto the new container so anything relocated out of the hero still resolves
+            // the same colours instead of falling back to the page default.
+            if (hero.getAttribute('style')) {
+                coursezone.setAttribute('style',
+                    (coursezone.getAttribute('style') || '') + ';' + hero.getAttribute('style'));
+            }
+
+            var home = hero.querySelector('.aicourse-hero-home');
+            var grades = hero.querySelector('.aicourse-hero-grades');
+            var aitutor = hero.querySelector('.aicourse-ai-toggle');
+            var manualToggle = hero.querySelector('.aicourse-hero-completion-toggle');
+            var staticCompletion = !manualToggle ? hero.querySelector('.aicourse-completion-ring-container') : null;
+            var courseRing = hero.querySelector('.aicourse-progress-ring-container');
+            var prevNav = hero.querySelector('.aicourse-hero-nav-prev');
+            var nextNav = hero.querySelector('.aicourse-hero-nav-next');
+            var titleEl = hero.querySelector('.aicourse-hero-title');
+            var sectionLabelEl = hero.querySelector('.aicourse-hero-section-label');
+            var completionLabelEl = hero.querySelector('.aicourse-completion-label');
+            var generateBtn = hero.querySelector('.aicourse-ai-generate-banner');
+            var removeBtn = hero.querySelector('.aicourse-ai-delete-banner');
+
+            // Left cluster: Course home, Grades, AI Tutor — same on every page this appears on.
+            if (home) { home.classList.add('ll-cz-icon'); coursezone.appendChild(home); }
+            if (grades) { grades.classList.add('ll-cz-icon'); coursezone.appendChild(grades); }
+            if (aitutor) { aitutor.classList.add('ll-cz-icon', 'll-cz-icon-ai'); coursezone.appendChild(aitutor); }
+
+            var isActivity = !!(manualToggle || staticCompletion);
+
+            if (isActivity) {
+                // One combined tooltip (section name + completion condition), built from text
+                // already in the page — no change needed in format_aicourse to get it.
+                var section = sectionLabelEl ? sectionLabelEl.textContent.trim() : '';
+                var condition = completionLabelEl ? completionLabelEl.textContent.trim() : '';
+                var combined = section && condition ? (section + ' · ' + condition) : (section || condition);
+
+                if (prevNav) { prevNav.classList.add('ll-cz-nav'); coursezone.appendChild(prevNav); }
+
+                var completionEl = manualToggle || staticCompletion;
+                if (completionEl) {
+                    completionEl.classList.add('ll-cz-completion');
+                    if (combined) { completionEl.title = combined; }
+                    coursezone.appendChild(completionEl);
+                }
+                if (titleEl) {
+                    var titlewrap = document.createElement('div');
+                    titlewrap.className = 'll-cz-titlewrap';
+                    if (combined) { titlewrap.title = combined; }
+                    titleEl.classList.add('ll-cz-title');
+                    titlewrap.appendChild(titleEl);
+                    coursezone.appendChild(titlewrap);
+                }
+                if (nextNav) { nextNav.classList.add('ll-cz-nav'); coursezone.appendChild(nextNav); }
+            } else {
+                if (courseRing) { courseRing.classList.add('ll-cz-ring'); coursezone.appendChild(courseRing); }
+                if (titleEl) {
+                    var titlewrap2 = document.createElement('div');
+                    titlewrap2.className = 'll-cz-titlewrap';
+                    titleEl.classList.add('ll-cz-title');
+                    titlewrap2.appendChild(titleEl);
+                    coursezone.appendChild(titlewrap2);
+                }
+            }
+
+            // Teachers' banner management (generate/remove) has no other home once the original
+            // hero is hidden, so it rides along at the end rather than being lost.
+            if (generateBtn) { generateBtn.classList.add('ll-cz-icon'); coursezone.appendChild(generateBtn); }
+            if (removeBtn) { removeBtn.classList.add('ll-cz-icon'); coursezone.appendChild(removeBtn); }
+
+            // Nothing left in the original banner needs to be seen — everything useful in it has
+            // been relocated, not duplicated.
+            hero.hidden = true;
+        }
+    }
+
     // Need help — icon toggles a popover, each row copies its value to the clipboard.
     var contact = document.querySelector('[data-ll-contact]');
     if (contact) {

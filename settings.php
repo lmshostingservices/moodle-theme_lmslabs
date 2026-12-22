@@ -108,6 +108,14 @@ if ($ADMIN->fulltree) {
             0
         )
     );
+    $settings->add(
+        new admin_setting_configcheckbox(
+            'theme_lmslabs/integratedcoursebar',
+            get_string('integratedcoursebar', 'theme_lmslabs'),
+            get_string('integratedcoursebar_desc', 'theme_lmslabs'),
+            1
+        )
+    );
 
     // Typography.
     $settings->add(new admin_setting_heading('theme_lmslabs/typeheading', get_string('typeheading', 'theme_lmslabs'), ''));

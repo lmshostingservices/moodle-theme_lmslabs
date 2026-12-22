@@ -657,6 +657,148 @@ body.ll-immersive {
         }
     }
 }
+
+// Course zone — the AI Course Format's own hero controls, relocated here by
+// javascript/lmslabs.js (see "Course zone" there) when a course uses that format and the
+// "Combine course navigation into the top bar" setting is on. Takes the breadcrumb trail's
+// place, so it shares its flex:1 / min-width:0 / centred layout.
+.ll-coursezone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    padding: 0 2px;
+
+    // The icon cluster relocated from the hero (Course home, Grades, AI Tutor, and, for a
+    // teacher, the banner generate/remove buttons). These arrive as format_aicourse's own
+    // <a>/<button> elements with that plugin's own classes, styled there for a dark hero
+    // background — restyle them here for the light top bar instead.
+    .ll-cz-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        border: 0;
+        border-radius: var(--mds-border-radius-md);
+        background: transparent;
+        color: var(--ll-muted);
+        cursor: pointer;
+        transition: background-color .12s ease, color .12s ease;
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+        &:hover {
+            background: var(--ll-hover);
+            color: var(--ll-ink);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--ll-accent);
+            outline-offset: 1px;
+        }
+    }
+    .ll-cz-icon-ai {
+        color: var(--ll-accent);
+        background: var(--ll-accent-soft);
+        &:hover {
+            background: var(--ll-accent-soft);
+            color: var(--ll-accent);
+        }
+    }
+
+    // The course/section progress ring. format_aicourse draws its background circle and arc
+    // with inline stroke colours meant for a dark banner; override both by their own classes
+    // so the ring reads correctly against the light bar. The green "done" arc is left as-is.
+    .ll-cz-ring {
+        flex: 0 0 auto;
+        width: 26px;
+        height: 26px;
+        .aicourse-progress-ring-bg {
+            stroke: var(--ll-line-strong);
+        }
+        .aicourse-progress-ring-text {
+            fill: var(--ll-ink);
+            font-size: 8px;
+            font-weight: 700;
+        }
+    }
+
+    // Course/section/activity title, relocated with its wrapping element replaced by this one
+    // (format_aicourse's own title wrap is left behind in the hidden hero).
+    .ll-cz-titlewrap {
+        display: flex;
+        min-width: 0;
+        max-width: 260px;
+    }
+    .ll-cz-title {
+        font-size: var(--mds-font-size-paragraph-small);
+        font-weight: 700;
+        color: var(--ll-ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    // Previous/next activity chevrons (activity page only — there is deliberately no
+    // section-to-section stepper here; go to course home and pick the section instead).
+    .ll-cz-nav {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        flex: 0 0 auto;
+        color: var(--ll-muted);
+        &:hover {
+            color: var(--ll-ink);
+        }
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    // Activity-page completion indicator — covers all three real states: the clickable manual
+    // toggle, the static automatic ring (done/pending), and the graded-activity display.
+    .ll-cz-completion {
+        flex: 0 0 auto;
+        display: inline-grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border: 0;
+        border-radius: var(--mds-border-radius-md);
+        background: none;
+        cursor: default;
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+        &.aicourse-hero-completion-toggle {
+            cursor: pointer;
+            &:hover {
+                background: var(--ll-hover);
+            }
+        }
+        .aicourse-completion-ring-bg,
+        .aicourse-completion-pending circle {
+            stroke: var(--ll-line-strong);
+        }
+        .aicourse-completion-pending path {
+            stroke: var(--ll-faint);
+        }
+        .aicourse-grade-display {
+            font-size: var(--mds-font-size-paragraph-small);
+            font-weight: 700;
+            color: var(--ll-ink);
+            background: var(--ll-subtle);
+            border-radius: var(--mds-border-radius-md);
+            padding: 2px 6px;
+        }
+    }
+}
 body.ll-app #page-header #page-navbar,
 body.ll-app #page-header .breadcrumb {
     display: none;

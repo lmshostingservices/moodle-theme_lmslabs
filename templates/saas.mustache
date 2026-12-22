@@ -161,11 +161,16 @@
                 </div>
             </nav>
             {{/isloggedin}}
+            {{#showcoursezone}}
+            <div class="ll-coursezone" data-ll-coursezone></div>
+            {{/showcoursezone}}
+            {{^showcoursezone}}
             <div class="ll-crumbs">{{{breadcrumb}}}</div>
+            {{/showcoursezone}}
             {{#contact}}
             <div class="ll-contact" data-ll-contact>
                 <button type="button" class="ll-iconbtn ll-contact-btn" data-ll-contact-toggle aria-haspopup="dialog" aria-expanded="false"
-                        title="{{#str}}needhelp, theme_lmslabs{{/str}}" aria-label="{{#str}}needhelp, theme_lmslabs{{/str}}">{{{i.mail}}}</button>
+                        title="{{#str}}needhelp, theme_lmslabs{{/str}}" aria-label="{{#str}}needhelp, theme_lmslabs{{/str}}">{{{i.help}}}</button>
                 <div class="ll-popover ll-contact-pop" role="dialog" aria-label="{{#str}}needhelp, theme_lmslabs{{/str}}" hidden data-ll-contact-menu>
                     <div class="ll-pop-head">
                         <div class="ll-pop-title">{{#str}}needhelp, theme_lmslabs{{/str}}</div>

@@ -182,6 +182,14 @@ if ($courseindex && !$formatsync) {
 // Personal shortcut icons in the top bar, rebuilt from the role-aware menus on every page.
 $shortcutbar = isloggedin() && !isguestuser() ? \theme_lmslabs\local\shortcuts::bar($PAGE) : [];
 
+// Course zone: on a course using the AI Course Format, with the setting on (default), the course's
+// own home/grades/AI Tutor/progress/activity-nav controls move into the top bar in place of the
+// breadcrumb trail, and javascript/lmslabs.js relocates the real hero elements into it and hides
+// the hero banner. Any other course format is unaffected; this is purely additive for aicourse.
+$showcoursezone = $incourse
+    && $course->format === 'aicourse'
+    && (bool) get_config('theme_lmslabs', 'integratedcoursebar');
+
 // Top bar actions.
 $studentview = null;
 if ($incourse && isloggedin() && !isguestuser()) {
@@ -478,6 +486,7 @@ $templatecontext = [
     'dashurl' => (new moodle_url('/my/'))->out(false),
     'dashactive' => in_array($PAGE->pagetype, ['my-index'], true),
     'coursesactive' => strpos($PAGE->url->get_path(false), '/theme/lmslabs/courses.php') !== false,
+    'showcoursezone' => $showcoursezone,
     'canaccent' => $canaccent,
     'swatches' => $swatches,
     'accent' => theme_lmslabs_accent(),
@@ -496,6 +505,7 @@ $templatecontext = [
         'dash' => icons::svg('layout-dashboard'),
         'courses' => icons::svg('book-open'),
         'mail' => icons::svg('mail'),
+        'help' => icons::svg('circle-question'),
         'phone' => icons::svg('phone'),
         'eye' => icons::svg('eye'),
         'undo' => icons::svg('undo-2'),
