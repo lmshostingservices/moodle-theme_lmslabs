@@ -825,6 +825,59 @@ var start = function() {
         });
     }
 
+    // Need help — icon toggles a popover, each row copies its value to the clipboard.
+    var contact = document.querySelector('[data-ll-contact]');
+    if (contact) {
+        var contactBtn = contact.querySelector('[data-ll-contact-toggle]');
+        var contactMenu = contact.querySelector('[data-ll-contact-menu]');
+        contactBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            contactMenu.hidden = !contactMenu.hidden;
+            contactBtn.setAttribute('aria-expanded', contactMenu.hidden ? 'false' : 'true');
+        });
+        document.addEventListener('click', function(e) {
+            if (!contactMenu.hidden && !contact.contains(e.target)) {
+                contactMenu.hidden = true;
+                contactBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+        contact.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                contactMenu.hidden = true;
+                contactBtn.focus();
+            }
+        });
+        contactMenu.querySelectorAll('[data-ll-copy]').forEach(function(row) {
+            row.addEventListener('click', function() {
+                var value = row.getAttribute('data-ll-copy');
+                var done = function() {
+                    toast(row.getAttribute('data-ll-copied'));
+                    contactMenu.hidden = true;
+                    contactBtn.setAttribute('aria-expanded', 'false');
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(value).then(done).catch(function() {
+                        toast(str('contact_copy_failed'), true);
+                    });
+                } else {
+                    var temp = document.createElement('textarea');
+                    temp.value = value;
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    try {
+                        document.execCommand('copy');
+                        done();
+                    } catch (e) {
+                        toast(str('contact_copy_failed'), true);
+                    }
+                    temp.remove();
+                }
+            });
+        });
+    }
+
     // Avatar menu.
     var um = document.querySelector('[data-ll-um]');
     if (um) {

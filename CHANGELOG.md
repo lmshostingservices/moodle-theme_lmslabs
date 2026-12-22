@@ -2,6 +2,14 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.4] - 2026-12-22
+
+Nothing to do after upgrading.
+
+### Changed
+- The "My courses" back pill, shown in the top bar when the side menu is hidden, is icon-only now — it was showing both the arrow icon and a "My courses" text label, which took up more room than it needed to. The label is still there for screen readers.
+- "Need help?" in the top bar is now a single icon that opens a small popover, instead of always showing the full email address and phone number as text. Clicking an address or number in the popover copies it to the clipboard rather than opening a mail or dialer app.
+
 ## [v1.9.3] - 2026-12-22
 
 Hotfix for v1.9.2, found in review rather than reported. Nothing to do after upgrading.

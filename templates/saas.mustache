@@ -130,7 +130,7 @@
                 {{{i.search}}}
             </button>
             {{#immersive}}
-            <a class="ll-pill ll-back" href="{{mycoursesurl}}">{{{i.back}}}<span>{{#str}}mycourses{{/str}}</span></a>
+            <a class="ll-pill ll-back" href="{{mycoursesurl}}" title="{{#str}}mycourses{{/str}}">{{{i.back}}}<span class="visually-hidden sr-only">{{#str}}mycourses{{/str}}</span></a>
             {{/immersive}}
             {{#isloggedin}}
             <nav class="ll-navicons" aria-label="{{#str}}quicklinks, theme_lmslabs{{/str}}">
@@ -163,10 +163,27 @@
             {{/isloggedin}}
             <div class="ll-crumbs">{{{breadcrumb}}}</div>
             {{#contact}}
-            <div class="ll-topcontact" aria-label="{{#str}}needhelp, theme_lmslabs{{/str}}">
-                <span class="ll-topcontact-label">{{#str}}needhelp, theme_lmslabs{{/str}}</span>
-                {{#email}}<a href="mailto:{{email}}">{{{i.mail}}}<span>{{email}}</span></a>{{/email}}
-                {{#phone}}<a href="tel:{{phonelink}}">{{{i.phone}}}<span>{{phone}}</span></a>{{/phone}}
+            <div class="ll-contact" data-ll-contact>
+                <button type="button" class="ll-iconbtn ll-contact-btn" data-ll-contact-toggle aria-haspopup="dialog" aria-expanded="false"
+                        title="{{#str}}needhelp, theme_lmslabs{{/str}}" aria-label="{{#str}}needhelp, theme_lmslabs{{/str}}">{{{i.mail}}}</button>
+                <div class="ll-popover ll-contact-pop" role="dialog" aria-label="{{#str}}needhelp, theme_lmslabs{{/str}}" hidden data-ll-contact-menu>
+                    <div class="ll-pop-head">
+                        <div class="ll-pop-title">{{#str}}needhelp, theme_lmslabs{{/str}}</div>
+                        <div class="ll-pop-sub">{{#str}}contact_copy_hint, theme_lmslabs{{/str}}</div>
+                    </div>
+                    {{#email}}
+                    <button type="button" class="ll-contact-row" title="{{#str}}contact_click_copy, theme_lmslabs{{/str}}"
+                            data-ll-copy="{{email}}" data-ll-copied="{{#str}}contact_email_copied, theme_lmslabs{{/str}}">
+                        {{{i.mail}}}<span>{{email}}</span>
+                    </button>
+                    {{/email}}
+                    {{#phone}}
+                    <button type="button" class="ll-contact-row" title="{{#str}}contact_click_copy, theme_lmslabs{{/str}}"
+                            data-ll-copy="{{phone}}" data-ll-copied="{{#str}}contact_phone_copied, theme_lmslabs{{/str}}">
+                        {{{i.phone}}}<span>{{phone}}</span>
+                    </button>
+                    {{/phone}}
+                </div>
             </div>
             {{/contact}}
             <div class="ll-actions">

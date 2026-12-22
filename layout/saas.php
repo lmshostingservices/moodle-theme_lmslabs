@@ -370,6 +370,7 @@ $jsconfig = [
         'searching' => get_string('palette_searching', 'theme_lmslabs'),
         'saved' => get_string('accentsaved', 'theme_lmslabs'),
         'savefailed' => get_string('accentfailed', 'theme_lmslabs'),
+        'contact_copy_failed' => get_string('contact_copy_failed', 'theme_lmslabs'),
         'drop_click' => get_string('drop_click', 'theme_lmslabs'),
         'drop_choose' => get_string('drop_choose', 'theme_lmslabs'),
         'drop_or' => get_string('drop_or', 'theme_lmslabs'),
