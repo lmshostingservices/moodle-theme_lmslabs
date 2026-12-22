@@ -17127,7 +17127,7 @@ body.ll-app .ll-main .trainingmatrix-container .tm-header {
 
 
 // ---------------------------------------------------------------------
-// Course index as an overlay for every role (v1.9.9).
+// Course index as an overlay for every role (v1.9.10).
 // One top bar button (.ll-ci-toggle) opens and closes it for student, teacher and admin alike, and it
 // floats over the course instead of taking a column, so the course keeps its full width in every view.
 // ---------------------------------------------------------------------
@@ -17135,21 +17135,19 @@ body.ll-app.ll-formatsync #page-wrapper .ll-body {
     position: relative;
 }
 body.ll-app.ll-formatsync #page-wrapper .ll-body > #theme_boost-drawers-courseindex {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 1035;
-    height: auto;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    height: auto !important;
+    z-index: 1035 !important;
     &.show {
         box-shadow: 0 16px 40px rgba(15, 23, 42, .22);
     }
 }
-body.ll-app.ll-formatsync #page-wrapper .ll-body > #page.drawers,
-body.ll-app.ll-formatsync #page-wrapper .ll-body > #page.drawers.show-drawer-left,
-body.ll-app.ll-formatsync.drawer-open-index #page-wrapper .ll-body > #page.drawers {
+body.ll-app.ll-formatsync #page-wrapper .ll-body > #page,
+body.ll-app.ll-formatsync.drawer-open-index #page-wrapper .ll-body > #page {
     margin-left: 0 !important;
-    padding-left: 0 !important;
     width: 100%;
 }
 body.ll-app.ll-formatsync .ll-ci-toggle[aria-expanded="true"] {

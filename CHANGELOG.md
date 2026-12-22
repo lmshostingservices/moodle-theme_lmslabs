@@ -2,6 +2,11 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.10] - 2026-12-22
+
+Nothing to do after upgrading. The course index now floats over the course for every role as intended in 1.9.9 (it
+was still shrinking the page on some views).
+
 ## [v1.9.9] - 2026-12-22
 
 Nothing to do after upgrading. **One course index button for everyone.** In courses that use the AI course
