@@ -864,6 +864,19 @@ body.ll-immersive:not(.ll-formatsync) {
             padding: 2px 6px;
         }
     }
+    // A graded activity (a numeric mark, not a plain done/pending ring) nests an
+    // .aicourse-grade-display pill INSIDE this same element instead of drawing a ring -- format_
+    // aicourse sizes that pill to its own content (inline-size: auto) and to a 44px row height,
+    // both well past the plain ring's fixed 32x32 box above. inline-grid with place-items:center
+    // never clips an oversized grid item by default, so the pill simply overflowed the 32px box
+    // to the left -- straight over the title beside it, reported live as "50/100" sitting on top
+    // of "Active Listening for Chefs". Let the box size to the pill it actually holds instead of
+    // clamping it: the 32px values above become a floor, not a fixed square.
+    &:has(.aicourse-grade-display) {
+        width: auto !important;
+        height: auto !important;
+        padding: 0 2px;
+    }
 }
 body.ll-app #page-header #page-navbar,
 body.ll-app #page-header .breadcrumb {
@@ -1286,7 +1299,14 @@ body.ll-app .main-inner {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 0;
+    // "No padding whatsoever, right to the edge everywhere" was about the outer frame -- the
+    // gap/rounded-corner "floating card" treatment against the window edges, fixed above on
+    // .ll-main/.stickyfooter. It was never about the content itself touching the top bar: with
+    // every side zeroed here too, the page heading sat flush against the bar's bottom edge, no
+    // breathing room at all. Left/right/bottom stay flush (format_aicourse's own hero and the
+    // course-index drawer already run edge to edge below this bar); only the top gets space back,
+    // since it's the one edge every page's own heading actually touches.
+    padding: var(--mds-spacing-xl) 0 0;
     background: transparent;
     border-radius: 0;
     box-shadow: none;

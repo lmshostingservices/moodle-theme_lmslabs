@@ -2,6 +2,23 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.7] - 2026-12-22
+
+Nothing to do after upgrading. Two more fixes found during the same round of live testing as
+v1.9.6, on a course using the AI Course Format. **Not yet verified against a live Moodle site**
+(see note below).
+
+- On a graded activity, the course/section/activity progress indicator in the top bar can show a
+  raw mark ("50/100") instead of a plain ring. That mark is rendered by the format as a pill
+  sized to its own text, inside the same 32px box we use for the plain ring — so the pill simply
+  overflowed that box to the left, landing on top of the activity title beside it. The box now
+  sizes itself to whichever of the two it actually holds, instead of clamping both to one fixed
+  size.
+- Every page's content sat flush against the bottom edge of the top bar, with no breathing room
+  at all — a side effect of the edge-to-edge frame fix in v1.9.5, which was meant for the outer
+  frame's edges, not the gap between the bar and a page's own heading. Top padding is back; left,
+  right and bottom stay flush as before.
+
 ## [v1.9.6] - 2026-12-22
 
 Nothing to do after upgrading — this only does anything on a course using the AI Course Format

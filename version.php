@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_lmslabs';
-$plugin->version   = 2026122212;
-$plugin->release   = '1.9.6';
-$plugin->release_prev = '1.9.5';
+$plugin->version   = 2026122213;
+$plugin->release   = '1.9.7';
+$plugin->release_prev = '1.9.6';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->requires  = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 503];
