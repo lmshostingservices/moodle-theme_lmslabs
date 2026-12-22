@@ -129,9 +129,21 @@
             <button type="button" class="ll-iconbtn ll-mobile-search" data-ll-action="palette" aria-label="{{#str}}search, theme_lmslabs{{/str}}">
                 {{{i.search}}}
             </button>
+            {{#courseindex}}
+            <button type="button" class="ll-iconbtn ll-ci-toggle" data-toggler="drawers" data-action="toggle"
+                    data-target="theme_boost-drawers-courseindex" aria-controls="theme_boost-drawers-courseindex"
+                    aria-expanded="{{#courseindexopen}}true{{/courseindexopen}}{{^courseindexopen}}false{{/courseindexopen}}"
+                    data-open-label="{{#str}}opendrawerindex, core{{/str}}" data-close-label="{{#str}}closecourseindex, core{{/str}}"
+                    title="{{#courseindexopen}}{{#str}}closecourseindex, core{{/str}}{{/courseindexopen}}{{^courseindexopen}}{{#str}}opendrawerindex, core{{/str}}{{/courseindexopen}}"
+                    aria-label="{{#courseindexopen}}{{#str}}closecourseindex, core{{/str}}{{/courseindexopen}}{{^courseindexopen}}{{#str}}opendrawerindex, core{{/str}}{{/courseindexopen}}">
+                {{{i.courseindex}}}
+            </button>
+            {{/courseindex}}
+            {{^courseindex}}
             {{#immersive}}
             <a class="ll-pill ll-back" href="{{mycoursesurl}}" title="{{#str}}mycourses{{/str}}">{{{i.back}}}<span class="visually-hidden sr-only">{{#str}}mycourses{{/str}}</span></a>
             {{/immersive}}
+            {{/courseindex}}
             {{#isloggedin}}
             <nav class="ll-navicons" aria-label="{{#str}}quicklinks, theme_lmslabs{{/str}}">
                 <a class="ll-iconbtn{{#dashactive}} is-active{{/dashactive}}" href="{{dashurl}}" title="{{#str}}myhome{{/str}}" aria-label="{{#str}}myhome{{/str}}">{{{i.dash}}}</a>

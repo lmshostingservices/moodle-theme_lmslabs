@@ -93,6 +93,11 @@ $forceblockdraweropen = $OUTPUT->firstview_fakeblocks();
 // gone in immersive mode; see .ll-immersive in scss/lmslabs.scss, which no longer touches the course
 // index drawer or its toggle on a format-synced course.
 $formatsync = $incourse && $courseindex && in_array($course->format, theme_lmslabs_drawer_formats(), true);
+// The course index is an overlay for every role (student, teacher, admin) and starts closed until the user
+// has opened it once; the top bar's course index button opens and closes it. Never a column that shrinks the page.
+if ($formatsync && isloggedin() && !isguestuser() && get_user_preferences('drawer-open-index', null) === null) {
+    set_user_preference('drawer-open-index', 0);
+}
 $courseindexopen = $formatsync && get_user_preferences('drawer-open-index', true) == true;
 
 $extraclasses = ['uses-drawers', 'll-app'];
@@ -532,6 +537,7 @@ $templatecontext = [
         'arrow' => icons::svg('arrow-up-right'),
         'folder' => icons::svg('folder-open'),
         'back' => icons::svg('arrow-left'),
+        'courseindex' => icons::svg('list'),
         'plus' => icons::svg('plus'),
     ],
 ];

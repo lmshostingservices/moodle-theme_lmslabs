@@ -1479,6 +1479,21 @@ var start = function() {
         window.location.href = cfg.wwwroot + '/theme/lmslabs/messages.php' + (id ? '?id=' + id : '');
     }, true);
 
+    // Format sync: keep the course index button's tooltip and label in step with the drawer, however it was toggled.
+    var ciToggle = document.querySelector('.ll-ci-toggle');
+    var ciDrawer = document.getElementById('theme_boost-drawers-courseindex');
+    if (ciToggle && ciDrawer && window.MutationObserver) {
+        var syncCi = function() {
+            var open = ciDrawer.classList.contains('show');
+            var label = ciToggle.getAttribute(open ? 'data-close-label' : 'data-open-label');
+            ciToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            ciToggle.setAttribute('title', label);
+            ciToggle.setAttribute('aria-label', label);
+        };
+        new MutationObserver(syncCi).observe(ciDrawer, {attributes: true, attributeFilter: ['class']});
+        syncCi();
+    }
+
     // Format sync, small screens: Boost's backdrop sits under our frame, so a tap outside the
     // course index closes it here instead.
     if (body.classList.contains('ll-formatsync')) {

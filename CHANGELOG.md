@@ -2,6 +2,14 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.9] - 2026-12-22
+
+Nothing to do after upgrading. **One course index button for everyone.** In courses that use the AI course
+format, the left arrow in the top bar is now the standard course index button (list icon, "Open course index"
+tooltip). It opens and closes the course index for students, teachers and admins alike, and the index floats
+over the course instead of taking a column, so the course keeps its full width in every role. The index starts
+closed until it has been opened once; a student who closes it can always open it again.
+
 ## [v1.9.8] - 2026-12-22
 
 Nothing to do after upgrading. No behaviour change — this release only fixes a CI/process issue
