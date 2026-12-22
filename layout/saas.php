@@ -186,9 +186,16 @@ $shortcutbar = isloggedin() && !isguestuser() ? \theme_lmslabs\local\shortcuts::
 // own home/grades/AI Tutor/progress/activity-nav controls move into the top bar in place of the
 // breadcrumb trail, and javascript/lmslabs.js relocates the real hero elements into it and hides
 // the hero banner. Any other course format is unaffected; this is purely additive for aicourse.
+//
+// get_config() returns false, not '1', for a setting that has never actually been saved to the
+// database — which a brand new admin_setting_configcheckbox is, on a site that already had this
+// theme installed, until someone opens its settings page and clicks Save once (Moodle only seeds
+// a setting's default into the DB on a fresh plugin install, not when upgrading one already
+// present). So false here is "not yet saved", not "turned off" -- only an explicit '0' is off.
+$integratedcoursebarsetting = get_config('theme_lmslabs', 'integratedcoursebar');
 $showcoursezone = $incourse
     && $course->format === 'aicourse'
-    && (bool) get_config('theme_lmslabs', 'integratedcoursebar');
+    && $integratedcoursebarsetting !== '0';
 
 // Top bar actions.
 $studentview = null;

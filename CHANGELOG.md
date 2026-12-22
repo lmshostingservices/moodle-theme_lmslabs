@@ -18,6 +18,12 @@ generate/remove buttons) were keeping their own accent-filled hero styling, so t
 much larger and more colourful than the icons beside them — all four are now the same plain,
 34px icon-button style as the rest of the top bar.
 
+Also fixed: on a site where `theme_lmslabs` was already installed before this release, the new
+"Combine course navigation into the top bar" setting's default wasn't actually taking effect —
+Moodle only writes an `admin_setting_configcheckbox`'s default into the database on a fresh
+plugin install, not when upgrading one already present, so it read as unset rather than on. Now
+treated as on unless someone has explicitly switched it off.
+
 ### Added
 - On a course using the AI Course Format (format_aicourse), the course's own Course home, Grades,
   AI Tutor, progress and (on an activity page) previous/next activity controls now move into the
