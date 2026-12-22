@@ -2,6 +2,13 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.3] - 2026-12-22
+
+Hotfix for v1.9.2, found in review rather than reported. Nothing to do after upgrading.
+
+### Fixed
+- Teachers and site administrators managing a course's competencies lost the Competencies tab from the course tab row once the side menu started hiding for them too (v1.9.1/1.9.2). That removal was only ever meant for learners; it was tied to the same immersive-view flag as the side menu, which went unnoticed while the side menu hid only for learners. It is now tied to edit capability instead, so it only ever removes the tab for people who can't edit the course.
+
 ## [v1.9.2] - 2026-12-22
 
 Hotfix for v1.9.1. Nothing to do after upgrading.

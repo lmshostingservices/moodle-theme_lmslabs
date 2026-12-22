@@ -56,6 +56,12 @@ $isthemetool = strpos($toolpath, '/theme/lmslabs/') !== false || $plugintool;
 $course = $PAGE->course;
 $incourse = $course && $course->id != SITEID;
 
+// Whether this user can edit the course: used on its own below (for things that must stay tied to
+// role, such as which course tabs show), and folded into $immersive (for the side menu, which also
+// depends on the showcoursesidebar setting).
+$cantedit = $incourse && isloggedin() && !isguestuser() &&
+    !has_any_capability(['moodle/course:update', 'moodle/course:manageactivities'], context_course::instance($course->id));
+
 // Learners inside a course always get the immersive view: no sidebar, just a way back to My courses.
 // (A teacher in Student view counts as a learner, since the switched role has no editing rights.)
 // Teachers and site admins get it too unless "Show the side menu for teachers and admins inside a
@@ -63,9 +69,7 @@ $incourse = $course && $course->id != SITEID;
 // so by default the side menu — and the course index drawer folded into or alongside it, icon rail
 // included — is hidden for every role, not only for learners.
 $showcoursesidebar = (bool) get_config('theme_lmslabs', 'showcoursesidebar');
-$immersive = $incourse && isloggedin() && !isguestuser() &&
-    (!$showcoursesidebar ||
-        !has_any_capability(['moodle/course:update', 'moodle/course:manageactivities'], context_course::instance($course->id)));
+$immersive = $incourse && isloggedin() && !isguestuser() && (!$showcoursesidebar || $cantedit);
 
 // Calling core_course_drawer() queues the course index scripts, so it is skipped only on theme tool
 // pages, exactly as before the immersive view applied to teachers and admins too (v1.9.1 made this
@@ -103,8 +107,12 @@ $bodyattributes = $OUTPUT->body_attributes($extraclasses);
 $newnav = file_exists($CFG->libdir . '/templates/secondarymoremenu.mustache');
 $secondaryhtml = '';
 $overflowhtml = '';
-// Learners don't see Competencies in the course tabs.
-if ($immersive) {
+// Learners don't see Competencies in the course tabs. This is tied to edit capability, not to
+// $immersive: before the side menu started hiding for teachers/admins too (v1.9.1), the two were
+// the same thing for anyone who wasn't in Student view, so coupling this to $immersive instead of
+// $cantedit went unnoticed; once immersive covered editors as well, it silently took the
+// Competencies tab away from teachers and site admins managing course competencies too.
+if ($cantedit) {
     foreach (['competencies', 'coursecompetencies'] as $key) {
         if ($node = $PAGE->secondarynav->find($key, null)) {
             $node->remove();
