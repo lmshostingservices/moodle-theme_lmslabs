@@ -1,0 +1,114 @@
+# theme_lmslabs (Premium SaaS) — plugin notes
+
+Durable, code-level knowledge for whoever (human or Claude) next touches this repo. Decisions and
+release evidence live in the Claude Project docs; this file is the "how it actually works and what
+has bitten us before" reference, versioned with the code.
+
+## What it does
+
+A Boost child theme that turns Moodle into a premium SaaS-style admin panel: left sidebar nav,
+light soft-grey design, one-click site colour, one-click Student view, a cut-down "Site Owner"
+role for clients (the hosting provider keeps full Boost/site-admin access), and a non-removable
+footer/branding bar promoting LMS Labs and LMS Hosting Services. Product name shown to users:
+"Premium SaaS" (by LMS Labs) — never "the LMS Labs theme" and never described as "free" anywhere
+(pricing may change).
+
+Full feature list and install steps: see the `documentation`/`docs` block the live feed returns
+(`https://lms-labs.com/api/plugins/versions` → `theme_lmslabs`), which is the canonical,
+up-to-date copy of what ships.
+
+## Architecture, key files
+
+- `layout/saas.php` — the theme's main layout. Decides `$formatsync` (true when the current course
+  uses a course format that owns Boost's own course-index drawer — currently the AI course format,
+  `theme_lmslabs_drawer_formats()`) and `$courseindexopen`. Builds `$templatecontext`, including the
+  `i.*` icon map passed into the mustache template.
+- `templates/saas.mustache` — the whole page shell: sidebar, top bar (`.ll-topbar`), the single
+  course-index toggle button (`.ll-ci-toggle`, top bar, since v1.9.9), the `theme_boost/drawer`
+  partial for the course index itself, blocks drawer, palette/search panel.
+- `scss/lmslabs.scss` — one very large stylesheet (17k+ lines). No separate build step; compiled
+  live by Moodle. Organised by feature area with comment banners, but **not fully deduplicated** —
+  the same selector (e.g. `.main-inner`, `.drawer-left-toggle`) can have more than one rule in
+  different places; always `grep -n` for every occurrence of a selector before changing it, not
+  just the first hit.
+- `javascript/lmslabs.js` — one big IIFE (`start = function() {...}`), loaded directly (not an AMD
+  module). Course-index tooltip sync, palette, admin menu, accent colour picker, format-sync
+  backdrop-click-to-close, coursezone relocation for the AI course format player, etc.
+- `classes/local/icons.php` — the theme's own small SVG icon set (`icons::svg('name')`), Font
+  Awesome-style paths. Add new icons here rather than inlining SVG in templates.
+- `version.php` — `$plugin->version` is `YYYYMMDDXX` (10 digits), never goes backwards.
+
+## Rule that must never be broken
+
+**Never modify `format_aicourse`'s own code.** It is read-only from this plugin's point of view
+(`/home/claude/moodle-format_aicourse` when both are checked out). Jamie: the AI course format's
+own look (course index, section bars, top banner) is "perfect" as published — the theme fits
+itself to the format, not the other way round, and the format's own index colour/tint settings
+must keep working. Every fix for a formatsync page is CSS/JS in this theme, typically with
+`!important` to win the cascade against the format's own styles.
+
+## Gotchas found the hard way (most recent first)
+
+- **A selector scoped too narrowly, or not scoped at all, bites differently.** Three padding bugs
+  in one day (22 Dec 2026), all from the same root cause in opposite directions:
+  1. A change meant only for the full-screen activity player (SCORM-style) zeroed `.main-inner`
+     padding with a *plain* `body.ll-app .main-inner` selector — no formatsync/player scoping at
+     all — so it hit **every** page, including this theme's own admin pages (Courses and
+     categories, People...), which ended up flush against the browser edge on every side.
+  2. A follow-up commit "restored" padding but only on the *top*, reasoning that "format_aicourse's
+     own hero and the course-index drawer already run edge to edge below this bar" — true for
+     course/activity pages, false for every other page, so left/right/bottom stayed broken
+     everywhere.
+  3. Fixed (v1.9.13) by making real padding-on-every-side the *default* on the plain
+     `body.ll-app .main-inner` rule, and pushing the edge-to-edge treatment down into a narrowly
+     scoped override: `body.ll-app.ll-formatsync.path-course-view #page .main-inner,
+     body.ll-app.ll-formatsync.path-mod #page .main-inner`. **Lesson: when a padding/spacing fix is
+     "for this one special page/mode", scope the selector to that exact body-class combination from
+     the start — never fix it on the general rule and hope to re-add the exception everywhere
+     else.** Check every page type (admin pages, formatsync pages that are *not* course-view/mod —
+     grader report, participants — and the actual course/activity pages) before calling any
+     spacing change done.
+- **One icon that is really two buttons reads as a stuck tooltip.** Boost's native course-index
+  drawer uses two separate buttons — an "open" toggle in the top bar (hidden once the drawer is
+  open) and a "close" button inside the drawer itself (hidden once it's closed) — each with its own
+  static, correct tooltip. They can sit in different screen positions. To a user this reads as "one
+  icon, and it's stuck saying Close course index", because they only ever see whichever button
+  matches the drawer's *default* state. Fixed (v1.9.9) by building one real button
+  (`.ll-ci-toggle`) in the top bar that does both jobs and whose `title`/`aria-label` are kept in
+  sync via a `MutationObserver` on the drawer's own `show` class, reading the two label strings
+  Moodle itself already rendered (`data-open-label`/`data-close-label`) so it stays translated.
+  Before building a *new* single-button replacement for a Moodle-native toggle pair, check live in
+  the browser (`javascript_tool`, read the real computed `title`/`aria-label`/rect of both buttons)
+  rather than reasoning from the markup alone — the two buttons can both be technically "correct"
+  and still produce this complaint.
+- **A phpcs warning fails CI exactly like an error.** `moodle-plugin-ci phpcs` runs with
+  `--max-warnings 0`; a plain local `phpcs --standard=moodle` run (no `--max-warnings 0`) can look
+  clean while CI is red. Always check CI's actual job log, not just a local run, before trusting a
+  release.
+- **Multiple sessions can work this repo at once.** `git push --dry-run` first, and if `git fetch
+  origin main` shows commits you don't have locally, read them (`git log <base>..origin/main
+  --stat`, then `git show <sha> -- <files>`) before assuming your own fix is still needed — it may
+  already be superseded by a better, already-shipped version. Don't force-push over it.
+
+## How to test
+
+- Live test site: `moodle.cbplugins.com` (admin access). Course id `10537` ("AI Visual Learning",
+  uses the AI course format, so it exercises every formatsync/`.ll-ci-toggle` code path) — e.g.
+  `course/view.php?id=10537` and a graded activity `mod/visuallearning/view.php?id=1599`.
+- Install the **official downloaded release ZIP**, not a local build — see
+  `moodle-plugin-live-everywhere` skill §6 for the exact steps (installaddon, confirm, purge
+  caches, check `/admin/plugins.php` for the version string).
+- Check an **admin/theme page** (e.g. Courses and categories, People), an **ordinary course page**
+  outside the AI course format, and the **AI course format's course home + an activity page** —
+  these are three genuinely different CSS code paths for spacing and the course-index toggle, and a
+  fix that looks right on one can be wrong on another.
+- `phpcs --standard=moodle --extensions=php .` and Moodle's own stylelint on `scss/lmslabs.scss`
+  are necessary but not sufficient — they don't catch `--max-warnings 0` CI failures or visual
+  regressions. Always confirm the real GitHub Actions run is green, and look at the page.
+
+## Clients / release channel
+
+Released and distributed entirely through the LMS Labs pipeline: GitHub (source of truth) → the
+`lms-labs-plugin-release` pipeline → `lms-labs.com` storefront/docs/Replit → Quick Links
+(`block_aiplugin_nav`) → Moodle Marketplace (separately). See `moodle-plugin-live-everywhere` for
+the full checklist of places a release has to reach.
