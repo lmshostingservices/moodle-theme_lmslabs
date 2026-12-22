@@ -24,6 +24,16 @@ Moodle only writes an `admin_setting_configcheckbox`'s default into the database
 plugin install, not when upgrading one already present, so it read as unset rather than on. Now
 treated as on unless someone has explicitly switched it off.
 
+Also fixed: the original banner kept showing no matter what, specifically on activity pages,
+section pages and reports (it did relocate correctly on the course home page). format_aicourse
+only renders its hero straight into the page on the course home page; everywhere else, its own
+JS parks the hero inert inside a `<template>` and moves it into the page itself, on its own
+timing, as a footer script with no guaranteed order relative to this theme's. This theme's
+relocation code was running once, immediately, before format_aicourse had moved its hero out of
+that template — found nothing, and quietly did nothing. It now also runs again on the
+`format_aicourse:heroplaced` event format_aicourse fires once it has placed the hero, so it
+catches both cases.
+
 ### Added
 - On a course using the AI Course Format (format_aicourse), the course's own Course home, Grades,
   AI Tutor, progress and (on an activity page) previous/next activity controls now move into the

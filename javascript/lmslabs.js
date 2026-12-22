@@ -831,8 +831,25 @@ var start = function() {
     // moved, not cloned or rebuilt, so any click handlers format_aicourse's own JS already bound
     // to them (the AI Tutor toggle, the manual-completion toggle, the banner generate/remove
     // buttons) keep working exactly as before — this theme never touches format_aicourse's code.
-    var coursezone = document.querySelector('[data-ll-coursezone]');
-    if (coursezone) {
+    //
+    // format_aicourse only renders the hero straight into the page HTML on the course home page
+    // (course/view.php, via its format.php). Everywhere else — a section page, an activity page,
+    // a report — format_aicourse's own format_aicourse/heroinject AMD module parks the hero
+    // markup inert inside a <template>, then moves it into #region-main itself, on its own
+    // DOMContentLoaded listener or as soon as that AMD module finishes loading. Both scripts are
+    // footer scripts, so there's no guarantee of order: running this once, immediately, found
+    // nothing on those pages (the hero wasn't out of its <template> yet) and silently did
+    // nothing — which is why the original banner kept showing no matter what, only on exactly
+    // those page types. heroinject dispatches a 'format_aicourse:heroplaced' event right after it
+    // finishes moving the hero into place, so run this both ways: once now (covers the course
+    // home page, where the hero is already there) and once more on that event (covers everywhere
+    // else). relocateCoursezone() is written to be a safe no-op if there's nothing to find yet.
+    var relocateCoursezone = function() {
+        var coursezone = document.querySelector('[data-ll-coursezone]');
+        if (!coursezone || coursezone.childElementCount) {
+            // No course zone on this page, or already filled in by the earlier of the two calls.
+            return;
+        }
         var hero = document.querySelector('[data-aicourse-hero]');
         if (hero) {
             // The hero's own inline style carries the course's accent-colour custom properties.
@@ -926,7 +943,9 @@ var start = function() {
             hero.hidden = true;
             hero.style.setProperty('display', 'none', 'important');
         }
-    }
+    };
+    relocateCoursezone();
+    document.addEventListener('format_aicourse:heroplaced', relocateCoursezone, {once: true});
 
     // Need help — icon toggles a popover, each row copies its value to the clipboard.
     var contact = document.querySelector('[data-ll-contact]');
