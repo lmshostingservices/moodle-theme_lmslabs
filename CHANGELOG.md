@@ -2,6 +2,20 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.8] - 2026-12-22
+
+Nothing to do after upgrading. No behaviour change — this release only fixes a CI/process issue
+behind v1.9.5 through v1.9.7, which otherwise contain everything this release does.
+
+Moodle Plugin CI has been failing on GitHub since v1.9.5, unnoticed until now: its code-checker
+step runs with `--max-warnings 0`, so a plain warning fails the build the same as an error, and
+the three new lang strings added for the course/section/activity heading in v1.9.5
+(`activity`, `course`, `section`) were inserted out of the file's required alphabetical order,
+with an explanatory comment above them that the checker also doesn't allow in the middle of that
+list. Both are style-only: the strings themselves were already correct and in use. Re-sorted into
+their correct positions with the comment removed; phpcs is now clean under the same
+`--max-warnings 0` CI actually runs with, not just a plain run of it.
+
 ## [v1.9.7] - 2026-12-22
 
 Nothing to do after upgrading. Two more fixes found during the same round of live testing as
