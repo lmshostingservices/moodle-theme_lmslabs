@@ -17182,3 +17182,17 @@ body.ll-app header.ll-topbar .ll-cz-completion.aicourse-ring-container-grade {
     min-width: 32px;
     margin-right: 12px;
 }
+
+// v1.9.14: the course index no longer covers the section content, and the in-page "open index" arrow is
+// gone (the top bar button is the only one). On course and section pages the open index pushes the page
+// over by its own width; activity players keep the full-width overlay.
+body.ll-app.ll-formatsync .drawer-toggles {
+    display: none !important;
+}
+@media (min-width: 992px) {
+    body.ll-app.ll-formatsync.path-course-view #page-wrapper .ll-body > #page.show-drawer-left {
+        box-sizing: border-box;
+        padding-left: 342px !important;
+        transition: padding-left .2s ease;
+    }
+}
