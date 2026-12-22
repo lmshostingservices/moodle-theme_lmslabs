@@ -100,6 +100,14 @@ if ($ADMIN->fulltree) {
             ['' => get_string('courseformat_auto', 'theme_lmslabs')] + $formats
         )
     );
+    $settings->add(
+        new admin_setting_configcheckbox(
+            'theme_lmslabs/showcoursesidebar',
+            get_string('showcoursesidebar', 'theme_lmslabs'),
+            get_string('showcoursesidebar_desc', 'theme_lmslabs'),
+            0
+        )
+    );
 
     // Typography.
     $settings->add(new admin_setting_heading('theme_lmslabs/typeheading', get_string('typeheading', 'theme_lmslabs'), ''));

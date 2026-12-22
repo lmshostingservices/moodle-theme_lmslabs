@@ -2,6 +2,14 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.1] - 2026-12-22
+
+Nothing to do after upgrading, but read the new default below.
+
+### Changed
+- Inside a course, the side menu is now hidden for every role by default, not just for learners — including teachers and site administrators. This also removes the Boost course index drawer (and its collapsed icon-rail toggle) on those pages, since the drawer was still showing even when the side menu itself was hidden. The top bar's own shortcut icons still get everyone back to their dashboard, My courses or Site admin.
+- Add a new setting, "Show the side menu for teachers and admins inside a course" (off by default), under Appearance › Premium SaaS › Courses, to bring the side menu and course index back for teachers and site administrators. Learners stay immersive either way.
+
 ## [v1.9.0] - 2026-12-21
 
 Fixes from the Moodle Marketplace review. Nothing to do after upgrading, but read the changes to defaults below.

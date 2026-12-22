@@ -41,8 +41,7 @@ $hasblocks = (strpos($blockshtml, 'data-block=') !== false || !empty($addblockbu
 if (!$hasblocks) {
     $blockdraweropen = false;
 }
-// Theme tool pages inside a course (reset, completion, backup...) use the full width. Calling
-// core_course_drawer() queues the course index scripts, so it is skipped there rather than discarded.
+// Theme tool pages inside a course (reset, completion, backup...) use the full width.
 // LMS Labs plugin tool pages (intakes, recertification, prerequisites...) are tool pages too, even when
 // they are opened for one course, so they also get the full width and no course index.
 $toolpath = $PAGE->url->get_path(false);
@@ -52,16 +51,27 @@ $plugintool = (bool) preg_match(
     'enrol/prerequisite)/~',
     $toolpath
 );
-$courseindex = (strpos($toolpath, '/theme/lmslabs/') !== false || $plugintool) ? '' : core_course_drawer();
-$forceblockdraweropen = $OUTPUT->firstview_fakeblocks();
+$isthemetool = strpos($toolpath, '/theme/lmslabs/') !== false || $plugintool;
 
 $course = $PAGE->course;
 $incourse = $course && $course->id != SITEID;
 
-// Learners inside a course get the immersive view: no sidebar, just a way back to My courses.
+// Learners inside a course always get the immersive view: no sidebar, just a way back to My courses.
 // (A teacher in Student view counts as a learner, since the switched role has no editing rights.)
+// Teachers and site admins get it too unless "Show the side menu for teachers and admins inside a
+// course" is switched on: the top bar's own shortcut icons already get everyone back out of a course,
+// so by default the side menu — and the course index drawer folded into or alongside it, icon rail
+// included — is hidden for every role, not only for learners.
+$showcoursesidebar = (bool) get_config('theme_lmslabs', 'showcoursesidebar');
 $immersive = $incourse && isloggedin() && !isguestuser() &&
-    !has_any_capability(['moodle/course:update', 'moodle/course:manageactivities'], context_course::instance($course->id));
+    (!$showcoursesidebar ||
+        !has_any_capability(['moodle/course:update', 'moodle/course:manageactivities'], context_course::instance($course->id)));
+
+// Calling core_course_drawer() queues the course index scripts, so it is skipped (not just discarded)
+// on theme tool pages and whenever the immersive view is in force — otherwise its drawer, and the
+// icon-rail toggle that opens it, would still show behind a hidden side menu.
+$courseindex = ($isthemetool || $immersive) ? '' : core_course_drawer();
+$forceblockdraweropen = $OUTPUT->firstview_fakeblocks();
 
 // Course formats that drive Boost's own course index drawer (our AI course format moves its controls,
 // opens and closes it, and lays the course out around it) get that drawer exactly as Boost renders it,
