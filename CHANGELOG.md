@@ -2,6 +2,10 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.11] - 2026-12-22
+
+Nothing to do after upgrading. The top bar course index button now uses Moodle's standard course index icon.
+
 ## [v1.9.10] - 2026-12-22
 
 Nothing to do after upgrading. The course index now floats over the course for every role as intended in 1.9.9 (it

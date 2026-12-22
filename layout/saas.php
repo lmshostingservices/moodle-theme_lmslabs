@@ -537,7 +537,7 @@ $templatecontext = [
         'arrow' => icons::svg('arrow-up-right'),
         'folder' => icons::svg('folder-open'),
         'back' => icons::svg('arrow-left'),
-        'courseindex' => icons::svg('list'),
+        'courseindex' => icons::svg('table-list'),
         'plus' => icons::svg('plus'),
     ],
 ];
