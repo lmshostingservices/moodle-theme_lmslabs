@@ -48,6 +48,29 @@ Now overridden with `!important` where theirs has none, which reliably wins rega
 selector's own specificity; the title's size-tier class is also stripped outright in JS, since
 unlike the icons' functional classes it carries no click handler to preserve.
 
+Also fixed: on an AI Course Format course, the page content still sat centred in a capped,
+roughly 1400px-wide column with visible grey either side on a wider screen, even after the fix
+above. The format itself caps and centres that column for its own default look, with a selector
+specific enough to beat this theme's own "full width" rule regardless of load order. Now matched
+and beaten on its own terms, so the course content genuinely fills the available width on every
+screen size.
+
+Also fixed: the course index (the topic/activity list down the left) was being hidden outright
+for every student, with no way to reopen it, any time the course used the AI Course Format --
+previously it only showed for a teacher or admin who had switched on "Show the side menu for
+teachers and admins inside a course". The course index is a student's own course navigation, not
+admin chrome, so it's unrelated to that setting: it's now open by default for everyone and can be
+collapsed and reopened same as before, unaffected by whether the viewer can edit the course. A
+teacher can still hide it entirely for the whole course via the format's own "Show the course
+index" setting, same as before.
+
+Also fixed: a handful of icons that this theme draws itself (not format_aicourse's) were solid
+even in places meant to read as quiet, icon-only UI -- the course index toggle, notification bell
+and similar. These now draw Font Awesome's regular (outline) style wherever Font Awesome Free
+actually ships one, which is the Moodle Design System's own rule for subtle UI; it has none for
+several very common shapes (house, graduation cap, the chevrons, the AI sparkle), so those still
+draw solid, since Font Awesome Free gives us nothing else to draw there.
+
 Also fixed: every page had a fixed 24px/32px/32px (top/sides/bottom) margin of empty space
 around its content, coming from the theme's own page wrapper rather than from Moodle or any
 plugin — most visible on a full-screen activity like a SCORM player, which looked boxed-in with
@@ -56,6 +79,21 @@ removed everywhere (desktop and mobile), so content fills all the space the layo
 applies to every page, not just activity players — a dashboard or settings page now also runs
 edge-to-edge; individual cards, panels and forms still have their own internal spacing, so text
 isn't sitting flush against the browser edge.
+
+Also fixed: the content frame itself (everything to the right of the side menu) was floating
+inset from the browser's top, right and bottom edges by a small gap, with rounded corners and a
+drop shadow framing it like a card — on top of, not instead of, the page-wrapper margin fixed
+above. That look is gone: the frame now runs flush to every edge, square corners included, on
+every page, with and without the side menu showing.
+
+Also fixed: the relocated top-bar icons for Course home, Grades, AI Tutor and the activity
+prev/next chevrons were showing as solid filled shapes instead of the thin outline strokes
+format_aicourse itself draws them as. format_aicourse's own markup already draws these with the
+SVG's own `fill="none"` plus a 2px `stroke`, but this theme's top-bar icon styling set a CSS
+`fill` on the same elements — and CSS always overrules that kind of presentation attribute,
+regardless of which colour it's set to — silently turning the outline into a solid shape. Now set
+to `fill: none` with the colour on `stroke` instead, so they render as the outline they were
+always meant to be.
 
 ### Added
 - On a course using the AI Course Format (format_aicourse), the course's own Course home, Grades,
@@ -67,6 +105,10 @@ isn't sitting flush against the browser edge.
 - The activity-page completion indicator covers all three real states: the clickable manual
   toggle, the static automatic tick/pending ring, and the graded-activity mark — each with a
   hover tooltip naming the owning section and the completion condition.
+- The relocated title in the top bar now carries a small heading above it — COURSE, SECTION or
+  ACTIVITY — naming which of the three you're looking at, with the course's, section's or
+  activity's own name underneath. The top bar is taller to fit this, and the progress ring and
+  all the top-bar icons are a little larger to match.
 
 ### Implementation note
 This moves the AI Course Format's own hero elements into the top bar with JavaScript (it doesn't

@@ -907,6 +907,45 @@ var start = function() {
             // drop its prev/next activity controls. Only activity_hero.mustache has this label.
             var isActivity = !!sectionLabelEl;
 
+            // Course home and a single section share one hero template (hero.mustache) with no
+            // class of its own telling the two apart on the title itself — issection only changes
+            // what's rendered *inside* the progress block. So tell them apart by what that block
+            // actually contains: a section renders one numbered circle per activity
+            // (.aicourse-activity-number-circles), the course home renders the plain progress bar
+            // (.aicourse-progress-bar-track) instead — one or the other is always there when
+            // completion tracking is on. When it's off neither renders, so fall back to Moodle's
+            // own core marker for a single-section page (core_course_renderer, every format), which
+            // doesn't depend on completion tracking at all.
+            var isSection = !isActivity && (
+                !!hero.querySelector('.aicourse-activity-number-circles') ||
+                !!document.querySelector('.single-section')
+            );
+            // Rendered server-side into data attributes on the container itself (templates/
+            // saas.mustache), not loaded via M.util.get_string: that needs the string requested
+            // into M.str with $PAGE->requires->strings_for_js() first, which nothing here does,
+            // and this way needs no separate request to keep in step with it.
+            var eyebrowText = isActivity ? coursezone.dataset.llLabelActivity :
+                isSection ? coursezone.dataset.llLabelSection :
+                coursezone.dataset.llLabelCourse;
+
+            // Builds the two-line heading: a small-caps "COURSE"/"SECTION"/"ACTIVITY" eyebrow (our
+            // own element — format_aicourse has nothing like it) stacked above the relocated title,
+            // so which of the three views this is stays visible at a glance everywhere the bar
+            // appears, not just inferred from the page underneath it.
+            var buildTitlewrap = function(tooltip) {
+                if (!titleEl) { return; }
+                var titlewrap = document.createElement('div');
+                titlewrap.className = 'll-cz-titlewrap';
+                if (tooltip) { titlewrap.title = tooltip; }
+                var eyebrow = document.createElement('span');
+                eyebrow.className = 'll-cz-eyebrow';
+                eyebrow.textContent = eyebrowText;
+                titlewrap.appendChild(eyebrow);
+                titleEl.classList.add('ll-cz-title');
+                titlewrap.appendChild(titleEl);
+                coursezone.appendChild(titlewrap);
+            };
+
             if (isActivity) {
                 // One combined tooltip (section name + completion condition), built from text
                 // already in the page — no change needed in format_aicourse to get it.
@@ -922,24 +961,11 @@ var start = function() {
                     if (combined) { completionEl.title = combined; }
                     coursezone.appendChild(completionEl);
                 }
-                if (titleEl) {
-                    var titlewrap = document.createElement('div');
-                    titlewrap.className = 'll-cz-titlewrap';
-                    if (combined) { titlewrap.title = combined; }
-                    titleEl.classList.add('ll-cz-title');
-                    titlewrap.appendChild(titleEl);
-                    coursezone.appendChild(titlewrap);
-                }
+                buildTitlewrap(combined);
                 if (nextNav) { nextNav.classList.add('ll-cz-nav'); coursezone.appendChild(nextNav); }
             } else {
                 if (courseRing) { courseRing.classList.add('ll-cz-ring'); coursezone.appendChild(courseRing); }
-                if (titleEl) {
-                    var titlewrap2 = document.createElement('div');
-                    titlewrap2.className = 'll-cz-titlewrap';
-                    titleEl.classList.add('ll-cz-title');
-                    titlewrap2.appendChild(titleEl);
-                    coursezone.appendChild(titlewrap2);
-                }
+                buildTitlewrap(null);
             }
 
             // Teachers' banner management (generate/remove) has no other home once the original

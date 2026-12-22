@@ -748,6 +748,11 @@ $string['im_search'] = 'Search {$a} courses';
 $string['im_title'] = 'Import from another course';
 $string['integratedcoursebar'] = 'Combine course navigation into the top bar';
 $string['integratedcoursebar_desc'] = 'On by default. On a course using the AI Course Format, this moves Course home, Grades, AI Tutor, progress and (on an activity page) previous/next activity straight into the top bar, and removes the separate banner underneath it. Any other course format is unaffected either way. Switch this off to keep the course format\'s own banner instead.';
+// The small-caps heading shown above the course/section/activity name in the combined top bar,
+// so which of the three a page is showing stays visible at a glance.
+$string['activity'] = 'Activity';
+$string['course'] = 'Course';
+$string['section'] = 'Section';
 $string['lmslabs:managebrand'] = 'Change the site colour, logo and contact details, and purge caches';
 $string['lmslabs:managedashboarddefaults'] = 'Set the default Dashboard for Students, Teachers and Site Owners, and reset it for everyone';
 $string['lmslabs:manageprograms'] = 'Arrange My courses: order, headings and unlock rules';

@@ -82,11 +82,18 @@ $forceblockdraweropen = $OUTPUT->firstview_fakeblocks();
 
 // Course formats that drive Boost's own course index drawer (our AI course format moves its controls,
 // opens and closes it, and lays the course out around it) get that drawer exactly as Boost renders it,
-// instead of the index being folded into our sidebar. While immersive, the drawer is hidden with CSS
-// (see .ll-immersive in scss/lmslabs.scss) rather than left out here, so its "currently open" state is
-// also forced closed to avoid reserving layout space for a drawer nobody can see.
+// instead of the index being folded into our sidebar.
+//
+// The course index is a different thing from our own app sidebar, and students want it open: it's
+// their topic/activity navigation for the course they're actually in, not an admin/editing nav rail,
+// so it stays open by default and visible regardless of $immersive -- a student can still collapse it
+// themselves (that choice is exactly what get_user_preferences() below remembers), and a teacher can
+// still hide it outright for everyone via the format's own "Show the course index" setting (which the
+// format's own rendering already respects independently of this flag). Only our own sidebar chrome is
+// gone in immersive mode; see .ll-immersive in scss/lmslabs.scss, which no longer touches the course
+// index drawer or its toggle on a format-synced course.
 $formatsync = $incourse && $courseindex && in_array($course->format, theme_lmslabs_drawer_formats(), true);
-$courseindexopen = $formatsync && !$immersive && get_user_preferences('drawer-open-index', true) == true;
+$courseindexopen = $formatsync && get_user_preferences('drawer-open-index', true) == true;
 
 $extraclasses = ['uses-drawers', 'll-app'];
 if ($immersive) {

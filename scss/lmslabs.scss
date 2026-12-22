@@ -106,7 +106,9 @@
     --ll-sidebar-w: 264px;
     --ll-sidebar-wc: 68px;
     --ll-gap: 8px;
-    --ll-topbar-h: 56px;
+    // Tall enough for the two-line course/section/activity heading plus a readable progress ring,
+    // now that there's no separate collapsible format banner competing for that space.
+    --ll-topbar-h: 68px;
     @include ll-mds-aliases;
 
     // Bootstrap 5 (Moodle 5.x) reads these at runtime.
@@ -177,12 +179,12 @@ body.ll-app {
 
 .ll-main {
     position: fixed;
-    inset: var(--ll-gap) var(--ll-gap) var(--ll-gap) var(--ll-sidebar-w);
+    inset: 0 0 0 var(--ll-sidebar-w);
     display: flex;
     flex-direction: column;
     background: var(--ll-surface);
-    border-radius: var(--mds-border-radius-lg);
-    box-shadow: var(--ll-shadow-frame);
+    border-radius: 0;
+    box-shadow: none;
     overflow: hidden;
     transition: left .18s ease;
 }
@@ -583,16 +585,24 @@ html.ll-collapsed {
 body.ll-immersive {
     .ll-sidebar,
     .ll-mobile-search,
-    .ll-menu-btn,
-    #theme_boost-drawers-courseindex,
-    .drawer-toggles {
+    .ll-menu-btn {
         display: none !important;
     }
     .ll-main {
-        left: var(--ll-gap) !important;
+        left: 0 !important;
     }
     .stickyfooter {
-        left: var(--ll-gap) !important;
+        left: 0 !important;
+    }
+}
+// Our own app sidebar is gone in immersive mode, but the course index drawer is a student's actual
+// course navigation, not admin chrome -- it stays available (and open by default, see saas.php) even
+// though the viewer can't edit. Non-format-synced courses keep the old behaviour: their course index
+// lives in our sidebar instead, which is already covered by the rule above.
+body.ll-immersive:not(.ll-formatsync) {
+    #theme_boost-drawers-courseindex,
+    .drawer-toggles {
+        display: none !important;
     }
 }
 .ll-back {
@@ -686,12 +696,12 @@ body.ll-immersive {
     .ll-cz-icon {
         display: inline-grid !important;
         place-items: center;
-        width: 34px !important;
-        height: 34px !important;
-        min-width: 34px !important;
-        min-height: 34px !important;
-        min-inline-size: 34px !important;
-        min-block-size: 34px !important;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        min-inline-size: 40px !important;
+        min-block-size: 40px !important;
         flex: 0 0 auto;
         border: 0 !important;
         border-radius: var(--mds-border-radius-md) !important;
@@ -703,10 +713,16 @@ body.ll-immersive {
         &::before {
             content: none !important;
         }
+        // format_aicourse draws these icons (home, grades, AI tutor, banner generate/delete) as
+        // thin 2px strokes with the svg root's own fill="none" -- that's a presentation attribute,
+        // which CSS always wins over, so setting fill here (even to currentColor) silently fills
+        // the path in as a solid shape instead of outlining it. stroke: currentColor lets the
+        // icon's own fill="none" through and colours the actual stroke instead.
         svg {
-            width: 18px !important;
-            height: 18px !important;
-            fill: currentColor;
+            width: 21px !important;
+            height: 21px !important;
+            fill: none;
+            stroke: currentColor;
         }
         &:hover {
             background: var(--ll-hover) !important;
@@ -723,26 +739,44 @@ body.ll-immersive {
     // The course/section progress ring. format_aicourse draws its background circle and arc
     // with inline stroke colours meant for a dark banner; override both by their own classes
     // so the ring reads correctly against the light bar. The green "done" arc is left as-is.
+    // Sized up along with the rest of the bar -- at the old 26px the ring and its percentage
+    // text were close to illegible; the taller bar now has the room for this to actually read.
     .ll-cz-ring {
         flex: 0 0 auto;
-        width: 26px;
-        height: 26px;
+        width: 40px;
+        height: 40px;
         .aicourse-progress-ring-bg {
             stroke: var(--ll-line-strong);
         }
         .aicourse-progress-ring-text {
             fill: var(--ll-ink);
-            font-size: 8px;
+            font-size: 11px;
             font-weight: 700;
         }
     }
 
     // Course/section/activity title, relocated with its wrapping element replaced by this one
-    // (format_aicourse's own title wrap is left behind in the hidden hero).
+    // (format_aicourse's own title wrap is left behind in the hidden hero). Two stacked lines
+    // now: the eyebrow (COURSE/SECTION/ACTIVITY, see .ll-cz-eyebrow) above the actual name, so
+    // which of the three views this is stays visible everywhere the bar appears.
     .ll-cz-titlewrap {
         display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1px;
         min-width: 0;
-        max-width: 220px;
+        max-width: 280px;
+    }
+    .ll-cz-eyebrow {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--ll-muted);
+        line-height: 1.1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     // format_aicourse sizes its own title with aicourse-title-xs/sm/md/lg/xl, a class pair
     // (body.format-aicourse .aicourse-hero-title.aicourse-title-*) more specific than this
@@ -750,7 +784,7 @@ body.ll-immersive {
     // despite this rule. !important is the reliable way to beat a class selector we don't
     // control and whose exact tier can vary per course; the JS also drops that tier class.
     .ll-cz-title {
-        font-size: var(--mds-font-size-paragraph-small) !important;
+        font-size: var(--mds-font-size-paragraph-default) !important;
         line-height: 1.2 !important;
         font-weight: 700;
         color: var(--ll-ink);
@@ -766,12 +800,12 @@ body.ll-immersive {
     .ll-cz-nav {
         display: inline-grid !important;
         place-items: center;
-        width: 24px !important;
-        height: 24px !important;
-        min-width: 24px !important;
-        min-height: 24px !important;
-        min-inline-size: 24px !important;
-        min-block-size: 24px !important;
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        min-height: 28px !important;
+        min-inline-size: 28px !important;
+        min-block-size: 28px !important;
         flex: 0 0 auto;
         color: var(--ll-muted) !important;
         background: transparent !important;
@@ -780,8 +814,8 @@ body.ll-immersive {
             color: var(--ll-ink) !important;
         }
         svg {
-            width: 14px !important;
-            height: 14px !important;
+            width: 17px !important;
+            height: 17px !important;
         }
     }
 
@@ -793,20 +827,20 @@ body.ll-immersive {
         flex: 0 0 auto;
         display: inline-grid !important;
         place-items: center;
-        width: 28px !important;
-        height: 28px !important;
-        min-width: 28px !important;
-        min-height: 28px !important;
-        min-inline-size: 28px !important;
-        min-block-size: 28px !important;
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        min-inline-size: 32px !important;
+        min-block-size: 32px !important;
         border: 0;
         border-radius: var(--mds-border-radius-md);
         background: none !important;
         box-shadow: none !important;
         cursor: default;
         svg {
-            width: 20px !important;
-            height: 20px !important;
+            width: 23px !important;
+            height: 23px !important;
         }
         &.aicourse-hero-completion-toggle {
             cursor: pointer;
@@ -1269,7 +1303,9 @@ body.ll-app {
     #region-main-box,
     .course-content,
     #topofscroll,
-    .tertiary-navigation {
+    .tertiary-navigation,
+    .main-inner,
+    #page.drawers .main-inner {
         max-width: none !important;
     }
     &.limitedwidth #page.drawers .main-inner,
@@ -1278,6 +1314,17 @@ body.ll-app {
     &.limitedwidth .header-maxwidth {
         max-width: none !important;
     }
+}
+// format_aicourse widens Boost's own default measure for its card-grid layout by capping
+// .main-inner at its own --acf-container-max (1400px) with a selector specific enough
+// (#page.drawers .main-inner) to beat our plain body.ll-app .main-inner rule above on
+// specificity alone, !important or not -- so on a screen wider than that, the course content
+// still sat centred with visible grey either side, in spite of the rule just above. Matching
+// its own selector shape here, rather than relying only on the bare class, is what actually
+// wins.
+body.ll-app.ll-formatsync #page.drawers .main-inner {
+    max-width: none !important;
+    max-inline-size: none !important;
 }
 
 // Page heading.
@@ -1695,20 +1742,19 @@ body.ll-app #adminsettings {
     }
 }
 
-// Sticky footers sit in the frame, not under the sidebar.
+// Sticky footers sit flush in the frame, not under the sidebar -- no gap or rounded corners here
+// either, to match the edge-to-edge frame above.
 body.ll-app .stickyfooter {
-    left: calc(var(--ll-sidebar-w) + var(--ll-gap));
-    right: var(--ll-gap);
-    bottom: var(--ll-gap);
-    border-radius: 0 0 var(--mds-border-radius-lg) var(--mds-border-radius-lg);
+    left: var(--ll-sidebar-w);
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
 }
 html.ll-collapsed body.ll-app .stickyfooter {
-    left: calc(var(--ll-sidebar-wc) + var(--ll-gap));
+    left: var(--ll-sidebar-wc);
 }
-// Hidden state: core slides it down by its own height, which left an 8px sliver showing above our
-// frame's bottom gap. Slide it the extra distance and drop it from view.
 body.ll-app:not(.hasstickyfooter) .stickyfooter {
-    transform: translateY(calc(100% + var(--ll-gap) + 4px));
+    transform: translateY(calc(100% + 4px));
     visibility: hidden;
     transition: transform .4s, visibility 0s .4s;
 }

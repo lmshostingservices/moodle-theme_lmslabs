@@ -162,7 +162,10 @@
             </nav>
             {{/isloggedin}}
             {{#showcoursezone}}
-            <div class="ll-coursezone" data-ll-coursezone></div>
+            <div class="ll-coursezone" data-ll-coursezone
+                 data-ll-label-course="{{#str}}course, theme_lmslabs{{/str}}"
+                 data-ll-label-section="{{#str}}section, theme_lmslabs{{/str}}"
+                 data-ll-label-activity="{{#str}}activity, theme_lmslabs{{/str}}"></div>
             {{/showcoursezone}}
             {{^showcoursezone}}
             <div class="ll-crumbs">{{{breadcrumb}}}</div>
