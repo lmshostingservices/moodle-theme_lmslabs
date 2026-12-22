@@ -673,27 +673,46 @@ body.ll-immersive {
 
     // The icon cluster relocated from the hero (Course home, Grades, AI Tutor, and, for a
     // teacher, the banner generate/remove buttons). These arrive as format_aicourse's own
-    // <a>/<button> elements with that plugin's own classes, styled there for a dark hero
-    // background — restyle them here for the light top bar instead.
+    // <a>/<button> elements, keeping format_aicourse's own classes (aicourse-hero-home,
+    // aicourse-ai-toggle, aicourse-hero-ai-btn, ...) so its own click handlers — bound by class,
+    // not by element reference — keep working. That means format_aicourse's own stylesheet
+    // still matches them too, and every property below is set there via a class selector (never
+    // an inline style, so stripping style attributes in JS did nothing): a 44px min-inline-size/
+    // min-block-size touch-target floor on every one of them, plus, on the AI Tutor button and
+    // the generate/delete-banner buttons specifically, an accent gradient background, a coloured
+    // box-shadow and an animated shine (::before) meant for the dark hero banner. All of it is
+    // class-selector CSS with no !important of its own, so !important here reliably beats it
+    // regardless of how specific format_aicourse's own selector is.
     .ll-cz-icon {
-        display: inline-grid;
+        display: inline-grid !important;
         place-items: center;
-        width: 34px;
-        height: 34px;
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        min-height: 34px !important;
+        min-inline-size: 34px !important;
+        min-block-size: 34px !important;
         flex: 0 0 auto;
-        border: 0;
-        border-radius: var(--mds-border-radius-md);
-        background: transparent;
-        color: var(--ll-muted);
+        border: 0 !important;
+        border-radius: var(--mds-border-radius-md) !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: var(--ll-muted) !important;
         cursor: pointer;
         transition: background-color .12s ease, color .12s ease;
+        &::before {
+            content: none !important;
+        }
         svg {
-            width: 18px;
-            height: 18px;
+            width: 18px !important;
+            height: 18px !important;
+            fill: currentColor;
         }
         &:hover {
-            background: var(--ll-hover);
-            color: var(--ll-ink);
+            background: var(--ll-hover) !important;
+            color: var(--ll-ink) !important;
+            transform: none !important;
+            filter: none !important;
         }
         &:focus-visible {
             outline: 2px solid var(--ll-accent);
@@ -723,10 +742,16 @@ body.ll-immersive {
     .ll-cz-titlewrap {
         display: flex;
         min-width: 0;
-        max-width: 260px;
+        max-width: 220px;
     }
+    // format_aicourse sizes its own title with aicourse-title-xs/sm/md/lg/xl, a class pair
+    // (body.format-aicourse .aicourse-hero-title.aicourse-title-*) more specific than this
+    // selector, and sized for a banner's own big display title — hence showing oversized here
+    // despite this rule. !important is the reliable way to beat a class selector we don't
+    // control and whose exact tier can vary per course; the JS also drops that tier class.
     .ll-cz-title {
-        font-size: var(--mds-font-size-paragraph-small);
+        font-size: var(--mds-font-size-paragraph-small) !important;
+        line-height: 1.2 !important;
         font-weight: 700;
         color: var(--ll-ink);
         white-space: nowrap;
@@ -736,37 +761,52 @@ body.ll-immersive {
 
     // Previous/next activity chevrons (activity page only — there is deliberately no
     // section-to-section stepper here; go to course home and pick the section instead).
+    // Also on format_aicourse's shared 44px touch-target floor (.aicourse-hero-nav) — same
+    // !important treatment as .ll-cz-icon above, for the same reason.
     .ll-cz-nav {
-        display: inline-grid;
+        display: inline-grid !important;
         place-items: center;
-        width: 24px;
-        height: 24px;
+        width: 24px !important;
+        height: 24px !important;
+        min-width: 24px !important;
+        min-height: 24px !important;
+        min-inline-size: 24px !important;
+        min-block-size: 24px !important;
         flex: 0 0 auto;
-        color: var(--ll-muted);
+        color: var(--ll-muted) !important;
+        background: transparent !important;
+        box-shadow: none !important;
         &:hover {
-            color: var(--ll-ink);
+            color: var(--ll-ink) !important;
         }
         svg {
-            width: 14px;
-            height: 14px;
+            width: 14px !important;
+            height: 14px !important;
         }
     }
 
     // Activity-page completion indicator — covers all three real states: the clickable manual
-    // toggle, the static automatic ring (done/pending), and the graded-activity display.
+    // toggle, the static automatic ring (done/pending), and the graded-activity display. The
+    // manual-toggle variant is also on format_aicourse's 44px floor (.aicourse-hero-completion-
+    // toggle), so the same !important treatment applies here too.
     .ll-cz-completion {
         flex: 0 0 auto;
-        display: inline-grid;
+        display: inline-grid !important;
         place-items: center;
-        width: 28px;
-        height: 28px;
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        min-height: 28px !important;
+        min-inline-size: 28px !important;
+        min-block-size: 28px !important;
         border: 0;
         border-radius: var(--mds-border-radius-md);
-        background: none;
+        background: none !important;
+        box-shadow: none !important;
         cursor: default;
         svg {
-            width: 20px;
-            height: 20px;
+            width: 20px !important;
+            height: 20px !important;
         }
         &.aicourse-hero-completion-toggle {
             cursor: pointer;

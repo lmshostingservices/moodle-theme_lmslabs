@@ -34,6 +34,20 @@ that template — found nothing, and quietly did nothing. It now also runs again
 `format_aicourse:heroplaced` event format_aicourse fires once it has placed the hero, so it
 catches both cases.
 
+Also fixed: the AI Tutor toggle, the prev/next chevrons, the completion indicator and the
+activity title were still inconsistent in size (and the AI Tutor button still coloured) once
+relocated. Stripping their inline `style` attribute (the earlier fix) never addressed this,
+because none of it is inline — format_aicourse applies a shared 44px touch-target floor
+(`min-inline-size`/`min-block-size`) to every one of these controls via its own class selectors,
+and the AI Tutor and banner generate/delete buttons additionally get an accent gradient
+background, a coloured box-shadow and an animated shine via their own `aicourse-hero-ai-btn`
+class; the activity title gets its font-size from a `aicourse-title-xs/sm/md/lg/xl` tier class
+picked per course. All of this is external-stylesheet, class-selector CSS with no `!important`
+of its own, so it was quietly beating this theme's own (lower-specificity) styling every time.
+Now overridden with `!important` where theirs has none, which reliably wins regardless of their
+selector's own specificity; the title's size-tier class is also stripped outright in JS, since
+unlike the icons' functional classes it carries no click handler to preserve.
+
 ### Added
 - On a course using the AI Course Format (format_aicourse), the course's own Course home, Grades,
   AI Tutor, progress and (on an activity page) previous/next activity controls now move into the

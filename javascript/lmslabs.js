@@ -878,6 +878,19 @@ var start = function() {
             var prevNav = hero.querySelector('.aicourse-hero-nav-prev');
             var nextNav = hero.querySelector('.aicourse-hero-nav-next');
             var titleEl = hero.querySelector('.aicourse-hero-title');
+            // format_aicourse sizes its own title via a tier class (aicourse-title-xs/sm/md/lg/xl)
+            // picked per course, styled for a banner's own big display title. The CSS below also
+            // forces .ll-cz-title's own font-size with !important as a second line of defence,
+            // but dropping the tier class here is the cleaner fix where it's safe to do (this
+            // class is purely presentational, unlike the functional classes on the icons, which
+            // format_aicourse's own click handlers still need and must keep).
+            if (titleEl) {
+                Array.prototype.slice.call(titleEl.classList).forEach(function(cls) {
+                    if (cls.indexOf('aicourse-title-') === 0) {
+                        titleEl.classList.remove(cls);
+                    }
+                });
+            }
             var sectionLabelEl = hero.querySelector('.aicourse-hero-section-label');
             var completionLabelEl = hero.querySelector('.aicourse-completion-label');
             var generateBtn = stripInlineLook(hero.querySelector('.aicourse-ai-generate-banner'));
