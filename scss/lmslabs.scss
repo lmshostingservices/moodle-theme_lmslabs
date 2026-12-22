@@ -1252,7 +1252,7 @@ body.ll-app .main-inner {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 24px 32px 32px;
+    padding: 0;
     background: transparent;
     border-radius: 0;
     box-shadow: none;
@@ -1981,7 +1981,7 @@ body.ll-app.ll-formatsync .stickyfooter .sticky-footer-content-wrapper {
         padding: 0 9px;
     }
     body.ll-app .main-inner {
-        padding: 18px 16px 24px;
+        padding: 0;
     }
     .ll-footer {
         padding: 0 16px 16px;
@@ -13827,21 +13827,16 @@ body.ll-app #region-main > [role='main'] {
     }
 }
 
-// Theme pages inside a course keep the theme's spacing, whatever the course format sets.
+// Theme pages inside a course keep the theme's own (edge-to-edge) spacing, whatever the
+// course format sets.
 body.ll-app.path-theme-lmslabs #page #topofscroll.main-inner {
-    padding: 24px 32px 32px !important;
+    padding: 0 !important;
     max-width: none !important;
 }
 body.ll-app.path-theme-lmslabs #page :is(#page-content, #region-main-box, #region-main) {
     padding: 0 !important;
     margin: 0 !important;
     max-width: none !important;
-}
-
-@media (max-width: 767.98px) {
-    body.ll-app.path-theme-lmslabs #page #topofscroll.main-inner {
-        padding: 18px 16px 24px !important;
-    }
 }
 .ll-fnotice {
     display: flex;

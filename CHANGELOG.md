@@ -48,6 +48,15 @@ Now overridden with `!important` where theirs has none, which reliably wins rega
 selector's own specificity; the title's size-tier class is also stripped outright in JS, since
 unlike the icons' functional classes it carries no click handler to preserve.
 
+Also fixed: every page had a fixed 24px/32px/32px (top/sides/bottom) margin of empty space
+around its content, coming from the theme's own page wrapper rather than from Moodle or any
+plugin — most visible on a full-screen activity like a SCORM player, which looked boxed-in with
+grey margin on all four sides instead of using the screen it had. That wrapper padding is now
+removed everywhere (desktop and mobile), so content fills all the space the layout gives it. This
+applies to every page, not just activity players — a dashboard or settings page now also runs
+edge-to-edge; individual cards, panels and forms still have their own internal spacing, so text
+isn't sitting flush against the browser edge.
+
 ### Added
 - On a course using the AI Course Format (format_aicourse), the course's own Course home, Grades,
   AI Tutor, progress and (on an activity page) previous/next activity controls now move into the
