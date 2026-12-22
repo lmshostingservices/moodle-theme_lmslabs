@@ -69,7 +69,7 @@ class shortcuts extends base {
                 []
             ),
             't' => new external_multiple_structure(
-                new external_value(PARAM_RAW, 'Shortcut tooltips'),
+                new external_value(PARAM_TEXT, 'Shortcut tooltips'),
                 'Shortcut tooltips',
                 VALUE_DEFAULT,
                 []
