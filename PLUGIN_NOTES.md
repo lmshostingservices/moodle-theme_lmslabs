@@ -162,3 +162,15 @@ the full checklist of places a release has to reach.
   borders content (positive x offsets instead of y). The small-screen off-canvas drawer keeps
   `--ll-shadow-pop` in its own `@media (max-width: 991.98px)` override further down the file --
   that one really does pop in over the page from every side, so don't "fix" it to match.
+- Stacked .form-check/.custom-control spacing (1.9.20, Jamie 23 Dec 2026): Bootstrap's own
+  `.form-check`/`.custom-control` carry only ~2px of margin-bottom, which this theme had never
+  patched -- so any felement that stacks more than one radio/checkbox option (Completion
+  conditions, Restrict access rules, admin settings radio groups, etc.) read as cramped, options
+  almost touching. Fixed with one unscoped rule just before the "Moodle forms, Premium SaaS style"
+  block (~line 12451): `.form-check:not(.form-check-inline)` / `.custom-control:not(.form-check-
+  inline)` get `margin-bottom: var(--mds-spacing-xs, 8px)`, zeroed on `:last-child`. Deliberately
+  unscoped (not just inside `.mform`) so it also reaches admin settings pages. Inline variants
+  (`.form-check-inline`) are excluded and keep whatever gap they already had. If a *new* cramped
+  stacked-options screen turns up, check first whether it's really using `.form-check`/
+  `.custom-control` markup at all (some custom JS-driven option lists, like the Restrict access
+  "add condition" picker, build their own markup and won't be covered by this rule).

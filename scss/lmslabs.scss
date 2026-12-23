@@ -12448,6 +12448,23 @@ body.ll-profilepage #page-header {
     }
 }
 
+// Vertical rhythm for stacked radio/checkbox options -- completion conditions, restrict access
+// rules, admin settings radio groups, any felement that stacks more than one option (Jamie, 23 Dec
+// 2026, flagged this on "Completion conditions"; Bootstrap's own .form-check/.custom-control carry
+// only ~2px of margin-bottom, which reads as no spacing at all once options stack, and this theme
+// had never specifically patched it -- the same cramped look is wherever a group of options stacks,
+// not just that one screen). Left unscoped (not just inside .mform) so it also covers admin
+// settings pages and any other stacked option list. Inline groups keep their own gap untouched.
+.form-check,
+.custom-control {
+    &:not(.form-check-inline) {
+        margin-bottom: var(--mds-spacing-xs, 8px);
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
 // Moodle forms, Premium SaaS style: one column, labels above fields, cards per section.
 body.ll-app #region-main form.mform:not(.ll-keepgrid) {
     max-width: 980px;
