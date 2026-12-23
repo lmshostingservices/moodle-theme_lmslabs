@@ -2,6 +2,10 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.19] - 2026-12-23
+
+Nothing to do after upgrading. On the Course settings page for a course using the AI Course Format, the page could get stuck part-way down with no way to scroll further, hiding the lower "AI course format" options (hero banner, next/previous arrows and the rest). It now scrolls normally like every other settings page. The page also has a clearer button at the top to open the full, classic Moodle course settings screen, replacing the small text link that used to sit at the bottom of the page.
+
 ## [v1.9.18] - 2026-12-23
 
 Nothing to do after upgrading. The left-hand sidebar now reads as elevated above the page, the same way the top bar does, with a soft shadow along its right edge.

@@ -402,6 +402,7 @@ $string['ci_badfile'] = 'Choose a JPG, PNG or WebP image under 10 MB.';
 $string['ci_change'] = 'Change course image';
 $string['ci_saved'] = 'Course image updated.';
 $string['classicbar'] = 'You\'re on Moodle\'s classic screen.';
+$string['classicswitch_note'] = 'Need a setting this simplified view doesn\'t show?';
 $string['classicview'] = 'Open the classic Moodle screen';
 $string['clientsreport'] = 'Clients report';
 $string['cm_addcourse'] = 'Add course';

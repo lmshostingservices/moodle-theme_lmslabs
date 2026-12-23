@@ -4955,6 +4955,23 @@ body.ll-app.ll-formatsync.path-course-view #page .main-inner,
 body.ll-app.ll-formatsync.path-mod #page .main-inner {
     padding: var(--mds-spacing-xl) 0 0 !important;
 }
+// Theme tool pages (manage.php, people.php, addcourse.php...) deliberately skip the course-index
+// drawer -- $isthemetool forces $courseindex empty, so $formatsync is false and .ll-formatsync never
+// gets added, whatever the edited/viewed course's own format is (see layout/saas.php). But Moodle
+// core still adds the plain "format-<name>" body class from $PAGE->course->format on its own, so a
+// theme tool page editing/showing an AI course format course still carries "format-aicourse" even
+// though it's not format-synced. format_aicourse's own CSS reacts to that class alone by setting
+// `#page { overflow-y: visible }`, meant for ITS OWN player frame to be the scroller instead -- on a
+// theme tool page there is no player frame, so with no formatsync override to win it back, nothing
+// scrolls at all and content below the fold (e.g. addcourse.php's "AI course format" settings
+// section) is simply unreachable (found 23 Dec 2026, Jamie: "i cant scroll down"). Put #page back to
+// an ordinary scrolling panel on exactly this one combination: format-aicourse present, formatsync
+// absent. Never remove the .ll-formatsync override below for the real course-view/player case.
+body.ll-app.format-aicourse:not(.ll-formatsync) #page-wrapper .ll-body > #page {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
 body.ll-app.ll-formatsync {
     // The format resets heights and overflow on #page so themes with fixed-height containers don't
     // clip the course. In this frame #page IS the scroller, so it has to keep scrolling.
@@ -7903,6 +7920,32 @@ body.ll-app:has(#fgroup_id_buttonar, .settingsform, form.mform [data-fieldtype="
     .ll-mc-bar .ll-cm-seg {
         overflow-x: auto;
         max-width: 100%;
+    }
+}
+
+// Course settings (addcourse.php): a quiet way to reach the full, classic Moodle course settings
+// screen from the simplified AI-course view, right at the top of the page, below the heading
+// (23 Dec 2026, Jamie: "have a button to switch to the normal moodle course settings instead of
+// the simplified ai course format one"). Replaces the old text-only link that used to sit at the
+// bottom of the sidebar -- it was easy to miss, and briefly unreachable outright while the
+// #page scroll bug above was live.
+.ll-classicswitch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mds-spacing-sm);
+    margin: 0 0 var(--mds-spacing-lg);
+    padding: var(--mds-spacing-sm) var(--mds-spacing-sm) var(--mds-spacing-sm) var(--mds-spacing-md);
+    border: 1px solid var(--ll-line);
+    border-radius: var(--mds-border-radius-lg);
+    background: var(--ll-surface);
+    box-shadow: var(--ll-shadow-xs);
+    > span {
+        color: var(--ll-muted);
+        font-size: var(--mds-font-size-paragraph-small);
+    }
+    .btn {
+        white-space: nowrap;
     }
 }
 

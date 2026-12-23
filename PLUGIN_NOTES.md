@@ -49,6 +49,22 @@ must keep working. Every fix for a formatsync page is CSS/JS in this theme, typi
 
 ## Gotchas found the hard way (most recent first)
 
+- **`$isthemetool` silently disables the formatsync scroll fix too, not just the drawer.** Theme tool
+  pages (`addcourse.php`, `manage.php`, `people.php`...) force `$courseindex = ''` and therefore
+  `$formatsync = false`, regardless of the actual course's format -- intentional, since these pages
+  never show the course-index drawer. But Moodle core still adds the plain `format-<name>` body class
+  from `$PAGE->course->format` on its own, independent of `$isthemetool`. So a theme tool page that
+  edits/shows an AI course format course carries `format-aicourse` on `<body>` without `ll-formatsync`.
+  format_aicourse's own CSS reacts to `format-aicourse` alone and sets `#page { overflow-y: visible }`
+  (meant for its own player frame to be the scroller instead) -- with no `.ll-formatsync` override to
+  win it back on a theme tool page, `#page` simply can't scroll at all, and anything below the fold
+  (addcourse.php's "AI course format" settings section, when editing a course in that format) is
+  unreachable with no scrollbar and no error (found 23 Dec 2026, Jamie: "i cant scroll down"; v1.9.19
+  adds a targeted `body.ll-app.format-aicourse:not(.ll-formatsync) #page {...}` rule). **Lesson: a
+  format-detection flag like `$formatsync` can be false for reasons unrelated to the course's actual
+  format (here, which page type we're on) while a plain Moodle body class from the course's format
+  still fires regardless -- check what the format's own CSS reacts to (the class), not just what our
+  own flag says, before assuming a formatsync-gated fix covers every page that needs it.**
 - **A selector scoped too narrowly, or not scoped at all, bites differently.** Three padding bugs
   in one day (22 Dec 2026), all from the same root cause in opposite directions:
   1. A change meant only for the full-screen activity player (SCORM-style) zeroed `.main-inner`

@@ -24,6 +24,10 @@
 <form class="ll-fpage" method="post" action="{{action}}" enctype="multipart/form-data" autocomplete="off" novalidate data-ll-addcourse>
     <input type="hidden" name="sesskey" value="{{sesskey}}">
     <div class="ll-fmain">
+        <div class="ll-classicswitch" role="note">
+            <span>{{#str}}classicswitch_note, theme_lmslabs{{/str}}</span>
+            <a class="mds-btn btn btn-secondary mds-btn--size-sm ll-btn-icon" href="{{classicurl}}">{{{i.toggle}}}<span>{{#str}}classicview, theme_lmslabs{{/str}}</span></a>
+        </div>
         {{#haserrors}}<div class="ll-fnotice is-warn" role="alert">{{#str}}au_fixerrors, theme_lmslabs{{/str}}</div>{{/haserrors}}
 
         <section class="ll-fcard">
@@ -191,6 +195,5 @@
         <a class="ll-asidelink" href="{{restoreurl}}">{{{i.restore}}}<span><strong>{{#str}}ac_restore, theme_lmslabs{{/str}}</strong>{{#str}}ac_restore_desc, theme_lmslabs{{/str}}</span></a>
         {{/editing}}
         {{#deleteurl}}<a class="ll-asidelink ll-asidedanger" href="{{deleteurl}}">{{{i.restore}}}<span><strong>{{#str}}ac_delete, theme_lmslabs{{/str}}</strong>{{#str}}ac_delete_desc, theme_lmslabs{{/str}}</span></a>{{/deleteurl}}
-        <p class="ll-classic"><a href="{{classicurl}}">{{#str}}classicview, theme_lmslabs{{/str}}</a></p>
     </aside>
 </form>
