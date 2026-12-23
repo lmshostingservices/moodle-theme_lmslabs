@@ -17263,13 +17263,29 @@ body.ll-app header.ll-topbar .ll-cz-completion.aicourse-ring-container-grade {
 
 // v1.9.14: the course index no longer covers the section content, and the in-page "open index" arrow is
 // gone (the top bar button is the only one). On course and section pages the open index pushes the page
-// over by its own width; activity players keep the full-width overlay.
+// over by its own width; activity players kept the full-width overlay.
+//
+// v1.9.21: that activity-player exception was the bug, not a feature. format_aicourse's own player
+// sidebar (body.aicourse-player-on, added by amd/src/player.js whenever the course index is on the
+// page and the course's player-sidebar option is on) runs on EVERY page of the course, module view
+// pages included, not just course/section view -- its is_enabled() check is a course setting with no
+// page-type gate. So on an activity page (SCORM, quiz, assign, content-creator and AI-visual-learning
+// activities, anything else) the index drawer is already sized to 342px by that same player CSS, but
+// this theme's own push rule only matched .path-course-view, so #page.drawers.show-drawer-left fell
+// back to its plain "drawers" rule above (margin-left/padding-left: 0) and the index was left to the
+// generic ".ll-formatsync #page" overlay rule (position: absolute, z-index: 1035) instead -- floating
+// on top of the activity rather than sliding it across, so the student lost sight of whatever the
+// activity was showing. Core Moodle tags every such page "path-mod" (already relied on elsewhere in
+// this file, see the .main-inner padding rule above), so the push rule below now matches course/section
+// pages AND activity pages alike: the index always makes room for itself rather than covering content,
+// whatever module is rendering that content.
 body.ll-app.ll-formatsync .drawer-toggles {
     display: none !important;
 }
 
 @media (min-width: 992px) {
-    body.ll-app.ll-formatsync.path-course-view #page-wrapper .ll-body > #page.show-drawer-left {
+    body.ll-app.ll-formatsync.path-course-view #page-wrapper .ll-body > #page.show-drawer-left,
+    body.ll-app.ll-formatsync.path-mod #page-wrapper .ll-body > #page.show-drawer-left {
         box-sizing: border-box;
         padding-left: 342px !important;
         transition: padding-left .2s ease;

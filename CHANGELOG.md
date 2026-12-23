@@ -2,6 +2,10 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.21] - 2026-12-23
+
+Nothing to do after upgrading. Fixes the course index drawer on activity pages (SCORM packages, quizzes, assignments, content-creator and AI visual-learning activities, and every other activity type): opening the index used to float it on top of the activity, hiding part of it underneath. The index now slides the activity across instead, exactly as it already did on the course home and section pages, so the activity stays fully visible to the right of the open index.
+
 ## [v1.9.20] - 2026-12-23
 
 Nothing to do after upgrading. Stacked radio buttons and checkboxes (Completion conditions, Restrict access rules, admin settings radio groups, and anywhere else a group of options lists vertically) now have proper spacing between each option, instead of reading almost touching.
