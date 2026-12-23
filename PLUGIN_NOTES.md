@@ -138,3 +138,11 @@ the full checklist of places a release has to reach.
   built once, the first time the index merges, so no re-sync is needed after that). If this label
   ever looks wrong again, check the live DOM for `.aicourse-player-close` specifically — it is a
   different element from the one `{{$closebuttontext}}` in `templates/saas.mustache` controls.
+- Sidebar elevation shadow (1.9.18, Jamie 23 Dec 2026): `.ll-sidebar` carries `--ll-shadow-edge-r`,
+  not `--ll-shadow-pop` or the top bar's own `box-shadow`. Those two other shadows spread in every
+  direction, which is right for a popover/drawer or a thin strip, but wrong for a fixed, 100dvh-tall
+  panel -- most of an omnidirectional shadow would fall above/below it, off-screen. `--ll-shadow-edge-r`
+  is the same recipe (hairline ring, tight lift, soft spread) rotated onto the one edge that actually
+  borders content (positive x offsets instead of y). The small-screen off-canvas drawer keeps
+  `--ll-shadow-pop` in its own `@media (max-width: 991.98px)` override further down the file --
+  that one really does pop in over the page from every side, so don't "fix" it to match.

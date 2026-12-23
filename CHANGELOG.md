@@ -2,6 +2,10 @@
 
 All notable changes to the Premium SaaS theme (theme_lmslabs) are listed here.
 
+## [v1.9.18] - 2026-12-23
+
+Nothing to do after upgrading. The left-hand sidebar now reads as elevated above the page, the same way the top bar does, with a soft shadow along its right edge.
+
 ## [v1.9.17] - 2026-12-22
 
 Nothing to do after upgrading. In AI Course Format courses the course index drawer has a second close "X" of its own (built by the AI Course Format plugin, not by this theme); it still said "Close course index" after v1.9.16. It now matches the drawer's own close button and says "Close the Course Index" too.

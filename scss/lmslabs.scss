@@ -83,6 +83,15 @@
     --ll-shadow-xs: var(--lx-shadow-xs, 0 1px 2px rgba(16, 24, 40, .06));
     --ll-shadow-frame: 0 0 0 1px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .06);
     --ll-shadow-pop: 0 0 0 1px rgba(16, 24, 40, .06), 0 4px 8px -2px rgba(16, 24, 40, .06), 0 20px 40px -12px rgba(16, 24, 40, .22);
+    // Same recipe as --ll-shadow-pop (hairline ring, tight lift, soft spread) but aimed at the
+    // sidebar's one visible edge -- --ll-shadow-pop's shadow falls below the element, which is
+    // off-screen on a panel that is already 100dvh tall. Used on the fixed desktop sidebar only;
+    // the small-screen off-canvas drawer keeps --ll-shadow-pop, which is right for a panel that
+    // pops in over the page from every side.
+    --ll-shadow-edge-r:
+        1px 0 0 rgba(16, 24, 40, .06),
+        2px 0 8px -2px rgba(16, 24, 40, .06),
+        16px 0 40px -12px rgba(16, 24, 40, .22);
 
     // MDS interactive primary = the site (or cohort) accent.
     --mds-bg-interactive-primary-default: var(--ll-accent);
@@ -174,6 +183,11 @@ body.ll-app {
     flex-direction: column;
     z-index: 1035;
     background: var(--ll-chrome);
+    // Reads as elevated above the main surface the same way the top bar does (Jamie, 23 Dec 2026),
+    // not the top bar's own shadow value (that one spreads in every direction, which would put most
+    // of it off-screen above/below a panel this tall) -- same recipe, aimed at the one edge that
+    // actually borders content. Overridden for the small-screen off-canvas drawer below.
+    box-shadow: var(--ll-shadow-edge-r);
     transition: width .18s ease, transform .2s ease;
 }
 
