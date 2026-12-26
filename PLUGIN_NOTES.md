@@ -174,3 +174,6 @@ the full checklist of places a release has to reach.
   stacked-options screen turns up, check first whether it's really using `.form-check`/
   `.custom-control` markup at all (some custom JS-driven option lists, like the Restrict access
   "add condition" picker, build their own markup and won't be covered by this rule).
+
+## Admin select double box (1.9.22)
+Moodle core admin settings render `<div class="form-select defaultsnext"><select class="custom-select">`. Under Bootstrap 5, `.form-select` is field chrome, so the theme's field rule in `scss/mds/_bridge.scss` boxed the wrapper as well as the select. `.form-select:not(select)` now resets the wrapper. Any future field-chrome rule must target `select.form-select` (or keep that reset after it).

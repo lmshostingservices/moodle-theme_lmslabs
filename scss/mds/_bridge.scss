@@ -297,6 +297,18 @@ html body.mds-premium {
         padding-right: 2.25rem;
         background-position: right .75rem center;
     }
+    // Moodle's admin settings (and some core forms) wrap each <select> in
+    // <div class="form-select">. Under Bootstrap 5 that class is the select's own
+    // field chrome, so the wrapper drew a second box around the real one, with an
+    // empty strip where the chevron padding sits. Only a real <select> gets the box.
+    .form-select:not(select) {
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
     .form-control-sm,
     .form-select-sm {
         min-height: 2rem;
